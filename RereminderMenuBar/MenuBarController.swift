@@ -6,12 +6,14 @@
 //
 //  통신 규약 (같은 프로세스):
 //  - 앱 → 번들: perform(Selector) 호출 ("show", "hide", "update:", "setSetups:")
+//  - 앱 → 번들: "setFloating:" (NSNumber) — 앱 창을 다른 앱 위에
 //  - 번들 → 앱: NotificationCenter post ("RRMenuBarPauseTapped", "RRMenuBarStopTapped",
-//              "RRMenuBarStartTapped" userInfo ["id"], "RRMenuBarOpenTapped")
+//              "RRMenuBarStartTapped" userInfo ["id"], "RRMenuBarOpenTapped", "RRMenuBarHotKey")
 //  - 문구는 앱 메인 번들의 String Catalog를 그대로 사용 (Bundle.main)
 //
 
 import AppKit
+import Carbon.HIToolbox
 
 @objc(RRMenuBarController)
 public final class RRMenuBarController: NSObject {
@@ -25,7 +27,47 @@ public final class RRMenuBarController: NSObject {
     // MARK: - App → Bundle API
 
     @objc public func show() {
-        DispatchQueue.main.async { self.makeStatusItemIfNeeded() }
+        DispatchQueue.main.async {
+            self.makeStatusItemIfNeeded()
+            self.registerHotKeyIfNeeded()
+        }
+    }
+
+    /// 앱 창을 다른 앱 위에 띄운다(true) / 되돌린다(false).
+    /// 창이 막 열리는 참이면 아직 `NSApp.windows` 에 없어서, 조금 뒤에 한 번 더 건다.
+    @objc public func setFloating(_ value: NSNumber) {
+        let level: NSWindow.Level = value.boolValue ? .floating : .normal
+        let apply = {
+            for window in NSApp.windows where window.canBecomeMain {
+                window.level = level
+                // 다른 스페이스·전체 화면 앱 위에서도 따라온다.
+                if value.boolValue {
+                    window.collectionBehavior.insert([.canJoinAllSpaces, .fullScreenAuxiliary])
+                } else {
+                    window.collectionBehavior.remove([.canJoinAllSpaces, .fullScreenAuxiliary])
+                }
+            }
+        }
+        DispatchQueue.main.async(execute: apply)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: apply)
+    }
+
+    // MARK: - 전역 단축키 ⌃⌥⌘Space (⌃⌥Space 는 macOS 입력 소스 전환이라 쓰지 않는다)
+
+    /// 다른 앱을 쓰는 중에도 시작·일시정지를 누를 수 있게. Carbon 단축키는 손쉬운 사용 권한이 필요 없다.
+    /// 다른 앱이 이미 같은 조합을 쓰면 등록이 실패할 뿐이고, 앱이 앞에 있을 때는 앱 메뉴의 같은 단축키가 받는다.
+    private var hotKeyRef: EventHotKeyRef?
+
+    private func registerHotKeyIfNeeded() {
+        guard hotKeyRef == nil else { return }
+        var pressed = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
+        InstallEventHandler(GetApplicationEventTarget(), { _, _, _ in
+            NotificationCenter.default.post(name: Notification.Name("RRMenuBarHotKey"), object: nil)
+            return noErr
+        }, 1, &pressed, nil, nil)
+        let id = EventHotKeyID(signature: OSType(0x5252_484B), id: 1) // "RRHK"
+        RegisterEventHotKey(UInt32(kVK_Space), UInt32(controlKey | optionKey | cmdKey), id,
+                            GetApplicationEventTarget(), 0, &hotKeyRef)
     }
 
     @objc public func hide() {

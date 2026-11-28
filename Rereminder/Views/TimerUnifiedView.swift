@@ -417,6 +417,12 @@ struct TimerUnifiedView: View {
             .onReceive(NotificationCenter.default.publisher(for: .quickStartRequested)) { _ in
                 startRequestedSetupIfAny()
             }
+            #if targetEnvironment(macCatalyst)
+            // 맥 타이머 메뉴의 ⌘↑ / ⌘↓ — 쉬는 동안 다이얼을 1분씩(`MacTimerCommands`).
+            .onReceive(NotificationCenter.default.publisher(for: .nudgeDialRequested)) { note in
+                nudgeDial(minutes: note.userInfo?["minutes"] as? Int ?? 0)
+            }
+            #endif
             .onChange(of: screenVM.state) { oldState, newState in
                 handleStateChange(oldState, newState)
             }
@@ -783,8 +789,21 @@ struct TimerUnifiedView: View {
         MenuBarManager.shared.setUpIfAvailable()
         // 메뉴의 시작·일시정지·정지는 위젯·잠금화면 버튼과 같은 길(요청 기록 + 알림)로 온다 — `MenuBarManager`.
         MenuBarManager.shared.update(remaining: screenVM.remaining, state: screenVM.state)
+        // 창을 닫았다 다시 열어도 "항상 위에" 가 이어지게.
+        MenuBarManager.shared.applyKeepOnTop()
         #endif
     }
+
+    #if targetEnvironment(macCatalyst)
+    /// 1분 단위로 맞춘다(12:30 → ⌘↑ 13:30). 1분 아래로는 줄이지 않는다 — 0 이 되면 걸 것이 없다.
+    private func nudgeDial(minutes: Int) {
+        guard screenVM.state == .idle || screenVM.state == .finished, minutes != 0 else { return }
+        let current = screenVM.mainMinutes * 60 + screenVM.mainSeconds
+        let target = max(60, current + minutes * 60)
+        guard target != current else { return }
+        withAnimation(.easeInOut(duration: 0.2)) { screenVM.setMainSeconds(target) }
+    }
+    #endif
 
     private func handleScenePhase(_: ScenePhase, _ newPhase: ScenePhase) {
         appStateManager.updateState(newPhase)

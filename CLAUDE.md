@@ -794,6 +794,8 @@ false 를 적었다. 그런데 `Transaction.currentEntitlements` 는 **App Store
 - 메뉴에서 건 시작을 알림 권한 경고가 붙잡으면 앱 창을 앞으로 가져온다(`bringAppForward`) — 경고는 창에 떠서, 안 그러면 메뉴를 눌렀는데 아무 일도 없는 것처럼 보인다. ⚠️ 창은 `canBecomeMain` 으로 고른다(`windows.first` 는 메뉴 막대 창일 수 있다).
 - 번들의 문구는 `Bundle.main.localizedString` 으로 읽어 카탈로그에 `extractionState: manual` 로 둔다("Open Rereminder"·"Quit Rereminder" 는 이번까지 번역이 없었다).
 - 지표: 메뉴에서 건 시작은 위젯과 같은 `quick_start_used`, 포모도로는 `pomodoro_started`. 테스트: `IntervalListTests.test_pomodoroIsOneRingWithABreakBell`
+- **단축키 · 항상 위에**(`Rereminder/Modules/MacTimerCommands.swift`, 제보 2026-11-28 "비주얼 타이머로 쓰기 좋은데 단축키가 조금 더 편했으면"): 앱 메뉴 **타이머** — ⌃⌥⌘Space 시작·일시정지(전역, 다른 앱에서도. Carbon 단축키라 손쉬운 사용 권한이 필요 없다) · ⌘. 정지 · ⌘↑/⌘↓ 1분 · ⌘1…⌘6 저장한 설정 · ⌥⌘P 포모도로 · ⌥⌘T 항상 위에(창을 다른 앱·스페이스 위에 띄운다, `mac.keepsOnTop`).
+  ⚠️ ⌃⌥Space 로 바꾸지 말 것 — macOS 의 '다음 입력 소스 선택'이라 한영 전환과 겹친다. 거는 길은 메뉴 막대와 같다(`MenuBarManager.toggle`·`start`).
 - **맥에서 쓰는 법 세 장**(`Rereminder/Views/MacWelcomeView.swift`, 맥에서만 한 번): 알림 켜기(권한 상태를 읽어 켜기 버튼·시스템 설정·'지속적' 팁) → 메뉴 막대 → 스페이스·창 닫기.
   새로 설치한 사람은 첫 그림 뒤에(알림 권한도 여기서 묻는다), 쓰던 사람은 앱을 열 때. 설정 ▸ 도움말 ▸ 맥에서 두번알림 쓰기로 다시 연다. 닫힐 때 본 것으로 적는다.
   ⚠️ 그 실행에서는 LeeoKit 만족도·한 문장 의견(`leeoSatisfactionCheck`)을 쉰다 — 1.2초 뒤 스스로 시트를 띄워 안내를 밀어냈다.

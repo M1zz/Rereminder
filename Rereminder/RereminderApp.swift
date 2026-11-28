@@ -133,6 +133,9 @@ struct RereminderApp: App {
             #endif
         }
         .modelContainer(Self.sharedModelContainer)
+        #if targetEnvironment(macCatalyst)
+        .commands { MacTimerCommands() }
+        #endif
     }
 
     private var mainWindow: some View {

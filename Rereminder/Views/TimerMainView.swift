@@ -540,6 +540,12 @@ struct TimerMainView: View {
                 for: NSUbiquitousKeyValueStore.didChangeExternallyNotification)) { _ in
                 macLinkStatus = DevicePresence.status(of: .mac)
             }
+            #if targetEnvironment(macCatalyst)
+            // ⌃⌥⌘Space 를 쉬는 동안 누르면 — 시작 버튼을 누른 것과 같은 길(`MenuBarManager.toggle`).
+            .onReceive(NotificationCenter.default.publisher(for: .startCurrentDialRequested)) { _ in
+                if screenVM.state == .idle || screenVM.state == .finished { primaryTapped() }
+            }
+            #endif
         }
         // 빈 곳을 탭하면 키보드 내림.
         // ⚠️ 편집 중이 아닐 때는 아예 인식하지 않는다(mask: .none) — 다이얼을 만지는 평상시에
