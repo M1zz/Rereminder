@@ -31,17 +31,6 @@ struct FeatureIntroView: View {
 
     var body: some View {
         List {
-            Section {
-                Text("Rereminder can do a few things most people never find. Turn on what you need — it all takes effect right here.")
-                    .font(.callout)
-                    .foregroundStyle(.secondary)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets(top: DSSpacing.sm,
-                                              leading: DSSpacing.xs,
-                                              bottom: DSSpacing.lg,
-                                              trailing: DSSpacing.xs))
-            }
-
             // ── 끝까지 알린다 (되풀이)
             Section {
                 FeatureHeader(symbol: "bell.and.waves.left.and.right.fill",

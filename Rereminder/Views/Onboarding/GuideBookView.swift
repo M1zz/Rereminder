@@ -25,7 +25,7 @@ struct GuideBookView: View {
 
     var body: some View {
         List {
-            Section(footer: Text("See the animations and try things again anytime.").font(.body)) {
+            Section {
                 row(String(localized: "How it works"), symbol: "play.circle.fill", .intro)
                 row(String(localized: "Try the dial"), symbol: "hand.draw.fill", .practice)
                 ForEach(FeatureLesson.allCases) { lesson in

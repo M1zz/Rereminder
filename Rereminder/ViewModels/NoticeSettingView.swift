@@ -627,10 +627,6 @@ struct NoticeSettingView: View {
                         }
                     }
                     .foregroundStyle(.primary)
-
-                    Text("Test notification will be sent 1 second after pressing the button")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
                 }
             }
 

@@ -263,16 +263,6 @@ struct TimerTemplateView: View {
             } label: {
                 Label("Edit", systemImage: "pencil")
             }
-            Button {
-                toggleFavorite(timer)
-            } label: {
-                Label(
-                    timer.isFavorite
-                        ? String(localized: "Remove from favorites")
-                        : String(localized: "Add to favorites"),
-                    systemImage: timer.isFavorite ? "star.slash" : "star"
-                )
-            }
             Button(role: .destructive) {
                 delete(timer)
             } label: {
@@ -316,10 +306,6 @@ struct TimerTemplateView: View {
 
                 Section(header: Text("Label")) {
                     TextField("e.g., Presentation, Mentoring, Meeting", text: $editLabel)
-
-                    Text("Labels help you easily distinguish timers")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
                 }
 
                 Section(header: Text("Label Color")) {
@@ -332,16 +318,6 @@ struct TimerTemplateView: View {
                             }
                         }
                         .padding(.vertical, 8)
-                    }
-
-                    HStack {
-                        Text("Selected Color:")
-                        Circle()
-                            .fill(Color(hex: editColorHex))
-                            .frame(width: 24, height: 24)
-                        Text(editColorHex)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
                     }
                 }
             }

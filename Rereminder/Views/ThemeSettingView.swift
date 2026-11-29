@@ -15,12 +15,6 @@ struct ThemeSettingView: View {
     var body: some View {
         Form {
             Section {
-                Text("Choose your accent color for the entire app.")
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-            }
-
-            Section(header: Text("Theme")) {
                 LazyVGrid(columns: columns, spacing: 20) {
                     ForEach(ThemeManager.Theme.presets) { preset in
                         themeButton(preset)

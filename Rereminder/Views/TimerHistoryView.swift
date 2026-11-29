@@ -163,6 +163,7 @@ struct TimerHistoryView: View {
             Image(systemName: record.finished ? "checkmark.circle.fill" : "xmark.circle.fill")
                 .foregroundStyle(record.finished ? .green : .red)
                 .font(.title3)
+                .accessibilityLabel(record.finished ? String(localized: "completed") : String(localized: "stopped"))
 
             VStack(alignment: .leading, spacing: DSSpacing.xs) {
                 // 설정 시간
@@ -185,14 +186,9 @@ struct TimerHistoryView: View {
             Spacer()
 
             // 실제 사용 시간
-            VStack(alignment: .trailing, spacing: DSSpacing.xxs) {
-                Text(formatSeconds(record.elapsedSeconds))
-                    .font(DSFont.caption.weight(.medium))
-                    .foregroundStyle(.primary)
-                Text(record.finished ? String(localized: "completed") : String(localized: "stopped"))
-                    .font(DSFont.caption2)
-                    .foregroundStyle(record.finished ? .green : .secondary)
-            }
+            Text(formatSeconds(record.elapsedSeconds))
+                .font(DSFont.caption.weight(.medium))
+                .foregroundStyle(.primary)
         }
         .padding(.vertical, DSSpacing.xxs)
         .accessibilityElement(children: .combine)
