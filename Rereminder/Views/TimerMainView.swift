@@ -360,7 +360,7 @@ struct TimerMainView: View {
                     SectionCountdownList(
                         segments: derivedSegments,
                         elapsedSec: elapsedSec,
-                        maxHeight: availableHeight * (isSideBySide ? 0.9 : 0.32)
+                        maxHeight: availableHeight * (isSideBySide ? 0.9 : 0.22)
                     )
                         .transition(.opacity)
                 } else if isProgressMode && !screenVM.nextAlertText.isEmpty
@@ -374,7 +374,7 @@ struct TimerMainView: View {
                     ZStack(alignment: .bottom) {
                         if reservesCountdownSpace {
                             SectionCountdownList(segments: derivedSegments, elapsedSec: 0,
-                                                 maxHeight: availableHeight * 0.32)
+                                                 maxHeight: availableHeight * 0.22)
                                 .hidden()
                                 .accessibilityHidden(true)
                         }
