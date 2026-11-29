@@ -332,8 +332,11 @@ struct PaywallView: View {
 
     private var featureComparisonSection: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text("Compare Plans")
-                .font(.title3.weight(.bold))
+            // 사는 사람에게는 접힌 줄의 이름이 곧 제목이다 — 펼친 안에서 또 적지 않는다.
+            if store.isPro {
+                Text("Compare Plans")
+                    .font(.title3.weight(.bold))
+            }
 
             VStack(spacing: 0) {
                 // Header
@@ -436,25 +439,18 @@ struct PaywallView: View {
     private var purchaseSection: some View {
         VStack(spacing: 12) {
             if store.isPro {
-                // 이미 Pro
-                VStack(spacing: 10) {
-                    HStack(spacing: 8) {
-                        Image(systemName: "checkmark.seal.fill")
-                            .foregroundStyle(.green)
-                        Text("You're already a Pro member!")
-                            .font(.headline)
-                    }
-                    // 값을 먼저 치른 사람은 여기서도 그 사실이 보여야 한다.
-                    if FoundingSupporter.isFounder {
+                // 이미 Pro 라는 말은 위 요금 자리가 한다("All Pro features are unlocked").
+                // 값을 먼저 치른 사람은 여기서도 그 사실이 보여야 한다.
+                if FoundingSupporter.isFounder {
+                    VStack(spacing: 10) {
                         FounderBadge()
                         Text("Every future Pro feature is included for you.")
                             .font(.caption)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
                     }
+                    .padding(.vertical, 16)
                 }
-                .padding(.vertical, 16)
-
             } else {
                 // 1차 페이월 — "5번 더 체험" 옵션
                 if stage == .first,

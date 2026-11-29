@@ -122,8 +122,6 @@ struct TimeInputSheet: View {
 
     private var totalPage: some View {
         VStack(spacing: DSSpacing.xxl) {
-                Text("Enter Time Manually")
-                    .font(DSFont.sectionHeader)
                 HStack(spacing: DSSpacing.lg) {
                     // min 입력
                     VStack {

@@ -226,11 +226,14 @@ struct TimerTemplateView: View {
                         }
                     }
 
-                    // 2행: 시간과 알림을 다이얼 줄과 같은 말로
-                    Text(detailText(mainSeconds: timer.mainSeconds, offsets: timer.prealertOffsetsSec))
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
+                    // 2행: 시간과 알림을 다이얼 줄과 같은 말로.
+                    // 앱이 지은 이름은 그 자체가 시간과 알림이라 같은 말을 한 번 더 적지 않는다.
+                    if !Timer.isGeneratedName(timer.name) {
+                        Text(detailText(mainSeconds: timer.mainSeconds, offsets: timer.prealertOffsetsSec))
+                            .font(.body)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                    }
                 }
                 .accessibilityElement(children: .combine)
 

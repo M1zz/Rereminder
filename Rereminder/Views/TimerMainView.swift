@@ -598,7 +598,8 @@ struct TimerMainView: View {
                 }
             }
         } message: {
-            Text("Notification permission is required for timer alerts.\n\nWithout permission:\n• You won't receive pre-alerts\n• You won't receive end alerts\n• Notifications won't work in background\n\nPlease enable notifications in Settings.")
+            // 원 아래 안내 줄(`NotificationOffBanner`)과 같은 한 문장 — 왜 필요한지만 말한다.
+            Text("Notifications are off, so nothing rings once the screen is off.")
         }
     }
 

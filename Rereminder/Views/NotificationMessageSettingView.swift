@@ -41,14 +41,8 @@ struct NotificationMessageSettingView: View {
                 }
 
                 Section(header: Text("End Alert Message")) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        TextField("Timer finished", text: $screenVM.finishMessage)
-                            .textFieldStyle(.roundedBorder)
-
-                        Text("Leave empty to use default message: \"Timer finished\"")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
+                    TextField("Timer finished", text: $screenVM.finishMessage)
+                        .textFieldStyle(.roundedBorder)
                 }
 
                 Section {
@@ -103,10 +97,6 @@ struct NotificationMessageSettingView: View {
                 set: { screenVM.prealertMessages[offset] = $0 }
             ))
             .textFieldStyle(.roundedBorder)
-
-            Text("Leave empty to use default message: \"\(defaultMessage)\"")
-                .font(.caption)
-                .foregroundStyle(.secondary)
         }
         .padding(.vertical, 4)
     }
