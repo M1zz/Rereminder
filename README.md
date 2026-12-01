@@ -1,3 +1,171 @@
+<!-- leeo-readme:v1 -->
+<div align="center">
+
+<img src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ce/80/9e/ce809e67-d5fd-e8bd-4ea1-95ae1f62248b/AppIcon-0-0-1x_U007epad-0-1-85-220.png/512x512bb.jpg" width="120" alt="두번알림 아이콘">
+
+# 두번알림 · Rereminder
+
+**끝나기 전에 여러 번 미리 알려 줘요**
+
+*Countdown with multiple alerts*
+
+<a href="https://apps.apple.com/kr/app/id6752551268"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" height="44" alt="App Store에서 받기"></a>
+&nbsp;&nbsp;<a href="https://m1zz.github.io/Rereminder/ko/"><img src="https://img.shields.io/badge/소개_페이지-보기-1f6feb?style=for-the-badge" height="44" alt="소개 페이지"></a>
+
+iPhone · Apple Watch
+
+<img src="docs/screenshots/marketing/ko/01-dial.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing/ko/02-running.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing/ko/03-session.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing/ko/04-sessionRunning.png" width="150" alt="스크린샷"> <img src="docs/screenshots/marketing/ko/ipad-01-dial.png" width="150" alt="스크린샷">
+
+</div>
+
+## 소개
+
+끝나기 전에, 미리 알려줍니다.
+
+발표 5분 전, 회의 마무리 3분 전, 운동 종료 1분 전  
+중요한 순간을 놓치지 않도록 단계별로 미리 알려주는 스마트 타이머입니다.
+
+◆ 예비 알림 — 다른 타이머에는 없는 핵심 기능
+
+일반 타이머는 시간이 끝나야 알려줍니다.  
+두번알림은 끝나기 전에 알려줍니다.
+
+• 종료 1분, 3분, 5분, 10분, 15분, 30분 전 알림  
+• 원하는 시점에 자유롭게 설정  
+• 각 알림마다 맞춤 메시지 설정 가능  
+예) "슬라이드 마무리하세요", "쿨다운 시작"
+
+◆ 주요 기능
+
+#### - 다이나믹 아일랜드 & Live Activity
+
+- 화면을 켜지 않아도 실시간 타이머 확인
+
+#### - Apple Watch 연동
+
+- 손목 위에서 타이머 시작, 일시정지, 확인
+
+#### - 타이머 템플릿
+
+- 자주 쓰는 설정을 저장하고 한 번에 실행
+
+#### - 라벨 & 색상
+
+- 발표, 회의, 운동, 공부 등 용도별 구분
+
+#### - 소리 & 진동 선택
+
+- 상황에 맞게 알림 방식을 변경
+
+#### - 오버타임 표시
+
+- 종료 후에도 초과 시간을 실시간 확인
+
+이런 분들에게 추천합니다
+
+#### - 발표나 강연 중 남은 시간을 미리 알고 싶은 분
+
+- - 회의 시간을 칼같이 지키고 싶은 진행자
+- - 세트 간 휴식 시간을 관리하는 운동인
+- - 뽀모도로 학습에 단계별 알림이 필요한 학생
+- - 멘토링, 코칭 세션을 정확히 관리하고 싶은 분
+
+두번알림인 이유
+
+#### re + reminder = 한 번 더 알려주다
+
+- 끝나기 전에 다시 한 번, 미리미리 알려드립니다.
+
+써 보는 동안에는 모든 기능이 열려 있습니다. 그 뒤에도 예비 알림, 마지막 설정, 저장한 템플릿은 무료입니다. 기억은 템플릿 무제한과 전체 기록을, Pro는 세션 모드를 더합니다. 각각 연 구독 또는 한 번 결제로 고를 수 있습니다.
+
+광고 없음 · 구독 강요 없음 · 인터넷 연결 불필요
+
+- 이용약관: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+- 개인정보처리방침: https://m1zz.github.io/Rereminder/ko/privacy.html
+
+## English
+
+<details>
+<summary><b>Rereminder: Presentation Timer</b> — Countdown with multiple alerts</summary>
+
+Get warned before time runs out.
+
+5 minutes before your presentation ends.  
+3 minutes before the meeting wraps up.  
+1 minute before your workout is over.
+
+Rereminder sends step-by-step alerts before your timer hits zero, so you're always prepared and never caught off guard.
+
+PRE-ALERTS — The Feature Other Timers Don't Have
+
+Most timers only alert you when time is up.  
+Rereminder alerts you before it's up.
+
+- Set alerts at 1, 3, 5, 10, 15, or 30 minutes before end  
+- Customize the timing to fit your needs  
+- Add custom messages to each alert  
+e.g., "Wrap up your slides", "Start cooldown"
+
+KEY FEATURES
+
+- Dynamic Island & Live Activity  
+See your timer in real-time without unlocking your phone
+
+#### - Apple Watch
+
+- Start, pause, and track timers from your wrist
+
+#### - Timer Templates
+
+- Save your favorite setups and launch them instantly
+
+#### - Labels & Colors
+
+- Organize timers by purpose — Presentation, Meeting, Exercise, Study
+
+#### - Sound & Vibration
+
+- Choose the right alert style for any situation
+
+#### - Overtime Tracking
+
+- Keep counting after the timer ends so you know how far over you went
+
+PERFECT FOR
+
+- - Speakers who need to pace their presentations
+- - Meeting hosts who respect everyone's time
+- - Athletes managing rest intervals between sets
+- - Students using Pomodoro with staged alerts
+- - Coaches and mentors running timed sessions
+
+WHY "Rereminder"?
+
+- re + reminder = remind you again
+- We remind you before it's too late — again and again.
+
+Every feature is open while you try the app. After that, pre-alerts, your last setup and saved templates stay free. Remember adds unlimited templates and your full history. Pro adds Session Mode. Each comes yearly or as a one-time purchase.
+
+No ads · No forced subscriptions · No internet required
+
+- Terms of Use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+- Privacy Policy: https://m1zz.github.io/Rereminder/en/privacy.html
+
+</details>
+
+## 만든 방식
+
+- iOS · Swift · SwiftUI
+- 지원: iPhone, Apple Watch
+- 소개 페이지: https://m1zz.github.io/Rereminder/ko/
+- App Store: https://apps.apple.com/kr/app/id6752551268
+
+## 개발 노트
+
+<details>
+<summary>이전 README · 개발 기록</summary>
+
+<!-- leeo-readme:old -->
 # Rereminder (두번알림)
 
 **iOS & Apple Watch용 스마트 타이머**
@@ -131,3 +299,10 @@ Rereminder에 기여해주셔서 감사합니다! 아래 순서를 참고해주�
 ## 라이선스
 
 라이선스는 미정입니다 (개인 프로젝트).
+<!-- /leeo-readme:old -->
+
+</details>
+
+---
+
+<p align="center">만든 사람 <a href="https://github.com/M1zz">Leeo</a> · 다른 앱도 보러 오세요</p>
