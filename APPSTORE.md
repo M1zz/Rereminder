@@ -88,7 +88,7 @@ Plusieurs alertes avant la fin
 
 ### 키워드
 
-timer,discours,présentation,conférence,cours,atelier,pilates,yoga,fractionné,pomodoro,réunion
+timer,discours,présentation,conférence,cours,atelier,pilates,yoga,fractionné,pomodoro,réunion,sport
 
 ### 프로모션 텍스트
 
@@ -850,7 +850,7 @@ Rereminder 再提醒
 
 ### 키워드
 
-定時器,倒數計時,碼錶,鬧鐘,番茄鐘,專注,時間管理,間歇訓練,教學,上課,講課,演講,瑜珈,皮拉提斯,健身,冥想,會議,工作坊,培訓,主持,排練,自習,備課
+定時器,倒數計時,碼錶,鬧鐘,番茄鐘,專注,時間管理,間歇訓練,教學,上課,講課,演講,瑜珈,皮拉提斯,健身,冥想,會議,工作坊,培訓,主持,排練,自習,備課,講師,司儀,面試,口試,彩排,課堂,讀書
 
 ### 프로모션 텍스트
 
@@ -1054,7 +1054,7 @@ Få besked, før tiden løber ud
 
 ### 키워드
 
-oplæg,foredrag,tale,nedtælling,undervisning,lærer,møde,pilates,yoga,interval,pomodoro,træning
+oplæg,foredrag,tale,nedtælling,undervisning,lærer,møde,pilates,yoga,interval,pomodoro,træning,sport
 
 ### 프로모션 텍스트
 
