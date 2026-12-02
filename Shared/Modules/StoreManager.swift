@@ -657,8 +657,12 @@ final class StoreManager: ObservableObject {
             AnalyticsManager.log(.purchaseRestored)
         } else {
             purchaseState = .idle
-            errorMessage = store.lastError
-                ?? String(localized: "No purchases to restore")
+            // 계정 창을 닫은 것은 오류가 아니다 — 심사 화면에 "Request Canceled" 가 빨갛게 남았다.
+            if store.lastError == StoreKitError.userCancelled.localizedDescription {
+                errorMessage = nil
+            } else {
+                errorMessage = store.lastError ?? String(localized: "No purchases to restore")
+            }
         }
     }
 

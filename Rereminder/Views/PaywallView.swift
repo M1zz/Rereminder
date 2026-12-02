@@ -157,6 +157,9 @@ struct PaywallView: View {
                         .tint(.secondary)
                     }
                 }
+                // visionOS 는 기본 단추를 파란 알약으로 그린다 — 파란 글자(복원 · 코드 사용)가 바탕에 묻혀
+                // 빈 단추 둘로 보였다(2.3.14 visionOS 심사 4 "읽기 어려운 글자"). iOS 는 원래 이 모양이다.
+                .buttonStyle(.borderless)
             }
             .navigationBarTitleDisplayMode(.inline)
     }
