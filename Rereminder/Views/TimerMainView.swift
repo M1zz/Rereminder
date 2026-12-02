@@ -567,6 +567,8 @@ struct TimerMainView: View {
         .overlay(alignment: .bottom) {
             if screenVM.showTimerAlert {
                 TimerAlertView {
+                    // 앱 안의 확인도 "확인했다"다 — 되풀이와 다른 기기의 알림을 함께 멈춘다(`EscalatingAlert`).
+                    EscalatingAlert.acknowledgeEverywhere()
                     withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) {
                         screenVM.showTimerAlert = false
                     }

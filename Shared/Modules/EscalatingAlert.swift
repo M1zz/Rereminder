@@ -215,8 +215,10 @@ enum EscalatingAlert {
     static func cancel(center: UNUserNotificationCenter = .current()) {
         // ⚠️ 아직 오지 않은 것은 **이름을 정해 바로** 걷는다(이름은 `escalate.0` ~ `maxAlerts - 1` 뿐이다).
         //    목록을 받아 지우면 콜백이 늦게 와서, 걷자마자 다시 깐 되풀이(다른 기기에서 받은 타이머·재개)까지 지웠다.
+        //    "다시 알림"이 깐 것(`snooze`)도 함께 — 빠져 있어서 다시 알림 뒤 정지해도 5분 뒤에 울렸다.
         center.removePendingNotificationRequests(
-            withIdentifiers: (0..<EscalationSchedule.maxAlerts).map { "\(escalationPrefix)\($0)" })
+            withIdentifiers: (0..<EscalationSchedule.maxAlerts).map { "\(escalationPrefix)\($0)" }
+                + ["\(escalationPrefix)snooze"])
         center.getDeliveredNotifications { delivered in
             let ids = delivered.map(\.request.identifier)
                 .filter { $0.hasPrefix(escalationPrefix) || finishIdentifiers.contains($0) }

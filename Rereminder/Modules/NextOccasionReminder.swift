@@ -158,8 +158,13 @@ enum NextOccasionReminder {
 
     /// 날짜가 지난 예약을 치운다. 앱을 열 때 부른다 —
     /// 남겨 두면 `shouldAsk` 가 영영 "예약이 있다"고 판단해 다시 묻지 않는다.
+    /// ⚠️ "지났다"는 **그날이 끝난 뒤**다. 고른 날짜는 그날 0시라 그 시각으로 재면 당일 새벽에 지워져,
+    ///    "그날 앱을 열면 설정을 다이얼에 올린다"(`RememberPitch.eveBookingToPrepare`)가 당일에는 일하지 않았다.
     static func clearIfPassed(now: Date = Date()) {
-        guard let booking, booking.occasionDate <= now else { return }
+        guard let booking,
+              let dayAfter = calendar.date(byAdding: .day, value: 1,
+                                           to: calendar.startOfDay(for: booking.occasionDate)),
+              dayAfter <= now else { return }
         self.booking = nil
     }
 

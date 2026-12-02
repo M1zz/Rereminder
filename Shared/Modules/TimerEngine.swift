@@ -50,6 +50,8 @@ final class TimerEngine {
     private(set) var config: Configuration?
     private(set) var endDate: Date?
     private static let sharedSuiteName = "group.leeo.toki"
+    /// 일시정지했을 때 남아 있던 시간(초). 위젯(`RereminderAlarm`)도 같은 키를 읽는다.
+    static let pausedRemainingKey = "timerPausedRemaining"
 
     private(set) var state: TimerState = .idle {
         didSet {
@@ -66,6 +68,13 @@ final class TimerEngine {
             shared?.set(config?.mainDuration ?? 0, forKey: "timerRoundDuration")
             shared?.set(config?.rounds ?? 1, forKey: "timerRounds")
             shared?.set(state == .paused, forKey: "timerIsPaused")
+            // ⚠️ 일시정지 중의 `endDate` 는 멈추기 전에 끝날 예정이던 시각이다 — 거기서 지금을 빼면 멈춘 시간만큼
+            //    줄어든 값이 나온다(껐다 켜면 남은 시간이 깎였다). 남은 시간을 따로 적고 복원·위젯은 이것을 읽는다.
+            if state == .paused, let r = remainingWhenPaused {
+                shared?.set(r, forKey: Self.pausedRemainingKey)
+            } else {
+                shared?.removeObject(forKey: Self.pausedRemainingKey)
+            }
             shared?.set(startDate?.timeIntervalSince1970 ?? 0, forKey: "timerStartDate")
             // 반복이면 위젯의 전체 링에 회 안의 알림 자리가 맞지 않는다 — 싣지 않는다.
             let offsets = (config?.rounds ?? 1) > 1 ? [] : (config?.prealertOffsetsSec.map { Int($0) } ?? [])
@@ -205,6 +214,9 @@ final class TimerEngine {
 
     func stop() {
         let wasActive = (state == .running || state == .paused)
+        // 끝난 뒤(오버타임) 정지하는 것도 "확인했다"다 — 빠져 있어서 워치에서 건 타이머가 끝난 뒤 여기서 멈춰도
+        // 손목은 되풀이 상한까지 계속 울렸다. 취소 지표에는 넣지 않는다(끝까지 간 타이머다).
+        let acknowledges = wasActive || state == .overtime
         let remainingForCancel: Int = {
             guard wasActive, let cfg = config, let start = startDate else { return 0 }
             let elapsed = Date().timeIntervalSince(start) * timeMultiplier + pausedElapsed
@@ -221,13 +233,15 @@ final class TimerEngine {
         currentRound = 0
         state = .idle
 
-        if wasActive {
-            #if !APPCLIP
+        #if !APPCLIP
+        if acknowledges {
             // 정지는 "확인했다"이기도 하다 — 워치에서 뒤늦게 합류할 알림까지 함께 멈춘다.
             EscalatingAlert.acknowledgeEverywhere()
-            AnalyticsManager.log(.timerCancelled(remainingSeconds: remainingForCancel))
-            #endif
         }
+        if wasActive {
+            AnalyticsManager.log(.timerCancelled(remainingSeconds: remainingForCancel))
+        }
+        #endif
     }
 
     /// Cold launch 시 App Group에서 타이머 상태 복원
@@ -267,8 +281,10 @@ final class TimerEngine {
         let restoredStartDate = Date(timeIntervalSince1970: startEpoch)
 
         if isPaused {
-            // 일시정지 상태 복원: endDate는 "재개 시 남은 시간"을 담고 있음
-            let remaining = restoredEndDate.timeIntervalSinceNow
+            // 일시정지 상태 복원: 멈출 때 적어 둔 남은 시간을 쓴다.
+            // 2.3.14 이하가 남긴 상태에는 그 값이 없어 예전처럼 끝나는 시각에서 센다.
+            let remaining = (shared?.object(forKey: Self.pausedRemainingKey) as? Double)
+                ?? restoredEndDate.timeIntervalSinceNow
             startDate = nil
             endDate = restoredEndDate
             pausedElapsed = total - max(0, remaining)
@@ -296,6 +312,8 @@ final class TimerEngine {
         if remaining <= 0 {
             state = .overtime
             onTick?(remaining)
+            // 오버타임 숫자도 계속 흘러야 한다 — 틱을 안 걸면 다음에 앞으로 올 때까지 멈춰 있었다.
+            startUITick()
             DispatchQueue.main.async { self.onFinish?() }
         } else {
             state = .running
@@ -363,6 +381,7 @@ final class TimerEngine {
         if remaining <= 0 {
             state = .overtime
             onTick?(remaining)
+            startUITick()
             DispatchQueue.main.async { self.onFinish?() }
             return
         }

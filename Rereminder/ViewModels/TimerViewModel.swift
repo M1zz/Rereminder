@@ -169,16 +169,19 @@ final class TimerViewModel: ObservableObject {
                                                             rounds: rounds))
         }
 
-        // 실행 중이면 Live Activity도 복원
-        if state == .running || state == .overtime {
-            if let cfg = engine.config {
-                let temp = Timer(
-                    name: "",
-                    mainSeconds: Int(cfg.mainDuration),
-                    prealertOffsetsSec: cfg.prealertOffsetsSec.map { Int($0) },
-                    rounds: cfg.rounds
-                )
-                use(temp)
+        // 되살린 타이머도 설정과 시작 시각을 갖는다. 예전에는 도는 중일 때만 설정을 붙여, 멈춘 채 되살린 뒤
+        // 재개하면 예비 알림이 소리 없이 지나갔고(`onPreAlert` 가 설정을 못 찾음), 끝까지 가도 기록이 남지 않았다.
+        if let cfg = engine.config {
+            let temp = Timer(
+                name: "",
+                mainSeconds: Int(cfg.mainDuration),
+                prealertOffsetsSec: cfg.prealertOffsetsSec.map { Int($0) },
+                rounds: cfg.rounds
+            )
+            use(temp)
+            timerStartTime = Date().addingTimeInterval(-(cfg.totalDuration - engine.totalRemaining))
+            // 실행 중이면 Live Activity도 복원
+            if state == .running || state == .overtime {
                 startLiveActivity(template: temp, endDate: engine.endDate, adoptExisting: true)
             }
         }
@@ -189,6 +192,10 @@ final class TimerViewModel: ObservableObject {
     // MARK: - Configuration
 
     func configure(from template: Timer) {
+        // ⚠️ 돌던 타이머가 있으면 먼저 정지한다. 🔖 시트에서 템플릿을 고르거나 초기화하면 여기로 오는데,
+        //    엔진의 `configure` 는 상태만 대기로 바꿔서 틱·종료 알림·AlarmKit 알람·Live Activity 가 그대로 남았다 —
+        //    초기화한 화면인데 옛 종료 시각에 알람이 울렸다.
+        if state != .idle { stop() }
         use(template)
         engine.configure(
             mainSeconds: template.mainSeconds,
@@ -234,7 +241,7 @@ final class TimerViewModel: ObservableObject {
         }
 
         // Watch 동기화 (전송만, 수신 콜백은 TimerScreenViewModel에서 관리)
-        if let template = currentTemplate {
+        if currentTemplate != nil {
             let sync = syncShape
             WatchConnectivityManager.shared.sendTimerStart(
                 duration: TimeInterval(sync.mainSeconds),
@@ -272,7 +279,8 @@ final class TimerViewModel: ObservableObject {
         // 멈춰 있지 않으면 이을 것이 없다 — 엔진은 그대로인데 화면만 "도는 중"으로 바뀌어 멈춘 채 남는다.
         guard state == .paused else { return }
         engine.resume()
-        state = .running
+        // 끝난 뒤 멈췄다가 이으면 엔진은 오버타임이다 — 화면도 같은 상태여야 정지할 때 완주로 남는다.
+        state = engine.state
         updateLiveActivity()
         WatchConnectivityManager.shared.sendTimerResume(remainingDuration: rounds > 1 ? engine.totalRemaining : remaining)
         pushCloudRunning()

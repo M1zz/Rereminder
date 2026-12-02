@@ -133,6 +133,7 @@ final class StoreManager: ObservableObject {
     /// 마지막으로 본 살아 있는 연 구독 상품들. 바뀔 때만 만료일을 다시 읽는다.
     private var lastSeenSubscriptions: Set<String>?
     private var isRefreshingSubscription = false
+    private var lastLapsedMarkRefresh = Date.distantPast
     private let keychainKey = "rereminder.pro.purchased"
     private let defaultsKey = "rereminder.pro.purchased"
     nonisolated private static let rememberKey = "rereminder.remember.purchased"
@@ -353,7 +354,14 @@ final class StoreManager: ObservableObject {
 
         // 연 구독: 래치가 아니라 만료일이 있는 표식이다. 살아 있는 구독이 바뀌었을 때만 만료일을 다시 읽는다.
         let liveSubscriptions = store.purchasedProductIDs.intersection(Self.subscriptionProductIDs)
-        if liveSubscriptions != lastSeenSubscriptions {
+        // ⚠️ 같은 상품의 **갱신**은 살아 있는 집합을 바꾸지 않는다. 그래서 구독이 살아 있는데 표식이 이미 만료됐으면
+        //    만료일을 다시 읽는다 — 안 그러면 앱이 떠 있는 동안 갱신된 구독자에게 옛 만료일에 자물쇠가 걸렸다
+        //    (`isPro` 는 열려 있고 `isProUser` 는 닫혀 둘이 갈라진다). 다시 읽기는 1분에 한 번까지만.
+        let markLapsed = !liveSubscriptions.isEmpty
+            && (SubscriptionMark.load()?.expiresAt ?? .distantPast) <= Date()
+            && Date().timeIntervalSince(lastLapsedMarkRefresh) > 60
+        if liveSubscriptions != lastSeenSubscriptions || markLapsed {
+            if markLapsed { lastLapsedMarkRefresh = Date() }
             lastSeenSubscriptions = liveSubscriptions
             Task { [weak self] in await self?.refreshSubscriptionMark() }
         }
@@ -401,9 +409,11 @@ final class StoreManager: ObservableObject {
         }
         if let best = SubscriptionMark.best(found) {
             SubscriptionMark.save(best)
-        } else if SubscriptionMark.load() != nil {
-            let revocations = await Self.revocationDates(for: Self.subscriptionProductIDs)
-            if Self.isRevoked(proTransactionRevocationDates: revocations) { SubscriptionMark.clear() }
+        } else if let mark = SubscriptionMark.load() {
+            // ⚠️ 구독은 표식이 가리키는 **그 기간의 거래 하나**로 판정한다. 평생처럼 "전부 회수됐나"로 보면,
+            //    갱신한 적 있는 구독자는 지난 기간 거래가 만료됐을 뿐 회수되지 않아 환불받아도 표식이 남았다.
+            let periods = await Self.subscriptionPeriods(productID: mark.productID)
+            if Self.isSubscriptionRevoked(periods: periods, markExpiresAt: mark.expiresAt) { SubscriptionMark.clear() }
         }
         syncFromStore()
         objectWillChange.send()
@@ -447,6 +457,32 @@ final class StoreManager: ObservableObject {
             dates.append(transaction.revocationDate)
         }
         return dates
+    }
+
+    /// 한 구독 상품의 기간별 거래(만료일·회수 시각). StoreKit 접촉은 여기까지다.
+    nonisolated private static func subscriptionPeriods(productID: String) async -> [SubscriptionPeriod] {
+        var periods: [SubscriptionPeriod] = []
+        for await result in Transaction.all {
+            guard case .verified(let transaction) = result, transaction.productID == productID else { continue }
+            periods.append(.init(expiresAt: transaction.expirationDate, revokedAt: transaction.revocationDate))
+        }
+        return periods
+    }
+
+    struct SubscriptionPeriod: Equatable {
+        let expiresAt: Date?
+        let revokedAt: Date?
+    }
+
+    /// 구독 회수 판정 (순수 함수 — 테스트 대상).
+    ///
+    /// 표식과 같은 만료일의 거래(= 표식이 가리키는 기간)가 회수됐으면 참이다. 그 거래를 못 찾으면 가장 늦게 끝나는
+    /// 거래를 본다. ⚠️ 거래가 하나도 없으면 거짓 — 근거가 없는 것이지 환불이 아니다(`isRevoked` 와 같다).
+    nonisolated static func isSubscriptionRevoked(periods: [SubscriptionPeriod], markExpiresAt: Date) -> Bool {
+        let matching = periods.filter { $0.expiresAt == markExpiresAt }
+        let pick = matching.first(where: { $0.revokedAt != nil }) ?? matching.first
+            ?? periods.max { ($0.expiresAt ?? .distantPast) < ($1.expiresAt ?? .distantPast) }
+        return pick?.revokedAt != nil
     }
 
     /// 회수 판정 (순수 함수 — 테스트 대상).

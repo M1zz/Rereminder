@@ -119,7 +119,12 @@ struct TimerWidgetProvider: TimelineProvider {
         let timerName = shared?.string(forKey: "timerName") ?? ""
         let prealertOffsets = (shared?.array(forKey: "timerPrealertOffsets") as? [Int]) ?? []
 
-        let endDate: Date? = endEpoch > 0 ? Date(timeIntervalSince1970: endEpoch) : nil
+        var endDate: Date? = endEpoch > 0 ? Date(timeIntervalSince1970: endEpoch) : nil
+        // 일시정지 중의 끝나는 시각은 멈추기 전 값이라 그대로 빼면 멈춘 시간만큼 줄어든다 —
+        // 앱이 적어 둔 남은 시간으로 "지금부터 그만큼"을 다시 세운다(`TimerEngine.pausedRemainingKey`).
+        if isPaused, let pausedRemaining = shared?.object(forKey: "timerPausedRemaining") as? Double {
+            endDate = Date().addingTimeInterval(max(0, pausedRemaining))
+        }
 
         return TimerWidgetEntry(
             date: Date(),

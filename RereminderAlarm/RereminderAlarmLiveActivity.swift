@@ -147,17 +147,35 @@ struct RereminderAlarmLiveActivity: Widget {
         }
     }
 
+    /// 컴팩트 오른쪽 진행 링.
+    /// ⚠️ 도는 동안은 시스템이 그리게 한다(`timerInterval`). 남은 시간 ÷ 전체로 그리면 상태가 바뀐 순간의
+    ///    값에 멈춰 있다 — Live Activity 는 상태가 바뀔 때만 다시 그려진다.
+    @ViewBuilder
     func progressView(context: ActivityViewContext<TimerActivityAttributes>) -> some View {
-        let progress = context.state.remainingTime / context.attributes.totalDuration
-
-        return ProgressView(value: max(0, progress)) {
-            EmptyView()
-        } currentValueLabel: {
-            Image(systemName: context.state.isPaused ? "pause.fill" : "timer")
-                .scaleEffect(0.8)
+        let total = context.attributes.totalDuration
+        Group {
+            if !context.state.isPaused, total > 0, let end = context.state.endDate, end > Date() {
+                ProgressView(timerInterval: end.addingTimeInterval(-total)...end, countsDown: true) {
+                    EmptyView()
+                } currentValueLabel: {
+                    progressIcon(context: context)
+                }
+            } else {
+                let progress = total > 0 ? context.state.remainingTime / total : 0
+                ProgressView(value: min(1, max(0, progress))) {
+                    EmptyView()
+                } currentValueLabel: {
+                    progressIcon(context: context)
+                }
+            }
         }
         .progressViewStyle(.circular)
         .tint(accent)
+    }
+
+    private func progressIcon(context: ActivityViewContext<TimerActivityAttributes>) -> some View {
+        Image(systemName: context.state.isPaused ? "pause.fill" : "timer")
+            .scaleEffect(0.8)
     }
 
     /// 동작 버튼 — **앱의 원 안 버튼과 같은 색·같은 모양(동그라미)** 이다.

@@ -212,4 +212,31 @@ final class PricingLadderTests: XCTestCase {
         mark(.plusYearly, expiresIn: 3600)
         XCTAssertTrue(StoreManager.isPaidPurchase)
     }
+    // MARK: - 구독 환불 판정
+
+    /// 갱신한 적 있는 구독자가 이번 기간을 환불받으면 표식을 지운다 — 지난 기간 거래는 만료됐을 뿐 회수가 아니다.
+    func test_subscriptionRefundAfterRenewalIsRevoked() {
+        let year1 = Date(timeIntervalSince1970: 1_800_000_000)
+        let year2 = year1.addingTimeInterval(365 * 86_400)
+        let periods: [StoreManager.SubscriptionPeriod] = [
+            .init(expiresAt: year1, revokedAt: nil),
+            .init(expiresAt: year2, revokedAt: year1.addingTimeInterval(86_400))
+        ]
+        XCTAssertTrue(StoreManager.isSubscriptionRevoked(periods: periods, markExpiresAt: year2))
+    }
+
+    func test_subscriptionRenewedWithoutRefundIsNotRevoked() {
+        let year1 = Date(timeIntervalSince1970: 1_800_000_000)
+        let year2 = year1.addingTimeInterval(365 * 86_400)
+        let periods: [StoreManager.SubscriptionPeriod] = [
+            .init(expiresAt: year1, revokedAt: nil),
+            .init(expiresAt: year2, revokedAt: nil)
+        ]
+        XCTAssertFalse(StoreManager.isSubscriptionRevoked(periods: periods, markExpiresAt: year2))
+    }
+
+    /// 조회가 비었으면 근거가 없는 것이다 — 구독 표식을 지우지 않는다.
+    func test_subscriptionWithNoTransactionsIsNotRevoked() {
+        XCTAssertFalse(StoreManager.isSubscriptionRevoked(periods: [], markExpiresAt: Date()))
+    }
 }

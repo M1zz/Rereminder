@@ -755,6 +755,9 @@ false 를 적었다. 그런데 `Transaction.currentEntitlements` 는 **App Store
 - ⚠️ 카운트다운은 **`Text(timerInterval:countsDown:)`** 으로 그린다.
   `Text(endDate, style: .timer)` 는 잠금화면의 큰 글씨에서 iOS 가 **"8 minutes" 같은 자연어**로
   대체해 버려 초가 사라진다(다이나믹 아일랜드 컴팩트에서는 "9:10" 으로 나와 더 헷갈렸다).
+- ⚠️ **아이폰 쪽 일시정지 중의 `timerEndDate` 는 멈추기 전에 끝날 예정이던 시각이다.** 거기서 지금을 빼면 멈춘 시간만큼
+  깎인 값이 나온다. 남은 시간은 `timerPausedRemaining`(`TimerEngine.pausedRemainingKey`)에 따로 적고, 엔진 복원과
+  홈 화면 위젯이 그것을 읽는다(2026-12-02, 껐다 켜면 남은 시간이 줄던 문제).
 - `Color(hex:)` 는 `SharedAccent.swift` 에 있다(예전엔 `ThemeManager` 안). ⚠️ 그 파일은 앱·위젯
   확장·**App Clip** 세 타겟에 모두 들어가야 한다 — 클립도 `ThemeManager` 를 쓰므로 빠지면
   클립 빌드가 깨진다.
@@ -1802,6 +1805,11 @@ python3 scripts/make_marketing_screenshots.py [언어 ...]  # → docs/screensho
 - **iOS Deployment Target**: iOS 26.0 (프로젝트 설정 기준 — 문서에 16.0 으로 적혀 있던 건 옛날 값)
 - **watchOS Deployment Target**: watchOS 11.6
 - **Swift Version**: Swift 5.9+
+
+- **컴파일 캐시**: Debug 에 `COMPILATION_CACHE_ENABLE_CACHING = YES`(프로젝트 수준). 지우고 다시 빌드할 때 Swift 컴파일이
+  거의 사라진다(2026-12-02 측정, CPU 104초 → 3.6초). 남은 시간은 문자열 카탈로그(25개 언어)·에셋·링크다 —
+  ⚠️ 빌드를 더 줄이려고 `Shared/` 를 패키지로 쪼개도 이 몫은 줄지 않는다. 느린 식은
+  `OTHER_SWIFT_FLAGS='$(inherited) -Xfrontend -warn-long-function-bodies=200'` 로 찾는다.
 
 ## 의존성
 - **LeeoKit** (SPM, 3.23.0+ — 지금 3.50.0, 세 칸 사다리 `Ladder/` 가 3.23.0 에 들어왔다. 그 전 3.14.0+, 3.x 는 `legal`·`monetization` 선언이 필수. 3.14.0 에 새 5개 언어 번역): 공용 StoreKit 2 엔진(LeeoStore)·사용 리포터·원격 킬스위치(LeeoRemoteFlags)·MetricKit 크래시 진단(LeeoDiagnostics) 등 자체 공용 모듈. 킬스위치 플래그는 `Rereminder/Modules/RereminderFlags.swift`, Dashboard 수동 작업은 `docs/OPERATIONS_CHECKLIST.md` 참고

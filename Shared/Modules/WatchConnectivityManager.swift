@@ -244,7 +244,8 @@ class WatchConnectivityManager: NSObject, ObservableObject {
               WCSession.default.isReachable else { return }
 
         WCSession.default.sendMessage(["action": "requestSettings"]) { reply in
-            Self.applySettingsPayload(reply)
+            // 답장은 WCSession 의 백그라운드 큐에서 온다 — 받은 설정이 화면 상태(@State)를 고치므로 메인에서 적는다.
+            Task { @MainActor in Self.applySettingsPayload(reply) }
         } errorHandler: { error in
             print("❌ 설정 요청 실패: \(error.localizedDescription)")
         }
@@ -355,7 +356,8 @@ extension WatchConnectivityManager: WCSessionDelegate {
                              replyHandler: @escaping ([String: Any]) -> Void) {
         #if os(iOS)
         if message["action"] as? String == "requestSettings" {
-            replyHandler(Self.settingsPayload)
+            // 답장 내용은 메인에서 만든다 — 같은 순간 메인이 보낼 설정 목록(`PhoneSetups.outgoing`)을 고칠 수 있다.
+            Task { @MainActor in replyHandler(Self.settingsPayload) }
             return
         }
         #endif

@@ -94,10 +94,23 @@ final class NextOccasionReminderTests: XCTestCase {
         NextOccasionReminder.clearIfPassed(now: now)
         XCTAssertNotNil(NextOccasionReminder.booking)
 
-        NextOccasionReminder.booking = .init(occasionDate: now.addingTimeInterval(-60),
+        NextOccasionReminder.booking = .init(occasionDate: now.addingTimeInterval(-2 * 86_400),
                                              mainSec: 600, offsets: [300])
         NextOccasionReminder.clearIfPassed(now: now)
         XCTAssertNil(NextOccasionReminder.booking)
+    }
+
+    /// 그날 0시를 지났다고 치우면 당일에 앱을 열어도 설정이 올라오지 않는다 — 그날이 끝날 때까지 남긴다.
+    func testClearIfPassedKeepsTheBookingThroughItsDay() {
+        let calendar = NextOccasionReminder.calendar
+        let day = calendar.startOfDay(for: now)
+        NextOccasionReminder.booking = .init(occasionDate: day, mainSec: 600, offsets: [300])
+
+        NextOccasionReminder.clearIfPassed(now: day.addingTimeInterval(14 * 3600))
+        XCTAssertNotNil(NextOccasionReminder.booking, "당일 오후에는 남아 있어야 한다")
+
+        NextOccasionReminder.clearIfPassed(now: day.addingTimeInterval(86_400))
+        XCTAssertNil(NextOccasionReminder.booking, "다음 날 0시에는 치운다")
     }
 
     // MARK: - 언제 울리나

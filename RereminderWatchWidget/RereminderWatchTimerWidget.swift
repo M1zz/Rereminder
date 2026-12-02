@@ -128,7 +128,7 @@ struct WatchTimerWidgetView: View {
                 if let end = state.endDate {
                     Text(timerInterval: entry.date...end,
                          countsDown: true,
-                         showsHours: state.mainDuration >= 3600)
+                         showsHours: state.totalDuration >= 3600)
                 } else {
                     // 일시정지 중에는 흘러가는 카운트다운이 거짓말이 된다 — 멈춘 숫자를 그린다.
                     Text(verbatim: TimeMapper.clockText(state.remainingSeconds(at: entry.date)))
@@ -269,9 +269,10 @@ struct WatchTimerWidgetView: View {
 
     /// 일시정지 중 원형 게이지가 멈춰 서 있을 자리.
     private var pausedFraction: Double {
-        guard let state = running, state.mainDuration > 0 else { return 0 }
+        // 반복이면 한 회가 아니라 전체 길이로 나눈다 — 회 길이로 나누면 게이지가 늘 가득 찼다.
+        guard let state = running, state.totalDuration > 0 else { return 0 }
         let remaining = Double(state.remainingSeconds(at: entry.date))
-        return min(1, max(0, remaining / Double(state.mainDuration)))
+        return min(1, max(0, remaining / Double(state.totalDuration)))
     }
 }
 
