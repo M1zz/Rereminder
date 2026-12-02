@@ -14,14 +14,25 @@ import Foundation
 import UIKit
 
 @MainActor
-final class MenuBarManager {
+final class MenuBarManager: ObservableObject {
     static let shared = MenuBarManager()
+
+    /// 앱 메뉴(타이머)의 ⌘1… 이 거는 저장한 설정. 메뉴 막대와 같은 순서다(`QuickStartPublisher.ordered`).
+    @Published private(set) var quickItems: [QuickStartItem] = []
+
+    /// 창을 다른 앱 위에 띄워 둔다 — 코딩·문서 작업 중에도 링이 보이게(비주얼 타이머로 쓰는 사람의 요청, 2026-11-28).
+    @Published var keepsOnTop = UserDefaults.standard.bool(forKey: "mac.keepsOnTop") {
+        didSet {
+            UserDefaults.standard.set(keepsOnTop, forKey: "mac.keepsOnTop")
+            applyKeepOnTop()
+        }
+    }
 
     /// 번들이 아직 없을 때 받은 목록 — 번들을 올리면 넘긴다.
     private var setups: [[String: String]] = []
 
-    /// 마지막으로 알린 상태 — 일시정지 버튼이 멈출지 이어 갈지 가른다.
-    private var lastState: TimerState = .idle
+    /// 마지막으로 알린 상태 — 일시정지 버튼이 멈출지 이어 갈지 가른다. 앱 메뉴도 이것으로 항목을 켜고 끈다.
+    @Published private(set) var lastState: TimerState = .idle
 
     private var controller: NSObject?
 
@@ -52,21 +63,57 @@ final class MenuBarManager {
         ) { [weak self] _ in
             Task { @MainActor in self?.showWindow() }
         }
+        // ⌃⌥⌘Space — 다른 앱을 쓰는 중에도 번들이 받아 알린다.
+        center.addObserver(
+            forName: Notification.Name("RRMenuBarHotKey"), object: nil, queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in self?.toggle() }
+        }
     }
 
-    private func send(_ command: LiveActivityCommand) {
+    // MARK: - 단축키가 부르는 일 (앱 메뉴 · 전역 단축키)
+
+    /// 시작 · 일시정지 · 재개. 도는 타이머는 메뉴 막대 버튼과 같은 길로 멈추고,
+    /// 쉬는 중이면 다이얼에 올라 있는 설정을 시작 버튼과 같은 길(`startCurrentDialRequested`)로 건다.
+    func toggle() {
+        // 앱이 앞에 있으면 전역 단축키와 앱 메뉴가 같은 키를 함께 받을 수 있다 — 두 번 받으면 멈췄다 바로 다시 간다.
+        let now = Date()
+        guard now.timeIntervalSince(lastToggle) > 0.3 else { return }
+        lastToggle = now
+        switch lastState {
+        case .running, .overtime: send(.pause)
+        case .paused: send(.resume)
+        case .idle, .finished:
+            if hasWindow {
+                NotificationCenter.default.post(name: .startCurrentDialRequested, object: nil)
+            } else {
+                // 창이 닫혀 있으면 다이얼이 없다 — 창을 열어 무엇을 걸지 보이게 한다.
+                showWindow()
+            }
+        }
+    }
+
+    private var lastToggle = Date.distantPast
+
+    func stop() { send(.stop) }
+
+    func send(_ command: LiveActivityCommand) {
         if !command.dispatch() { showWindow() }
     }
 
-    private func start(_ id: String) {
+    /// 저장한 설정(또는 포모도로)을 바로 건다 — 메뉴 막대·앱 메뉴(⌘1…) 공용.
+    func start(_ id: String) {
         QuickStartShelf.request(templateID: id)
         NotificationCenter.default.post(name: .quickStartRequested, object: nil)
         if QuickStartShelf.hasPendingRequest { showWindow() }
     }
 
+    private var hasWindow: Bool {
+        UIApplication.shared.connectedScenes.contains { $0 is UIWindowScene }
+    }
+
     /// 창이 있으면 앞으로, 닫혀 있으면 다시 연다.
     func showWindow() {
-        let hasWindow = UIApplication.shared.connectedScenes.contains { $0 is UIWindowScene }
         if !hasWindow {
             UIApplication.shared.requestSceneSessionActivation(
                 UIApplication.shared.openSessions.first { $0.role == .windowApplication },
@@ -100,12 +147,14 @@ final class MenuBarManager {
         controller = instance
         _ = instance.perform(NSSelectorFromString("show"))
         pushSetups()
+        applyKeepOnTop()
         NSLog("%@", "🖥️ MenuBar: 상태 아이템 생성 완료")
     }
 
     /// 메뉴에서 바로 걸 목록 — 저장한 설정(위젯과 같은 순서·이름) 뒤에 포모도로.
     /// ⚠️ 거는 길은 위젯과 같다(`apply(template:)`). 메뉴에는 무엇을 보여 줄지만 넘긴다.
     func setSetups(_ items: [QuickStartItem]) {
+        quickItems = items
         setups = items.map { item in
             ["id": item.id, "title": item.durationText, "subtitle": item.name, "symbol": "play.fill"]
         } + [[
@@ -120,6 +169,11 @@ final class MenuBarManager {
     private func pushSetups() {
         guard let controller else { return }
         _ = controller.perform(NSSelectorFromString("setSetups:"), with: setups as NSArray)
+    }
+
+    /// 새 창이 뜰 때마다 부른다 — 창을 닫았다 다시 열어도 "항상 위에" 가 이어지게.
+    func applyKeepOnTop() {
+        _ = controller?.perform(NSSelectorFromString("setFloating:"), with: NSNumber(value: keepsOnTop))
     }
 
     /// 앱 창을 앞으로 가져온다 — 메뉴에서 고른 시작을 경고가 붙잡았을 때도. 안 그러면 뒤에 있는 창에 뜬
@@ -148,5 +202,12 @@ final class MenuBarManager {
         ]
         _ = controller.perform(NSSelectorFromString("update:"), with: info as NSDictionary)
     }
+}
+
+extension Notification.Name {
+    /// 다이얼에 올라 있는 설정으로 시작 — 시작 버튼을 누른 것과 같다(`TimerMainView`).
+    static let startCurrentDialRequested = Notification.Name("rereminder.startCurrentDialRequested")
+    /// 쉬는 중 다이얼을 1분 늘리거나 줄인다. userInfo ["minutes": ±1]
+    static let nudgeDialRequested = Notification.Name("rereminder.nudgeDialRequested")
 }
 #endif

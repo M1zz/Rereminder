@@ -9,66 +9,49 @@ import SwiftUI
 
 struct NotificationMessageSettingView: View {
     @EnvironmentObject var screenVM: TimerScreenViewModel
-    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    Text("Each alert can carry its own message. When that moment arrives, this is the text you see in the notification and on screen.")
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
-                    // 발표 모드와 겹치는 지점 — 모르고 쓰면 "적었는데 왜 다른 게 뜨지"가 된다.
-                    Text("In Session mode these messages are written for you from the section names, so what you type here is replaced.")
+        Form {
+            Section {
+                // 발표 모드와 겹치는 지점 — 모르고 쓰면 "적었는데 왜 다른 게 뜨지"가 된다.
+                Text("In Session mode these messages are written for you from the section names, so what you type here is replaced.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            Section {
+                ForEach(firingOffsets, id: \.self) { offset in
+                    prealertMessageEditor(for: offset)
+                }
+
+                if firingOffsets.isEmpty {
+                    Text("No pre-alerts set")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
-
-                Section {
-                    ForEach(firingOffsets, id: \.self) { offset in
-                        prealertMessageEditor(for: offset)
-                    }
-
-                    if firingOffsets.isEmpty {
-                        Text("No pre-alerts set")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                } header: {
-                    Text("Pre-alert Message")
-                } footer: {
-                    Text("Listed in the order they will ring. Alerts longer than the timer itself never ring, so they aren't shown here.")
-                }
-
-                Section(header: Text("End Alert Message")) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        TextField("Timer finished", text: $screenVM.finishMessage)
-                            .textFieldStyle(.roundedBorder)
-
-                        Text("Leave empty to use default message: \"Timer finished\"")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-
-                Section {
-                    Button(action: resetAllMessages) {
-                        HStack {
-                            Image(systemName: "arrow.counterclockwise")
-                            Text("Reset All Messages")
-                        }
-                        .foregroundStyle(.red)
-                    }
-                }
+            } header: {
+                Text("Pre-alert Message")
+            } footer: {
+                Text("Listed in the order they will ring. Alerts longer than the timer itself never ring, so they aren't shown here.")
             }
-            .navigationTitle("Notification Message Settings")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+
+            Section(header: Text("End Alert Message")) {
+                TextField("Timer finished", text: $screenVM.finishMessage)
+                    .textFieldStyle(.roundedBorder)
+            }
+
+            Section {
+                Button(action: resetAllMessages) {
+                    HStack {
+                        Image(systemName: "arrow.counterclockwise")
+                        Text("Reset All Messages")
+                    }
+                    .foregroundStyle(.red)
                 }
             }
         }
+        .navigationTitle("Notification Message Settings")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     /// 지금 타이머 길이 안에 있어서 **실제로 울리는** 알림만, 울리는 순서(먼 것 → 가까운 것)로.
@@ -103,10 +86,6 @@ struct NotificationMessageSettingView: View {
                 set: { screenVM.prealertMessages[offset] = $0 }
             ))
             .textFieldStyle(.roundedBorder)
-
-            Text("Leave empty to use default message: \"\(defaultMessage)\"")
-                .font(.caption)
-                .foregroundStyle(.secondary)
         }
         .padding(.vertical, 4)
     }
@@ -119,6 +98,8 @@ struct NotificationMessageSettingView: View {
 }
 
 #Preview {
-    NotificationMessageSettingView()
-        .environmentObject(TimerScreenViewModel())
+    NavigationStack {
+        NotificationMessageSettingView()
+            .environmentObject(TimerScreenViewModel())
+    }
 }

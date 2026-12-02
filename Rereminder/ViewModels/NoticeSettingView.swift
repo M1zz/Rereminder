@@ -78,13 +78,6 @@ struct NoticeSettingView: View {
     @AppStorage("masterModeEnabled") private var masterModeEnabled = false
     @State private var versionTapCount = 0
 
-    // 미리 알림 프리셋 편집
-    @AppStorage(AlertPresets.storageKey) private var alertPresetsRaw = AlertPresets.defaultRaw
-    private struct PresetEditTarget: Identifiable {
-        let id: Int  // 편집할 프리셋 인덱스, 새 프리셋은 -1
-    }
-    @State private var editingPreset: PresetEditTarget?
-
     // ⚠️ **첫 화면에는 자주 쓰는 것만 둔다.** 줄이 쌓이면 찾는 줄이 묻힌다.
     //    요금제 → 알림 → 화면 → 기록·기기 → 도움, 나머지는 한 겹 안쪽(`alertsPage`·`devicesPage`·`morePage`).
     // ⚠️ 의견 보내기는 첫 화면에 둔다 — 안쪽에 묻으면 불만이 있는 사람이 찾지 못한다.
@@ -130,15 +123,12 @@ struct NoticeSettingView: View {
             }
 
             Section(header: Text("Appearance")) {
-                HStack(spacing: 16) {
-                    Text("Mode")
-                    Picker("Mode", selection: $themeManager.appearanceMode) {
-                        ForEach(AppearanceMode.allCases) { mode in
-                            Text(mode.displayName).tag(mode)
-                        }
+                Picker("Mode", selection: $themeManager.appearanceMode) {
+                    ForEach(AppearanceMode.allCases) { mode in
+                        Text(mode.displayName).tag(mode)
                     }
-                    .pickerStyle(.segmented)
                 }
+                .pickerStyle(.segmented)
 
                 NavigationLink {
                     ThemeSettingView()
@@ -557,62 +547,6 @@ struct NoticeSettingView: View {
                 }
             }
 
-            // 타이머 화면 알림 버튼 행에 표시되는 프리셋 시간
-            Section(header: Text("Alert Presets")) {
-                let presets = AlertPresets.decode(alertPresetsRaw)
-                ForEach(Array(presets.enumerated()), id: \.element) { index, sec in
-                    Button {
-                        editingPreset = PresetEditTarget(id: index)
-                    } label: {
-                        HStack {
-                            Image(systemName: "bell.fill")
-                                .font(.caption)
-                                .foregroundStyle(DSColor.marker)
-                            Text(presetLabel(sec))
-                                .foregroundStyle(.primary)
-                            Spacer()
-                            Image(systemName: "chevron.forward")
-                                .font(.caption)
-                                .foregroundStyle(.tertiary)
-                        }
-                    }
-                }
-                .onDelete { indexSet in
-                    var list = presets
-                    list.remove(atOffsets: indexSet)
-                    // 최소 1개는 유지
-                    if !list.isEmpty {
-                        alertPresetsRaw = AlertPresets.encode(list)
-                    }
-                }
-
-                Button {
-                    editingPreset = PresetEditTarget(id: -1)
-                } label: {
-                    Label("Add Preset", systemImage: "plus.circle.fill")
-                }
-                .sheet(item: $editingPreset) { target in
-                    let presets = AlertPresets.decode(alertPresetsRaw)
-                    TimePresetEditorSheet(
-                        title: target.id >= 0 ? "Edit Alert Preset" : "Add Preset",
-                        showSeconds: true,
-                        initialSeconds: target.id >= 0 && target.id < presets.count
-                            ? presets[target.id]
-                            : 120
-                    ) { totalSeconds in
-                        guard totalSeconds > 0 else { return }
-                        var list = presets
-                        if target.id >= 0 && target.id < list.count {
-                            list[target.id] = totalSeconds
-                        } else {
-                            list.append(totalSeconds)
-                        }
-                        alertPresetsRaw = AlertPresets.encode(list)
-                    }
-                    .presentationDetents([.height(320)])
-                }
-            }
-
             Section(header: Text("Notification Method")) {
                 #if !targetEnvironment(macCatalyst)
                 Toggle(isOn: $useAlarmKit) {
@@ -665,29 +599,27 @@ struct NoticeSettingView: View {
                     .foregroundStyle(.secondary)
                 #endif
 
-                // Notification Permission 상태 표시
-                HStack {
-                    Text("Notification Permission")
-                    Spacer()
-                    switch appStateManager.notificationAuthStatus {
-                    case .authorized:
-                        Label("Allowed", systemImage: "checkmark.circle.fill")
-                            .foregroundStyle(.green)
-                    case .denied:
-                        Button(action: openSettings) {
-                            Label("Denied - Go to Settings", systemImage: "xmark.circle.fill")
-                                .foregroundStyle(.red)
+                // Notification Permission 상태 표시.
+                // 거부됐을 때는 위쪽 빨간 카드가 같은 상태와 같은 길(설정으로)을 이미 말한다 — 여기서 또 적지 않는다.
+                if appStateManager.notificationAuthStatus != .denied {
+                    HStack {
+                        Text("Notification Permission")
+                        Spacer()
+                        switch appStateManager.notificationAuthStatus {
+                        case .authorized:
+                            Label("Allowed", systemImage: "checkmark.circle.fill")
+                                .foregroundStyle(.green)
+                        case .notDetermined:
+                            Button(action: {
+                                appStateManager.requestNotificationPermission()
+                            }) {
+                                Label("Request Permission", systemImage: "questionmark.circle.fill")
+                                    .foregroundStyle(.orange)
+                            }
+                        default:
+                            Text("Unknown")
+                                .foregroundStyle(.secondary)
                         }
-                    case .notDetermined:
-                        Button(action: {
-                            appStateManager.requestNotificationPermission()
-                        }) {
-                            Label("Request Permission", systemImage: "questionmark.circle.fill")
-                                .foregroundStyle(.orange)
-                        }
-                    default:
-                        Text("Unknown")
-                            .foregroundStyle(.secondary)
                     }
                 }
 
@@ -706,10 +638,6 @@ struct NoticeSettingView: View {
                         }
                     }
                     .foregroundStyle(.primary)
-
-                    Text("Test notification will be sent 1 second after pressing the button")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
                 }
             }
 
@@ -746,8 +674,7 @@ struct NoticeSettingView: View {
         Form {
             // 타이머를 쓰는 중에 물어본 답이 여기로 온다. 여기서 바꾸면 안내도 따라 바뀐다 —
             // "없음"으로 두면 그 기기 이야기는 다시 나오지 않는다.
-            Section(header: Text("My Devices"),
-                    footer: Text("Rereminder points you to the devices you have, and stays quiet about the ones you don't. Set a device to No and it won't be mentioned again.")) {
+            Section(footer: Text("Rereminder points you to the devices you have, and stays quiet about the ones you don't. Set a device to No and it won't be mentioned again.")) {
                 deviceOwnershipRow(title: "Apple Watch", systemImage: "applewatch", raw: $watchOwnershipRaw)
                 // 가지고 있다고 한 기기만 연결 상태를 보여준다 — 없는 기기의 연결 상태는 의미가 없다.
                 if watchOwnershipRaw == DeviceOwnership.Answer.yes.rawValue,
@@ -1050,9 +977,6 @@ extension NoticeSettingView {
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         #endif
     }
-
-    /// 프리셋 초 → "1:00" 표기 (M:SS 통일)
-    private func presetLabel(_ sec: Int) -> String { TimeMapper.mmss(sec) }
 
     private func openSettings() {
         #if targetEnvironment(macCatalyst)

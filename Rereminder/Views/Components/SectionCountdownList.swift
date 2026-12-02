@@ -64,8 +64,9 @@ struct SectionCountdownList: View {
         let color = SectionPalette.color(segment.index)
         let remaining = TimerSections.remainingSeconds(of: segment, elapsedSec: elapsedSec)
 
-        return VStack(alignment: .leading, spacing: 1) {
-          HStack(spacing: 10) {
+        // ⚠️ 줄 아래에 "시작 20분 후 · 종료 10분 전"을 다시 적지 말 것(2026-11-29 에 뺐다) — 남은 시간 숫자와
+        //    길이 막대가 이미 그 구간을 말한다. 경계 시각은 VoiceOver 값으로만 남긴다(`boundaryText`).
+        return HStack(spacing: 10) {
             marker(phase: phase, color: color)
 
             Text(verbatim: Self.mmss(remaining))
@@ -90,15 +91,6 @@ struct SectionCountdownList: View {
 
             // 길이에 비례한 막대 — 숫자가 못 하는 "이 구간이 저 구간의 두 배"를 눈으로 보여준다.
             bar(segment: segment, remaining: remaining, color: color)
-          }
-            // 이 구간이 끝나며 울릴 알림이 언제인가 — 숫자(남은 시간)만으로는 "그게 몇 분 지점이지"를 다시 세야 한다.
-            Text(verbatim: boundaryText(of: segment))
-                .font(.body)
-                .foregroundStyle(.primary.opacity(0.75))
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                // 점 폭 + 간격만큼 들여 시간 글자와 왼쪽을 맞춘다.
-                .padding(.leading, 24)
         }
         .opacity(dimming(for: phase))
         .padding(.horizontal, 12)
@@ -114,7 +106,7 @@ struct SectionCountdownList: View {
         .accessibilityAddTraits(phase == .active ? .isSelected : [])
     }
 
-    /// 구간이 끝나는 자리를 두 가지로 읽는다: "시작 20분 후 · 종료 10분 전". 마지막 구간은 끝이 곧 종료다.
+    /// 구간이 끝나는 자리 — 화면에는 적지 않고 VoiceOver 값으로만 읽는다: "시작 20분 후 · 종료 10분 전". 마지막 구간은 끝이 곧 종료다.
     private func boundaryText(of segment: TimerSections.Segment) -> String {
         Self.boundaryText(endSec: segment.endSec, totalSec: segments.last?.endSec ?? segment.endSec)
     }

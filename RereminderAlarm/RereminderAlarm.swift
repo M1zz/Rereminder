@@ -493,9 +493,12 @@ struct SetupTile: View {
                 IconDialTime { Text(item.mainSeconds.map(iconClockText) ?? item.durationText) }
             }
             // 사용자가 지은 이름, 또는 알림 시각("5분 전, 1분 전"). 재생 표시가 '누르면 시작'을 말한다.
+            // 이름이 비면 시간을 다시 쓰지 않는다. 링 가운데가 이미 말한다.
             HStack(spacing: 4) {
                 Image(systemName: "play.fill").foregroundStyle(SharedAccent.color)
-                Text(item.name.isEmpty ? item.durationText : item.name).foregroundStyle(.secondary)
+                if !item.name.isEmpty {
+                    Text(item.name).foregroundStyle(.secondary)
+                }
             }
             .font(.caption.weight(.semibold))
             .lineLimit(1)

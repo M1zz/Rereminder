@@ -29,13 +29,20 @@ struct PhoneSetupListView: View {
                 }
             } label: {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title(setup))
-                        .font(.headline)
-                        .lineLimit(2)
-                    Text(detail(setup))
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                        .monospacedDigit()
+                    if let name = name(setup) {
+                        Text(name)
+                            .font(.headline)
+                            .lineLimit(2)
+                        Text(detail(setup))
+                            .font(.body)
+                            .foregroundStyle(.secondary)
+                            .monospacedDigit()
+                    } else {
+                        // 이름이 없으면 시간이 곧 이름이다 — 같은 시간을 두 줄에 적지 않는다.
+                        Text(detail(setup))
+                            .font(.headline)
+                            .monospacedDigit()
+                    }
                 }
                 .padding(.vertical, DSSpacing.xs)
             }
@@ -48,9 +55,10 @@ struct PhoneSetupListView: View {
         max(0, setup.mainSeconds - 60) / 60 >= 1
     }
 
-    private func title(_ setup: PhoneSetup) -> String {
+    /// 첫 줄에 적을 이름. 이름 없이 저장한 설정이면 nil.
+    private func name(_ setup: PhoneSetup) -> String? {
         if setup.isCurrentDial { return String(localized: "iPhone dial") }
-        return setup.name.isEmpty ? TimeModel.clock(setup.mainSeconds) : setup.name
+        return setup.name.isEmpty ? nil : setup.name
     }
 
     private func detail(_ setup: PhoneSetup) -> String {

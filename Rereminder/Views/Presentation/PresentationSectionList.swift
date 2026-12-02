@@ -40,6 +40,9 @@ struct PresentationSectionList: View {
                         row(segment)
                             .id(segment.index)
                     }
+                    #if targetEnvironment(macCatalyst)
+                    if isEditable { stickyPresenterLine }
+                    #endif
                 }
                 .padding(.horizontal, 16)
                 // 알림 토글로 구간이 나뉘거나 합쳐질 때 부드럽게
@@ -228,6 +231,33 @@ struct PresentationSectionList: View {
         .accessibilityElement(children: .combine)
         .transition(.opacity.combined(with: .move(edge: .bottom)))
     }
+
+    #if targetEnvironment(macCatalyst)
+    /// 맥에서만: 짜 둔 전체 시간을 StickyPresenter(Keynote 위에 뜨는 타이머)의 입력 칸에 채워 연다.
+    /// 그 앱의 타이머는 구간이 없어 전체 시간 하나만 넘긴다. 시작은 그쪽에서 사람이 누른다.
+    /// 앱이 없으면 Mac App Store 의 그 앱 페이지를 연다.
+    @ViewBuilder
+    private var stickyPresenterLine: some View {
+        if let total = segments.last?.endSec, total > 0 {
+            Button {
+                guard let url = URL(string: "stickypresenter://handoff/timer?seconds=\(total)") else { return }
+                UIApplication.shared.open(url) { opened in
+                    guard !opened, let store = URL(string: "https://apps.apple.com/app/id6778457299") else { return }
+                    Task { @MainActor in UIApplication.shared.open(store) }
+                }
+            } label: {
+                Label(String(localized: "Open this time in StickyPresenter"), systemImage: "arrow.up.forward.app")
+                    .font(DSFont.callout)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, DSSpacing.lg)
+                    .padding(.vertical, DSSpacing.xs)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+        }
+    }
+    #endif
 
     private func flashSaved(_ index: Int) {
         withAnimation(.easeInOut(duration: 0.2)) { justSavedIndex = index }

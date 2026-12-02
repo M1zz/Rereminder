@@ -41,8 +41,9 @@ enum DSColor {
 
     // MARK: - 시계 사전 알림 마커
 
-    /// 사전 알림 마커 색 (선명한 주황)
-    static let marker = Color(red: 1.0, green: 0.6, blue: 0.0)
+    /// 사전 알림 마커 색 (주황). 글자로도 쓰여서 밝은 화면에서는 진한 주황(흰 바탕 5.1:1,
+    /// 대비 증가 7.8:1), 어두운 화면에서는 선명한 주황(검정 바탕 9.8:1). 워치는 늘 선명한 주황.
+    static let marker = Color("MarkerColor")
 }
 
 // MARK: - 다이얼 손잡이의 입체감

@@ -2,24 +2,18 @@
 //  AlertPresetButtons.swift
 //  Rereminder
 //
-//  알림 프리셋 저장과 알림 문구, `+` 가 켤 다음 시간(`AlertPresets`).
-//  프리셋(기본 1·3·5분)은 설정에서 사용자가 변경 가능
+//  알림 문구와 다음에 켤 알림 시간(`AlertPresets`).
 //
 
 import Foundation
 
-/// 미리 알림 프리셋 저장 (UserDefaults, "60,180,300" 형태)
+/// 미리 알림 프리셋 ("60,180,300" 형태)
 enum AlertPresets {
-    static let storageKey = "alertPresetOffsets"
     static let defaultRaw = "60,180,300"
 
     static func decode(_ raw: String) -> [Int] {
         let list = raw.split(separator: ",").compactMap { Int($0) }.filter { $0 > 0 }
         return list.isEmpty ? [60, 180, 300] : Array(Set(list)).sorted()
-    }
-
-    static func encode(_ list: [Int]) -> String {
-        Array(Set(list.filter { $0 > 0 })).sorted().map(String.init).joined(separator: ",")
     }
 
     /// 문장 안에서 칠할 시간 부분. "5분 전"의 "5분", "17:40 전"의 "17:40".

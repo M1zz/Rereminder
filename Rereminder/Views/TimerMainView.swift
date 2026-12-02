@@ -360,7 +360,7 @@ struct TimerMainView: View {
                     SectionCountdownList(
                         segments: derivedSegments,
                         elapsedSec: elapsedSec,
-                        maxHeight: availableHeight * (isSideBySide ? 0.9 : 0.32)
+                        maxHeight: availableHeight * (isSideBySide ? 0.9 : 0.22)
                     )
                         .transition(.opacity)
                 } else if isProgressMode && !screenVM.nextAlertText.isEmpty
@@ -374,7 +374,7 @@ struct TimerMainView: View {
                     ZStack(alignment: .bottom) {
                         if reservesCountdownSpace {
                             SectionCountdownList(segments: derivedSegments, elapsedSec: 0,
-                                                 maxHeight: availableHeight * 0.32)
+                                                 maxHeight: availableHeight * 0.22)
                                 .hidden()
                                 .accessibilityHidden(true)
                         }
@@ -540,6 +540,12 @@ struct TimerMainView: View {
                 for: NSUbiquitousKeyValueStore.didChangeExternallyNotification)) { _ in
                 macLinkStatus = DevicePresence.status(of: .mac)
             }
+            #if targetEnvironment(macCatalyst)
+            // ⌃⌥⌘Space 를 쉬는 동안 누르면 — 시작 버튼을 누른 것과 같은 길(`MenuBarManager.toggle`).
+            .onReceive(NotificationCenter.default.publisher(for: .startCurrentDialRequested)) { _ in
+                if screenVM.state == .idle || screenVM.state == .finished { primaryTapped() }
+            }
+            #endif
         }
         // 빈 곳을 탭하면 키보드 내림.
         // ⚠️ 편집 중이 아닐 때는 아예 인식하지 않는다(mask: .none) — 다이얼을 만지는 평상시에
@@ -594,7 +600,8 @@ struct TimerMainView: View {
                 }
             }
         } message: {
-            Text("Notification permission is required for timer alerts.\n\nWithout permission:\n• You won't receive pre-alerts\n• You won't receive end alerts\n• Notifications won't work in background\n\nPlease enable notifications in Settings.")
+            // 원 아래 안내 줄(`NotificationOffBanner`)과 같은 한 문장 — 왜 필요한지만 말한다.
+            Text("Notifications are off, so nothing rings once the screen is off.")
         }
     }
 
