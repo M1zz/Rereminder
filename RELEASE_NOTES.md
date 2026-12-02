@@ -9,6 +9,190 @@ DeployBar 가 배포할 때 아래 버전 절의 언어별 문구를 읽어 스�
 사용자에게 무엇이 좋아졌는지만 쓴다. 내부 구조나 빌드 설정 이야기는 쓰지 않는다.
 언어마다 다시 쓴다. 기계번역하지 말고 항목 수와 순서만 맞춘다.
 
+## 2026.49.1
+
+### 앱스토어 (한국어)
+
+워치에서 정지와 확인이 정확해졌어요
+Mac에서 단축키와 항상 위에 두기를 써요
+밝은 화면에서도 알림 표시가 잘 보여요
+화면을 더 깔끔하게 정리했어요
+
+### App Store (English)
+
+Watch controls are more reliable
+Shortcuts and Always on Top on Mac
+Alerts are easier to see in Light Mode
+Cleaner, simpler screens
+
+### App Store (en-GB)
+
+Watch controls are more reliable
+Shortcuts and Always on Top on Mac
+Alerts are easier to see in Light Mode
+Cleaner, simpler screens
+
+### App Store (Japanese)
+
+Watchでの停止と確認が正確に
+Macでショートカットと最前面表示に対応
+ライトモードでも通知が見やすく
+画面をすっきり整理しました
+
+### App Store (zh-Hans)
+
+手表上的停止和确认更准确
+Mac 支持快捷键和窗口置顶
+浅色模式下提醒更清晰
+界面更清爽
+
+### App Store (zh-Hant)
+
+手錶上的停止與確認更準確
+Mac 支援快速鍵與視窗置頂
+淺色模式下提醒更清楚
+畫面更清爽
+
+### App Store (German)
+
+Zuverlässigere Steuerung auf der Watch
+Kurzbefehle und Vordergrund am Mac
+Hinweise im hellen Modus besser lesbar
+Aufgeräumtere Ansichten
+
+### App Store (French)
+
+Commandes plus fiables sur la Watch
+Raccourcis et premier plan sur Mac
+Alertes plus lisibles en mode clair
+Des écrans plus épurés
+
+### App Store (Spanish)
+
+Controles más fiables en el Watch
+Atajos y siempre visible en Mac
+Avisos más visibles en modo claro
+Pantallas más limpias
+
+### App Store (pt-BR)
+
+Controles mais confiáveis no Watch
+Atalhos e sempre no topo no Mac
+Alertas mais visíveis no modo claro
+Telas mais limpas
+
+### App Store (pt-PT)
+
+Controlos mais fiáveis no Watch
+Atalhos e sempre à frente no Mac
+Alertas mais visíveis no modo claro
+Ecrãs mais limpos
+
+### App Store (Italian)
+
+Controlli più affidabili su Watch
+Scorciatoie e primo piano su Mac
+Avvisi più visibili in modalità chiara
+Schermate più pulite
+
+### App Store (Russian)
+
+Управление на часах стало точнее
+Сочетания клавиш и поверх окон на Mac
+Сигналы лучше видны в светлой теме
+Экраны стали чище
+
+### App Store (Czech)
+
+Spolehlivější ovládání na hodinkách
+Zkratky a okno navrchu na Macu
+Upozornění lépe vidět ve světlém režimu
+Přehlednější obrazovky
+
+### App Store (Danish)
+
+Mere pålidelig styring på uret
+Genveje og altid øverst på Mac
+Advarsler ses bedre i lys tilstand
+Mere overskuelige skærme
+
+### App Store (Greek)
+
+Πιο αξιόπιστος έλεγχος στο ρολόι
+Συντομεύσεις και πάντα μπροστά στο Mac
+Ειδοποιήσεις πιο ευδιάκριτες
+Πιο καθαρές οθόνες
+
+### App Store (Finnish)
+
+Luotettavampi ohjaus kellossa
+Pikanäppäimet ja aina päällä Macissa
+Hälytykset näkyvät paremmin
+Selkeämmät näkymät
+
+### App Store (Indonesian)
+
+Kontrol di jam tangan lebih andal
+Pintasan dan selalu di atas di Mac
+Peringatan lebih jelas di mode terang
+Tampilan lebih rapi
+
+### App Store (Norwegian)
+
+Mer pålitelig styring på klokken
+Hurtigtaster og alltid øverst på Mac
+Varsler synes bedre i lys modus
+Ryddigere skjermer
+
+### App Store (Dutch)
+
+Betrouwbaardere bediening op Watch
+Sneltoetsen en altijd bovenop op Mac
+Meldingen beter zichtbaar in licht
+Overzichtelijkere schermen
+
+### App Store (Polish)
+
+Pewniejsze sterowanie na zegarku
+Skróty i okno na wierzchu na Macu
+Alerty lepiej widoczne w trybie jasnym
+Bardziej przejrzyste ekrany
+
+### App Store (Swedish)
+
+Pålitligare styrning på klockan
+Kortkommandon och alltid överst på Mac
+Varningar syns bättre i ljust läge
+Renare skärmar
+
+### App Store (Thai)
+
+ควบคุมบนนาฬิกาได้แม่นยำขึ้น
+ปุ่มลัดและวางไว้บนสุดบน Mac
+การแจ้งเตือนเห็นชัดขึ้นในโหมดสว่าง
+หน้าจอเรียบง่ายขึ้น
+
+### App Store (Turkish)
+
+Saatte kontroller daha güvenilir
+Mac'te kısayollar ve hep üstte
+Uyarılar açık modda daha net
+Daha sade ekranlar
+
+### App Store (Vietnamese)
+
+Điều khiển trên đồng hồ ổn định hơn
+Phím tắt và luôn ở trên cùng trên Mac
+Cảnh báo rõ hơn ở chế độ sáng
+Màn hình gọn gàng hơn
+
+### App Store (Arabic)
+
+تحكم أدق على الساعة
+اختصارات ونافذة في المقدمة على Mac
+التنبيهات أوضح في الوضع الفاتح
+شاشات أكثر ترتيبًا
+
 ## 2.3.14
 
 ### 앱스토어 (한국어)
