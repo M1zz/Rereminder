@@ -120,6 +120,10 @@ struct TimerUnifiedView: View {
     /// 무료 기간에 저절로 저장된 설정을 지운다는 안내 (`AutoSavedSetups`). 문턱 뒤 한 번.
     @State private var showAutoSavedCleanup = false
     @State private var autoSavedCandidates: [Timer] = []
+    #if DEBUG
+    /// `-screenshotAutoSavedCleanup YES` — 정리 안내 화면만 예시 목록으로 띄운다(버튼은 닫기만 한다, 아무것도 지우지 않는다).
+    @State private var previewAutoSavedCleanup = false
+    #endif
     /// 혜택 변경 안내가 떠 있는가 — 떠 있으면 다른 안내는 전부 양보한다.
     private var isShowingPlanChangeNotice: Bool { showFounderWelcome || showFreeUseReached || showAutoSavedCleanup }
 
@@ -280,6 +284,18 @@ struct TimerUnifiedView: View {
                    let lesson = FeatureLesson(rawValue: raw) {
                     activeLesson = lesson
                 }
+                if UserDefaults.standard.bool(forKey: "screenshotAutoSavedCleanup") {
+                    previewAutoSavedCleanup = true
+                }
+            }
+            .sheet(isPresented: $previewAutoSavedCleanup) {
+                AutoSavedCleanupView(
+                    templates: [
+                        Timer(name: "Main 25 min / Pre-alert 5 min", mainSeconds: 1500, prealertOffsetsSec: [300]),
+                        Timer(name: "Main 10 min / Pre-alert 3 min, 1 min", mainSeconds: 600, prealertOffsetsSec: [180, 60]),
+                        Timer(name: "Main 45 min / Pre-alert 10 min", mainSeconds: 2700, prealertOffsetsSec: [600])
+                    ],
+                    onRemove: {}, onKeep: {})
             }
             #endif
             .paywallGate(

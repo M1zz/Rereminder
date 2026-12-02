@@ -85,6 +85,7 @@ class TimerViewModel: ObservableObject, Identifiable {
     }
 
     func stop() {
+        let stoppedTimerStart = startDate
         stopTimer()
         startDate = nil
         pauseDate = nil
@@ -97,9 +98,9 @@ class TimerViewModel: ObservableObject, Identifiable {
         EscalatingAlert.acknowledgeEverywhere()
         clearState()
 
-        // iOS로 Timer Stop 메시지 전송
+        // iOS로 Timer Stop 메시지 전송 — 어느 타이머인지 함께 실어, 연결이 끊겨 있어도 대기열로 닿게 한다
         Task { @MainActor in
-            WatchConnectivityManager.shared.sendTimerStop()
+            WatchConnectivityManager.shared.sendTimerStop(timerStartedAt: stoppedTimerStart)
         }
     }
 

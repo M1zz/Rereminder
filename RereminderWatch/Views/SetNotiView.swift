@@ -9,9 +9,17 @@ import SwiftUI
 import UserNotifications
 
 struct SetNotiView: View {
-    @ObservedObject var viewModel: SetNotiViewModel
+    /// ⚠️ `TimerView` 와 같은 이유로 `@StateObject` + `@autoclosure` 다. 예전에는 `@ObservedObject` 라,
+    ///    부르는 쪽(`SettingView`)이 다시 그려질 때마다(아이폰 설정이 도착하는 순간 등) 새 뷰모델로 갈아 끼워져
+    ///    고르던 알림이 풀렸다.
+    @StateObject private var viewModel: SetNotiViewModel
 
     @Binding var path: [NavigationTarget]
+
+    init(viewModel: @autoclosure @escaping () -> SetNotiViewModel, path: Binding<[NavigationTarget]>) {
+        self._viewModel = StateObject(wrappedValue: viewModel())
+        self._path = path
+    }
 
     @State private var showingCustomSheet = false
     @State private var customMinutes = 1

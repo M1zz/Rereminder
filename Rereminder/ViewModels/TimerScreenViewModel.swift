@@ -88,6 +88,9 @@ final class TimerScreenViewModel: ObservableObject {
 
     // MARK: - Watch Connectivity (단일 진입점)
 
+    /// 워치에서 받아 온 타이머가 워치에서 시작된 시각(워치가 보낸 값). 늦게 온 정지가 같은 타이머인지 가른다.
+    private var watchTimerStartedAt: TimeInterval?
+
     private func setupWatchConnectivity() {
         let connectivity = WatchConnectivityManager.shared
 
@@ -97,6 +100,7 @@ final class TimerScreenViewModel: ObservableObject {
             // ⚠️ `timerVM.start()` 로 걸지 말 것 — 아이폰이 이 타이머의 주인(`.primary`)이 되어
             //    "손목 먼저, 30초 뒤 폰 합류" 순서가 깨지고 AlarmKit 알람까지 곧바로 울린다.
             self.applyCloudUIFields(mainSeconds: mainSeconds, offsets: syncData.prealertOffsets)
+            self.watchTimerStartedAt = syncData.timestamp
             self.timerVM.applyWatchRunning(
                 mainSeconds: mainSeconds,
                 prealertOffsets: syncData.prealertOffsets,
@@ -116,8 +120,18 @@ final class TimerScreenViewModel: ObservableObject {
         }
 
         connectivity.onTimerStop = { [weak self] in
-            self?.timerVM.stop()
+            self?.timerVM.stop(fromWatch: true)
             self?.showToast?(String(localized: "⌚️ Stopped from Watch"))
+        }
+
+        // 연결이 끊긴 채 워치에서 정지하면 즉시 메시지는 버려지고 대기열로 늦게 온다.
+        // ⚠️ **그 워치 타이머를 지금도 따라 돌리고 있을 때만** 멈춘다 — 이 기기에서 건 타이머나
+        //    그 뒤에 받은 다른 타이머를 늦게 온 정지가 멈추면 안 된다. 확실하지 않으면 아무것도 하지 않는다.
+        connectivity.onQueuedTimerStop = { [weak self] timerStart in
+            guard let self, self.timerVM.followsWatchTimer,
+                  let started = self.watchTimerStartedAt, abs(started - timerStart) < 5 else { return }
+            self.timerVM.stop(fromWatch: true)
+            self.showToast?(String(localized: "⌚️ Stopped from Watch"))
         }
     }
 

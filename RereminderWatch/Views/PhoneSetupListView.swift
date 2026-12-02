@@ -19,6 +19,11 @@ struct PhoneSetupListView: View {
                     // 반복은 아이폰에서 맞춘 그대로 건다 — 알림 화면에서 고칠 수 없는 값이다
                     path.append(.timerViewRounds(mainDuration: setup.mainSeconds,
                                                  prealertOffsets: setup.offsets, rounds: rounds))
+                } else if !Self.fitsAlertScreen(setup) {
+                    // 알림 화면에 고를 칸이 하나도 없는 짧은 설정(2분 미만)은 반복처럼 그대로 건다.
+                    // 예전에는 화면이 열리고 모든 칸과 시작 버튼이 막혀 있어 걸 방법이 없었다.
+                    // 칸이 있으면 알림이 없더라도 화면을 연다 — 손목에서 알림을 더할 자리를 빼앗지 않는다.
+                    path.append(.timerViewMultiple(mainDuration: setup.mainSeconds, prealertOffsets: setup.offsets))
                 } else {
                     path.append(.phoneSetup(setup))
                 }
@@ -36,6 +41,11 @@ struct PhoneSetupListView: View {
             }
         }
         .navigationTitle(Text("From iPhone"))
+    }
+
+    /// 알림 화면에 고를 수 있는 칸이 있는가 — 칸은 1분 단위이고 끝나기 1분 전까지다(`SetNotiViewModel.maxSelectableSeconds`).
+    static func fitsAlertScreen(_ setup: PhoneSetup) -> Bool {
+        max(0, setup.mainSeconds - 60) / 60 >= 1
     }
 
     private func title(_ setup: PhoneSetup) -> String {

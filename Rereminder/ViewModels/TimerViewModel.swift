@@ -286,10 +286,14 @@ final class TimerViewModel: ObservableObject {
         pushCloudRunning()
     }
 
-    func stop() {
+    /// 워치에서 받아 와 따라 돌리는 타이머인가(손목이 주인이다).
+    var followsWatchTimer: Bool { state != .idle && engine.escalationRole == .secondary }
+
+    /// - Parameter fromWatch: 워치가 멈추고 보낸 정지를 따르는가 — 그때는 "확인했다"를 되돌려 보내지 않는다.
+    func stop(fromWatch: Bool = false) {
         let wasSyncable = engine.timeMultiplier == 1.0
         saveTimerRecord(finished: state == .overtime || state == .finished)
-        engine.stop()
+        engine.stop(acknowledgeOtherDevices: !fromWatch)
         currentRound = 0
         state = .idle
         endLiveActivity()

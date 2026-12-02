@@ -937,6 +937,9 @@ false 를 적었다. 그런데 `Transaction.currentEntitlements` 는 **App Store
   iPhone 이 `.secondary` 가 되는 조건은 **워치가 돌리는 타이머를 받아 왔을 때**
   (`TimerEngine.applyRemoteRunning`)이고, 직접 시작한 타이머는 `.primary` 다.
   ⚠️ 워치 시작을 받는 `onTimerStart` 에서 `timerVM.start()` 를 부르지 말 것 — `applyWatchRunning` 이 받는다.
+  워치의 정지는 즉시 메시지 + 대기열(`transferUserInfo`, 멈춘 타이머의 시작 시각을 싣는다) 두 길로 간다. 대기열로 늦게 온 정지는
+  아이폰이 **그 시각의 워치 타이머를 지금도 따라 돌릴 때만** 따른다(`onQueuedTimerStop`) — 아이폰에서 건 타이머를 멈추면 안 된다.
+  ⚠️ 워치에서 온 정지를 따를 때는 "확인했다"를 되돌려 보내지 않는다(`stop(fromWatch:)`). 늦게 도착해 워치에서 곧바로 건 다음 타이머의 되풀이를 걷었다.
   ⚠️ 둘 다 primary 로 두면 동시에 울려 "번진다"는 뜻이 사라진다.
 - ⚠️ **반대 방향(iPhone → 워치)은 성립하지 않는다.** 워치 앱은 폰이 시작한 타이머를 받아
   처리하지 않고, 무엇보다 **꺼져 있는 워치 앱은 알림을 미리 깔 수 없다.** 대신 iOS 알림은

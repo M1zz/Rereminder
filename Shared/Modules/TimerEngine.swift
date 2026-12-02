@@ -212,7 +212,10 @@ final class TimerEngine {
         state = r > 0 ? .running : .overtime
     }
 
-    func stop() {
+    /// - Parameter acknowledgeOtherDevices: 다른 기기에도 "확인했다"를 보내는가. 다른 기기가 이미 멈추고 보낸 정지를
+    ///   따라 멈출 때는 false — 그 기기는 이미 모두에게 알렸고, 되돌려 보내면 늦게 도착해 그 기기에서 곧바로 건
+    ///   다음 타이머의 되풀이까지 걷을 수 있다.
+    func stop(acknowledgeOtherDevices: Bool = true) {
         let wasActive = (state == .running || state == .paused)
         // 끝난 뒤(오버타임) 정지하는 것도 "확인했다"다 — 빠져 있어서 워치에서 건 타이머가 끝난 뒤 여기서 멈춰도
         // 손목은 되풀이 상한까지 계속 울렸다. 취소 지표에는 넣지 않는다(끝까지 간 타이머다).
@@ -236,7 +239,11 @@ final class TimerEngine {
         #if !APPCLIP
         if acknowledges {
             // 정지는 "확인했다"이기도 하다 — 워치에서 뒤늦게 합류할 알림까지 함께 멈춘다.
-            EscalatingAlert.acknowledgeEverywhere()
+            if acknowledgeOtherDevices {
+                EscalatingAlert.acknowledgeEverywhere()
+            } else {
+                EscalatingAlert.cancel()
+            }
         }
         if wasActive {
             AnalyticsManager.log(.timerCancelled(remainingSeconds: remainingForCancel))

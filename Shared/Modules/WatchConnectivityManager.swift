@@ -60,6 +60,8 @@ class WatchConnectivityManager: NSObject, ObservableObject {
     var onTimerStop: (() -> Void)?
     /// 다른 기기에서 종료 알림을 확인했다 — 이 기기의 되풀이도 멈춰야 한다.
     var onAlertAcknowledged: (() -> Void)?
+    /// 대기열로 늦게 온 워치의 정지(멈춘 타이머의 시작 시각). 아이폰만 쓴다.
+    var onQueuedTimerStop: ((TimeInterval) -> Void)?
 
     private override init() {
         super.init()
@@ -136,8 +138,16 @@ class WatchConnectivityManager: NSObject, ObservableObject {
         ])
     }
 
-    func sendTimerStop() {
+    /// - Parameter timerStartedAt: 멈춘 타이머가 시작된 시각(워치만 넘긴다). 있으면 대기열로도 보낸다 —
+    ///   즉시 메시지는 연결이 끊겨 있으면 버려져, 아이폰이 이미 멈춘 타이머의 알림을 울렸다.
+    ///   받는 쪽은 그 시각의 타이머를 지금도 따라 돌릴 때만 멈춘다(`onQueuedTimerStop`).
+    func sendTimerStop(timerStartedAt: Date? = nil) {
         send(["action": "stop"])
+        guard let timerStartedAt, WCSession.isSupported(),
+              WCSession.default.activationState == .activated else { return }
+        WCSession.default.transferUserInfo(["action": "stop",
+                                            "timerStart": timerStartedAt.timeIntervalSince1970,
+                                            "timestamp": Date().timeIntervalSince1970])
     }
 
     /// **종료 알림을 확인했다**를 다른 기기에 알린다 — 거기서도 되풀이를 멈추라는 뜻.
@@ -417,9 +427,16 @@ extension WatchConnectivityManager: WCSessionDelegate {
     /// 앱이 꺼져 있는 동안 쌓인 것도 여기로 온다 — "확인했다"가 반드시 닿아야 하는 경로.
     nonisolated func session(_ session: WCSession, didReceiveUserInfo userInfo: [String: Any]) {
         Task { @MainActor in
-            guard userInfo["action"] as? String == "acknowledgeAlert" else { return }
-            EscalatingAlert.cancel()
-            onAlertAcknowledged?()
+            switch userInfo["action"] as? String {
+            case "acknowledgeAlert":
+                EscalatingAlert.cancel()
+                onAlertAcknowledged?()
+            case "stop":
+                // 대기열로 늦게 온 워치의 정지 — 어느 타이머인지 실려 있을 때만 넘긴다.
+                if let timerStart = userInfo["timerStart"] as? TimeInterval { onQueuedTimerStop?(timerStart) }
+            default:
+                break
+            }
         }
     }
 
@@ -469,6 +486,8 @@ final class WatchConnectivityManager: ObservableObject {
     var onTimerResume: (() -> Void)?
     var onTimerStop: (() -> Void)?
     var onAlertAcknowledged: (() -> Void)?
+    /// 대기열로 늦게 온 워치의 정지(멈춘 타이머의 시작 시각). 아이폰만 쓴다.
+    var onQueuedTimerStop: ((TimeInterval) -> Void)?
 
     private init() {}
 
