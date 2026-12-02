@@ -61,33 +61,7 @@ struct PresentationScriptPanel: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: DSSpacing.sm) {
-            HStack(spacing: DSSpacing.xs) {
-                Circle()
-                    .fill(color)
-                    .frame(width: 8, height: 8)
-                // 구간 이름은 사용자가 쓴 글이라 얼마든지 길어진다 — 한 줄에서 끝을 줄이고,
-                // 조금 넘치는 정도는 글자 간격을 좁혀 다 보이게 한다.
-                Text(sectionName)
-                    .font(DSFont.callout.weight(.semibold))
-                    .lineLimit(1)
-                    .truncationMode(.tail)
-                    .allowsTightening(true)
-                Spacer(minLength: DSSpacing.sm)
-                if isSlideshow {
-                    Text(verbatim: "\(slideIndex + 1) / \(slides.count)")
-                        .font(DSFont.callout.weight(.semibold))
-                        .monospacedDigit()
-                        .foregroundStyle(color.onGlass)
-                        .contentTransition(.numericText())
-                } else if let nextName {
-                    Text("Next: \(nextName)")
-                        .font(DSFont.caption)
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .truncationMode(.tail)
-                        .allowsTightening(true)
-                }
-            }
+            header
 
             ScrollView {
                 // 프롬프터로 읽는다 — 화면을 내려다보는 짧은 순간에 한 줄이 잡혀야 한다.
@@ -151,6 +125,37 @@ struct PresentationScriptPanel: View {
         .accessibilityAdjustableAction { direction in
             guard isSlideshow else { return }
             go(by: direction == .increment ? 1 : -1)
+        }
+    }
+
+    // 본문과 나눠 둔다 — 한 식에 두면 형 검사가 0.3초를 넘었다.
+    private var header: some View {
+        HStack(spacing: DSSpacing.xs) {
+            Circle()
+                .fill(color)
+                .frame(width: 8, height: 8)
+            // 구간 이름은 사용자가 쓴 글이라 얼마든지 길어진다 — 한 줄에서 끝을 줄이고,
+            // 조금 넘치는 정도는 글자 간격을 좁혀 다 보이게 한다.
+            Text(sectionName)
+                .font(DSFont.callout.weight(.semibold))
+                .lineLimit(1)
+                .truncationMode(.tail)
+                .allowsTightening(true)
+            Spacer(minLength: DSSpacing.sm)
+            if isSlideshow {
+                Text(verbatim: "\(slideIndex + 1) / \(slides.count)")
+                    .font(DSFont.callout.weight(.semibold))
+                    .monospacedDigit()
+                    .foregroundStyle(color.onGlass)
+                    .contentTransition(.numericText())
+            } else if let nextName {
+                Text("Next: \(nextName)")
+                    .font(DSFont.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    .allowsTightening(true)
+            }
         }
     }
 

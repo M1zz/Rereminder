@@ -90,172 +90,7 @@ struct NoticeSettingView: View {
     // ⚠️ 의견 보내기는 첫 화면에 둔다 — 안쪽에 묻으면 불만이 있는 사람이 찾지 못한다.
     var body: some View {
         Form {
-            // Pro 상태 섹션
-            Section {
-                if store.isPro {
-                    // 누르면 **지금 누리는 혜택과 그 양**을 본다(`ProBenefitsView`).
-                    // 산 사람에게 "활성화됨" 한 줄은 영수증일 뿐이다 — 무엇을 얼마나 쓰고 있는지가 보여야 산 값이 보인다.
-                    NavigationLink {
-                        ProBenefitsView()
-                    } label: {
-                    HStack(spacing: 12) {
-                        Image(systemName: "crown.fill")
-                            .font(.title2)
-                            .foregroundStyle(.orange)
-                        VStack(alignment: .leading, spacing: 2) {
-                            HStack(spacing: 6) {
-                                Text(AppName.pro)
-                                    .font(.headline)
-                                // 값을 먼저 치른 사람에게는 표식이 남아 있어야 한다 —
-                                // 안내는 한 번뿐이지만 대접받고 있다는 사실은 계속 보여야 한다.
-                                if FoundingSupporter.isFounder {
-                                    FounderBadge()
-                                }
-                            }
-                            // 기존 사용자에게는 평생 무료임을 명시해 손해 보지 않았음을 안심시킨다
-                            Text(StoreManager.isGrandfathered
-                                 ? String(localized: "Free forever as an early supporter 🎉")
-                                 : String(localized: "All features unlocked"))
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Image(systemName: "checkmark.seal.fill")
-                            .foregroundStyle(.green)
-                            .accessibilityHidden(true)
-                    }
-                    .accessibilityElement(children: .combine)
-                    }
-                    .accessibilityHint(String(localized: "Shows what Pro unlocks and how much you use it"))
-
-                    // 약속의 상설 위치. 안내 화면은 한 번만 뜨므로, 다시 읽고 싶은 사람은 여기로 온다.
-                    if FoundingSupporter.isFounder {
-                        FounderPromiseRow()
-                        Button {
-                            showFounderWelcome = true
-                        } label: {
-                            HStack {
-                                Text("See what's changing")
-                                Spacer()
-                                Image(systemName: "chevron.forward")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                    }
-                } else if store.canRemember {
-                    // 기억 트림만 가진 사람 — 산 것을 먼저 확인시키고, 올리는 길은 그 아래 한 줄로만 둔다.
-                    // 누르면 기억으로 열린 것과 그 양, Pro 에서 더 열리는 것을 본다(`ProBenefitsView`).
-                    NavigationLink {
-                        ProBenefitsView()
-                    } label: {
-                    HStack(spacing: 12) {
-                        Image(systemName: "bookmark.fill")
-                            .font(.title2)
-                            .foregroundStyle(.orange)
-                        VStack(alignment: .leading, spacing: 2) {
-                            Text("Remember")
-                                .font(.headline)
-                            Text("Your setups are remembered")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                        }
-                        Spacer()
-                        Image(systemName: "checkmark.seal.fill")
-                            .foregroundStyle(.green)
-                            .accessibilityHidden(true)
-                    }
-                    .accessibilityElement(children: .combine)
-                    }
-                    .accessibilityHint(String(localized: "Shows what Remember unlocks and how much you use it"))
-                    // 설정의 다른 줄처럼 화면으로 넘어간다(클립키보드와 같다)
-                    NavigationLink {
-                        PaywallView(focus: .session, embedded: true)
-                    } label: {
-                        Text("Upgrade to Pro")
-                    }
-                } else {
-                    NavigationLink {
-                        PaywallView(embedded: true)
-                    } label: {
-                        HStack(spacing: 12) {
-                            Image(systemName: "crown.fill")
-                                .font(.title2)
-                                .foregroundStyle(.orange)
-                            VStack(alignment: .leading, spacing: 2) {
-                                Text("Upgrade to \(AppName.pro)")
-                                    .font(.headline)
-                                    .foregroundStyle(.primary)
-                                Text("Unlock all features · Yearly or lifetime")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                            }
-                        }
-                    }
-
-                }
-
-                // 연 구독 중인 사람. 구독 관리와 '평생으로 바꾸기' 를 늘 여기 둔다(구독 중일 때만).
-                // 평생 Pro 를 이미 가졌으면(졸업 뒤 해지 전) 바꾸기 줄은 빼고 관리만 남긴다.
-                if store.subscriptionTier > .free {
-                    Button {
-                        showManageSubscription = true
-                    } label: {
-                        HStack {
-                            Text(LeeoLadderText.manageSubscription)
-                                .foregroundStyle(.primary)
-                            Spacer()
-                            Image(systemName: "chevron.forward")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                                .accessibilityHidden(true)
-                        }
-                    }
-                    if !StoreManager.storedPurchaseFlag {
-                        Button {
-                            showGraduation = true
-                        } label: {
-                            HStack {
-                                Label(LeeoLadderText.switchToLifetimeEntry, systemImage: "infinity")
-                                    .foregroundStyle(.primary)
-                                Spacer()
-                                Image(systemName: "chevron.forward")
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                    .accessibilityHidden(true)
-                            }
-                        }
-                    }
-                }
-
-                // 무료 기간에는 왜 다 열려 있는지 한 줄로 말한다 — 모르면 언젠가 잠길까 불안하다.
-                if !store.canRemember, FreeUse.isActive {
-                    Text("All features are open while you try the app · Day \(FreeUse.days) of \(FreeUse.dayThreshold)")
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                }
-
-                // 응원도 같은 칸 — 돈 이야기는 여기 모여 있다(클립키보드와 같다). 상품이 App Store 에서 와야 선다.
-                GiftAndTipSection()
-
-                // 평생을 가진 사람은 되돌릴 구매가 없다. 나머지는 칸 끝에 복원을 둔다.
-                if !(StoreManager.storedPurchaseFlag || StoreManager.isGrandfathered) {
-                    Button {
-                        Task {
-                            await store.restorePurchases()
-                            restoreMessage = store.purchaseState == .restored
-                                ? String(localized: "Restored successfully!")
-                                : (store.errorMessage ?? String(localized: "No purchases to restore"))
-                        }
-                    } label: {
-                        Label("Restore Purchases", systemImage: "arrow.clockwise")
-                            .foregroundStyle(.secondary)
-                    }
-                    .disabled(store.purchaseState == .purchasing)
-                }
-            } header: {
-                Text("Plan & Support")
-            }
+            planSection
 
             // 기능이 단계마다 드러나는 화면에서 **전부 여는 스위치.** 예전에는 '화면 모드' 섹션 안에 있어서
             // 기능을 찾는 사람(특히 단순하게 보기를 골랐던 기존 사용자)이 화면 설정으로 읽고 지나쳤다.
@@ -337,74 +172,7 @@ struct NoticeSettingView: View {
                 }
             }
 
-            Section(header: Text("Help")) {
-                // 첫 실행의 그림과 해 보기를 그대로 다시 본다. 활용법 안쪽에도 있지만 한 겹 들어가야 해서 못 찾는다.
-                Button {
-                    showIntroReplay = true
-                } label: {
-                    Label("Watch the intro again", systemImage: "play.circle.fill")
-                }
-                .fullScreenCover(isPresented: $showIntroReplay) {
-                    IntroReplayView { showIntroReplay = false }
-                }
-
-                #if targetEnvironment(macCatalyst)
-                Button {
-                    showMacWelcome = true
-                } label: {
-                    Label("Using Rereminder on Mac", systemImage: "macbook")
-                }
-                .sheet(isPresented: $showMacWelcome) {
-                    MacWelcomeView { showMacWelcome = false }
-                }
-                #endif
-
-                NavigationLink {
-                    GuideBookView()
-                } label: {
-                    Label("How to Use This App", systemImage: "book.fill")
-                }
-
-                NavigationLink {
-                    TroubleshootingView { showFeedback = true }
-                } label: {
-                    Label("Having a problem?", systemImage: "wrench.and.screwdriver.fill")
-                }
-
-                Button {
-                    showFeedback = true
-                } label: {
-                    HStack {
-                        Label("Send Feedback", systemImage: "envelope.fill")
-                        Spacer()
-                        Image(systemName: "chevron.forward")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .foregroundStyle(.primary)
-
-                // 보낸 의견 · 답장 · 채택 선물 — 보낸 의견이 있을 때만 선다 (LeeoKit)
-                LeeoSentFeedbackRow<RereminderSpec>()
-
-                // Siri와 단축어 — 이 앱의 단축어 이름과 Siri 에게 할 말 (LeeoKit)
-                if !LeeoShortcuts.current.isEmpty {
-                    NavigationLink { LeeoShortcutsView(appName: RereminderSpec.displayName) } label: {
-                        Label(LeeoShortcutsText.entry, systemImage: "square.2.layers.3d")
-                    }
-                }
-
-                // 백업 및 복원 (LeeoKit 금고) — 문구는 LeeoKit 이 언어마다 갖고 있다.
-                NavigationLink { LeeoVaultView(appName: RereminderSpec.displayName) } label: {
-                    Label(LeeoVaultText.entry, systemImage: "externaldrive.badge.timemachine")
-                }
-
-                NavigationLink {
-                    morePage
-                } label: {
-                    Label("More", systemImage: "ellipsis.circle")
-                }
-            }
+            helpSection
 
             Section(header: Text("Info")) {
                 HStack {
@@ -440,6 +208,249 @@ struct NoticeSettingView: View {
         .sheet(isPresented: $showFounderWelcome) {
             // 설정에서 다시 열어 본 것이라 "봤음" 표시를 다시 남기지 않는다.
             FounderWelcomeView(isFirstShowing: false)
+        }
+    }
+
+    // body 를 섹션으로 나눈다 — 한 식으로 두면 형 검사만 0.8초가 걸렸다.
+    // Pro 상태 섹션
+    @ViewBuilder
+    private var planSection: some View {
+        Section {
+            if store.isPro {
+                // 누르면 **지금 누리는 혜택과 그 양**을 본다(`ProBenefitsView`).
+                // 산 사람에게 "활성화됨" 한 줄은 영수증일 뿐이다 — 무엇을 얼마나 쓰고 있는지가 보여야 산 값이 보인다.
+                NavigationLink {
+                    ProBenefitsView()
+                } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "crown.fill")
+                        .font(.title2)
+                        .foregroundStyle(.orange)
+                    VStack(alignment: .leading, spacing: 2) {
+                        HStack(spacing: 6) {
+                            Text(AppName.pro)
+                                .font(.headline)
+                            // 값을 먼저 치른 사람에게는 표식이 남아 있어야 한다 —
+                            // 안내는 한 번뿐이지만 대접받고 있다는 사실은 계속 보여야 한다.
+                            if FoundingSupporter.isFounder {
+                                FounderBadge()
+                            }
+                        }
+                        // 기존 사용자에게는 평생 무료임을 명시해 손해 보지 않았음을 안심시킨다
+                        Text(StoreManager.isGrandfathered
+                             ? String(localized: "Free forever as an early supporter 🎉")
+                             : String(localized: "All features unlocked"))
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Image(systemName: "checkmark.seal.fill")
+                        .foregroundStyle(.green)
+                        .accessibilityHidden(true)
+                }
+                .accessibilityElement(children: .combine)
+                }
+                .accessibilityHint(String(localized: "Shows what Pro unlocks and how much you use it"))
+
+                // 약속의 상설 위치. 안내 화면은 한 번만 뜨므로, 다시 읽고 싶은 사람은 여기로 온다.
+                if FoundingSupporter.isFounder {
+                    FounderPromiseRow()
+                    Button {
+                        showFounderWelcome = true
+                    } label: {
+                        HStack {
+                            Text("See what's changing")
+                            Spacer()
+                            Image(systemName: "chevron.forward")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            } else if store.canRemember {
+                // 기억 트림만 가진 사람 — 산 것을 먼저 확인시키고, 올리는 길은 그 아래 한 줄로만 둔다.
+                // 누르면 기억으로 열린 것과 그 양, Pro 에서 더 열리는 것을 본다(`ProBenefitsView`).
+                NavigationLink {
+                    ProBenefitsView()
+                } label: {
+                HStack(spacing: 12) {
+                    Image(systemName: "bookmark.fill")
+                        .font(.title2)
+                        .foregroundStyle(.orange)
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Remember")
+                            .font(.headline)
+                        Text("Your setups are remembered")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Image(systemName: "checkmark.seal.fill")
+                        .foregroundStyle(.green)
+                        .accessibilityHidden(true)
+                }
+                .accessibilityElement(children: .combine)
+                }
+                .accessibilityHint(String(localized: "Shows what Remember unlocks and how much you use it"))
+                // 설정의 다른 줄처럼 화면으로 넘어간다(클립키보드와 같다)
+                NavigationLink {
+                    PaywallView(focus: .session, embedded: true)
+                } label: {
+                    Text("Upgrade to Pro")
+                }
+            } else {
+                NavigationLink {
+                    PaywallView(embedded: true)
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: "crown.fill")
+                            .font(.title2)
+                            .foregroundStyle(.orange)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Upgrade to \(AppName.pro)")
+                                .font(.headline)
+                                .foregroundStyle(.primary)
+                            Text("Unlock all features · Yearly or lifetime")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+
+            }
+
+            // 연 구독 중인 사람. 구독 관리와 '평생으로 바꾸기' 를 늘 여기 둔다(구독 중일 때만).
+            // 평생 Pro 를 이미 가졌으면(졸업 뒤 해지 전) 바꾸기 줄은 빼고 관리만 남긴다.
+            if store.subscriptionTier > .free {
+                Button {
+                    showManageSubscription = true
+                } label: {
+                    HStack {
+                        Text(LeeoLadderText.manageSubscription)
+                            .foregroundStyle(.primary)
+                        Spacer()
+                        Image(systemName: "chevron.forward")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .accessibilityHidden(true)
+                    }
+                }
+                if !StoreManager.storedPurchaseFlag {
+                    Button {
+                        showGraduation = true
+                    } label: {
+                        HStack {
+                            Label(LeeoLadderText.switchToLifetimeEntry, systemImage: "infinity")
+                                .foregroundStyle(.primary)
+                            Spacer()
+                            Image(systemName: "chevron.forward")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .accessibilityHidden(true)
+                        }
+                    }
+                }
+            }
+
+            // 무료 기간에는 왜 다 열려 있는지 한 줄로 말한다 — 모르면 언젠가 잠길까 불안하다.
+            if !store.canRemember, FreeUse.isActive {
+                Text("All features are open while you try the app · Day \(FreeUse.days) of \(FreeUse.dayThreshold)")
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+
+            // 응원도 같은 칸 — 돈 이야기는 여기 모여 있다(클립키보드와 같다). 상품이 App Store 에서 와야 선다.
+            GiftAndTipSection()
+
+            // 평생을 가진 사람은 되돌릴 구매가 없다. 나머지는 칸 끝에 복원을 둔다.
+            if !(StoreManager.storedPurchaseFlag || StoreManager.isGrandfathered) {
+                Button {
+                    Task {
+                        await store.restorePurchases()
+                        restoreMessage = store.purchaseState == .restored
+                            ? String(localized: "Restored successfully!")
+                            : (store.errorMessage ?? String(localized: "No purchases to restore"))
+                    }
+                } label: {
+                    Label("Restore Purchases", systemImage: "arrow.clockwise")
+                        .foregroundStyle(.secondary)
+                }
+                .disabled(store.purchaseState == .purchasing)
+            }
+        } header: {
+            Text("Plan & Support")
+        }
+    }
+
+    @ViewBuilder
+    private var helpSection: some View {
+        Section(header: Text("Help")) {
+            // 첫 실행의 그림과 해 보기를 그대로 다시 본다. 활용법 안쪽에도 있지만 한 겹 들어가야 해서 못 찾는다.
+            Button {
+                showIntroReplay = true
+            } label: {
+                Label("Watch the intro again", systemImage: "play.circle.fill")
+            }
+            .fullScreenCover(isPresented: $showIntroReplay) {
+                IntroReplayView { showIntroReplay = false }
+            }
+
+            #if targetEnvironment(macCatalyst)
+            Button {
+                showMacWelcome = true
+            } label: {
+                Label("Using Rereminder on Mac", systemImage: "macbook")
+            }
+            .sheet(isPresented: $showMacWelcome) {
+                MacWelcomeView { showMacWelcome = false }
+            }
+            #endif
+
+            NavigationLink {
+                GuideBookView()
+            } label: {
+                Label("How to Use This App", systemImage: "book.fill")
+            }
+
+            NavigationLink {
+                TroubleshootingView { showFeedback = true }
+            } label: {
+                Label("Having a problem?", systemImage: "wrench.and.screwdriver.fill")
+            }
+
+            Button {
+                showFeedback = true
+            } label: {
+                HStack {
+                    Label("Send Feedback", systemImage: "envelope.fill")
+                    Spacer()
+                    Image(systemName: "chevron.forward")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .foregroundStyle(.primary)
+
+            // 보낸 의견 · 답장 · 채택 선물 — 보낸 의견이 있을 때만 선다 (LeeoKit)
+            LeeoSentFeedbackRow<RereminderSpec>()
+
+            // Siri와 단축어 — 이 앱의 단축어 이름과 Siri 에게 할 말 (LeeoKit)
+            if !LeeoShortcuts.current.isEmpty {
+                NavigationLink { LeeoShortcutsView(appName: RereminderSpec.displayName) } label: {
+                    Label(LeeoShortcutsText.entry, systemImage: "square.2.layers.3d")
+                }
+            }
+
+            // 백업 및 복원 (LeeoKit 금고) — 문구는 LeeoKit 이 언어마다 갖고 있다.
+            NavigationLink { LeeoVaultView(appName: RereminderSpec.displayName) } label: {
+                Label(LeeoVaultText.entry, systemImage: "externaldrive.badge.timemachine")
+            }
+
+            NavigationLink {
+                morePage
+            } label: {
+                Label("More", systemImage: "ellipsis.circle")
+            }
         }
     }
 

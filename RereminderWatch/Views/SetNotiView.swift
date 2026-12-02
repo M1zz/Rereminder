@@ -217,18 +217,6 @@ private struct CircleButton: View {
     }
 }
 
-private struct SettingPrimaryButtonStyle: ButtonStyle {
-    var isEnabled: Bool = true
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .frame(maxWidth: .infinity)
-            .padding()
-            .background((isEnabled ? Color.accentColor : Color.gray.opacity(0.3)).opacity(configuration.isPressed ? 0.8 : 1.0))
-            .foregroundStyle(.white)
-            .clipShape(RoundedRectangle(cornerRadius: 12))
-    }
-}
-
 // MARK: - Notification helpers
 private func requestNotificationPermissionIfNeeded(completion: @escaping (Bool) -> Void) {
     let center = UNUserNotificationCenter.current()
