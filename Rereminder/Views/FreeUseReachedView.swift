@@ -27,7 +27,8 @@ struct FreeUseReachedView: View {
                     .font(.title2.weight(.bold))
                     .fixedSize(horizontal: false, vertical: true)
 
-                Text("Your timers, pre-alerts, last setup, overtime and everything you've saved stay free.")
+                // 앱이 저절로 저장한 설정은 이어서 지운다고 알린다(`AutoSavedCleanupView`) — 그래서 "직접 저장한 것"이다.
+                Text("Your timers, pre-alerts, last setup, overtime and the setups you saved yourself stay free.")
                     .font(.body)
                     .fixedSize(horizontal: false, vertical: true)
 

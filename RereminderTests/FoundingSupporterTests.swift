@@ -178,6 +178,37 @@ final class FoundingSupporterTests: XCTestCase {
         XCTAssertFalse(FoundingSupporter.isFounder)
     }
 
+    // MARK: - 새로 깐 설치 (새 기기 · 아이패드 · 맥)
+
+    /// 개편 한참 뒤에 산 사람이 새 기기에서 처음 열었다 — 그 기기의 "지금"으로 창을 닫으면 결제가 창보다 앞서 자격이 나갔다.
+    func testFreshInstallDoesNotGrantLatePurchaser() {
+        let granted = FoundingSupporter.refreshFromCurrentState(
+            now: firstLaunch, isGrandfathered: false, isPro: true, isAutoPro: false, isFreshInstall: true)
+        XCTAssertFalse(granted, "새 설치는 지금 Pro 인지로 판정하지 않는다")
+        XCTAssertEqual(FoundingSupporter.windowClosedAt, FoundingSupporter.latestWindowClose)
+
+        let latePurchase = FoundingSupporter.latestWindowClose.addingTimeInterval(30 * 86_400)
+        XCTAssertFalse(FoundingSupporter.considerPurchase(date: latePurchase))
+        XCTAssertFalse(FoundingSupporter.isFounder)
+    }
+
+    /// 개편 전에 산 사람은 새 기기에서도 결제 시각으로 자격이 돌아온다.
+    func testFreshInstallStillGrantsEarlyPurchaser() {
+        FoundingSupporter.refreshFromCurrentState(
+            now: firstLaunch, isGrandfathered: false, isPro: true, isAutoPro: false, isFreshInstall: true)
+        let earlyPurchase = FoundingSupporter.latestWindowClose.addingTimeInterval(-30 * 86_400)
+        XCTAssertTrue(FoundingSupporter.considerPurchase(date: earlyPurchase))
+        XCTAssertTrue(FoundingSupporter.isFounder)
+    }
+
+    /// 이미 받은 자격은 새 규칙과 무관하게 그대로다.
+    func testExistingFounderUnaffectedByFreshInstallRule() {
+        FoundingSupporter.grant(.purchased)
+        FoundingSupporter.refreshFromCurrentState(
+            now: firstLaunch, isGrandfathered: false, isPro: false, isAutoPro: false, isFreshInstall: true)
+        XCTAssertTrue(FoundingSupporter.isFounder)
+    }
+
     // MARK: - 회수는 없다
 
     func testGrantIsIdempotentAndNeverOverwritesOrigin() {

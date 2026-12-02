@@ -117,8 +117,11 @@ struct TimerUnifiedView: View {
     @State private var showFounderWelcome = false
     /// 무료 기간의 문턱에 닿았다는 안내 (`FreeUse`). 한 번만 뜬다.
     @State private var showFreeUseReached = false
-    /// 혜택 변경 안내 둘 중 하나가 떠 있는가 — 떠 있으면 다른 안내는 전부 양보한다.
-    private var isShowingPlanChangeNotice: Bool { showFounderWelcome || showFreeUseReached }
+    /// 무료 기간에 저절로 저장된 설정을 지운다는 안내 (`AutoSavedSetups`). 문턱 뒤 한 번.
+    @State private var showAutoSavedCleanup = false
+    @State private var autoSavedCandidates: [Timer] = []
+    /// 혜택 변경 안내가 떠 있는가 — 떠 있으면 다른 안내는 전부 양보한다.
+    private var isShowingPlanChangeNotice: Bool { showFounderWelcome || showFreeUseReached || showAutoSavedCleanup }
 
     // 가끔 먼저 물어보는 의견 요청 — 조건 판정은 FeedbackNudge가 한다
     @State private var showFeedbackNudge = false
@@ -301,12 +304,34 @@ struct TimerUnifiedView: View {
             }
             // 문턱에 닿은 사람 — 그대로인 것을 먼저 말한다. 닫아도 잃는 것이 없다.
             .sheet(isPresented: $showFreeUseReached, onDismiss: {
-                guard showRememberPaywallAfterNotice else { return }
+                guard showRememberPaywallAfterNotice else {
+                    // 문턱을 막 알린 참이다 — 저절로 저장된 설정을 지운다는 말을 이어서 한다.
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { offerAutoSavedCleanupIfDue() }
+                    return
+                }
                 showRememberPaywallAfterNotice = false
                 rememberPaywallFocus = nil
                 showRememberPaywall = true
             }) {
                 FreeUseReachedView(onSeePlans: { showRememberPaywallAfterNotice = true })
+            }
+            // 무료 기간에 앱이 저절로 저장한 설정 — 지운다고 알리고, 남겨 달라면 남긴다.
+            // 고르지 않고 쓸어내려 닫으면 아무것도 하지 않고 다음 실행에 다시 묻는다.
+            .sheet(isPresented: $showAutoSavedCleanup) {
+                AutoSavedCleanupView(
+                    templates: autoSavedCandidates,
+                    onRemove: {
+                        if screenVM.configService.deleteKeepingHistory(autoSavedCandidates) {
+                            AutoSavedSetups.markCleaned()
+                            ActivityReporter.log("auto_saved_cleanup:removed")
+                        }
+                        autoSavedCandidates = []
+                    },
+                    onKeep: {
+                        AutoSavedSetups.markKept(autoSavedCandidates.map(\.id))
+                        ActivityReporter.log("auto_saved_cleanup:kept")
+                        autoSavedCandidates = []
+                    })
             }
             // 석 달 뒤에 돌아와 주길 기대하지 않는다 — 전날 저녁에 앱이 먼저 찾아간다.
             .sheet(isPresented: $showNextOccasion) {
@@ -564,6 +589,16 @@ struct TimerUnifiedView: View {
         minSignificantEvents: 3
     )
 
+    /// 문턱을 넘은 무료 사용자에게 저절로 저장된 설정이 있으면 지운다고 알린다(`AutoSavedSetups`).
+    private func offerAutoSavedCleanupIfDue() {
+        guard !showAutoSavedCleanup, !showFounderWelcome, !showFreeUseReached else { return }
+        let candidates = screenVM.configService.autoSavedCleanupCandidates(isNewInstall: BlankStart.isNewInstall)
+        guard AutoSavedSetups.shouldOffer(isPaid: StoreManager.canRememberSetup,
+                                          hasCandidates: !candidates.isEmpty) else { return }
+        autoSavedCandidates = candidates
+        showAutoSavedCleanup = true
+    }
+
     private func setupOnAppear() {
         #if DEBUG
         // 앱스토어 스크린샷 장면 — 안내는 하나도 띄우지 않는다(`ScreenshotScene`).
@@ -590,7 +625,7 @@ struct TimerUnifiedView: View {
         // 창단 후원자 자격을 먼저 확정한다 — 안내를 띄울지 판단하기 전에.
         // 결제 시각을 아는 StoreKit 조회는 느리므로, 지금 상태만으로 되는 판정을 먼저 한다.
         let windowWasOpen = FoundingSupporter.windowClosedAt == nil
-        FoundingSupporter.refreshFromCurrentState()
+        FoundingSupporter.refreshFromCurrentState(isFreshInstall: BlankStart.isNewInstall)
         Task { await FoundingSupporter.refreshFromStoreKit() }
 
         // 혜택 변경 안내 (최초 1회). 그랜드파더링 안내와 **같은 말을 더 자세히** 하므로,
@@ -644,6 +679,10 @@ struct TimerUnifiedView: View {
 
         screenVM.attachContext(context)
         screenVM.seedTemplatesIfNeeded()
+        // 템플릿을 읽어야 하므로 저장소를 붙인 뒤에 판정한다. 다른 안내가 뜨는 차례면 다음 실행에 온다.
+        if !isShowingPlanChangeNotice, !showWhatsNew, !showMacWelcome, !showFeedbackNudge, !showGrandfatherThanks {
+            offerAutoSavedCleanupIfDue()
+        }
         screenVM.timerVM.showToast = { toast.show(Toast($0)) }
         screenVM.showToast = { toast.show(Toast($0)) }
         screenVM.onTemplateSaved = { templatesLessonPending = true }

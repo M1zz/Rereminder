@@ -65,12 +65,20 @@ enum FoundingSupporter {
     /// 창이 아직 열려 있으면 지금으로 닫는다.
     /// - Returns: 이번 호출로 처음 닫혔으면 `true` — 그 순간 Pro 인 사람이 창단 후원자다.
     @discardableResult
-    static func closeWindowIfNeeded(now: Date = Date()) -> Bool {
+    static func closeWindowIfNeeded(now: Date = Date(), isFreshInstall: Bool = false) -> Bool {
         guard windowClosedAt == nil else { return false }
-        defaults.set(now, forKey: windowKey)
-        keychainWriteString(windowKey, Self.formatter.string(from: now))
+        // ⚠️ 새로 깐 설치(새 기기 · 아이패드 · 맥)에서 "지금"으로 닫으면, 개편 한참 뒤에 산 사람도 그 기기에서
+        //    결제가 창보다 앞서 창단 후원자가 됐다(Keychain 은 기기 사이에 넘어가지 않는다). 그런 설치에서는
+        //    개편이 나간 때로 닫는다. 이 앱을 이 기기에서 쓰던 사람(늦게 업데이트한 사람)은 그대로 "지금"이다.
+        let closedAt = isFreshInstall ? min(now, latestWindowClose) : now
+        defaults.set(closedAt, forKey: windowKey)
+        keychainWriteString(windowKey, Self.formatter.string(from: closedAt))
         return true
     }
+
+    /// 개편(2.2.4)이 스토어에 나간 때 + 심사 · 배포에 걸린 여유 일주일(2026-09-11 00:00 KST).
+    /// 새로 깐 설치는 이 시각보다 앞선 결제만 창단 후원자로 본다. ⚠️ 좁히는 쪽으로만 쓴다 — 이미 받은 자격은 그대로다.
+    static let latestWindowClose = Date(timeIntervalSince1970: 1_789_052_400)
 
     private static let formatter: ISO8601DateFormatter = {
         let formatter = ISO8601DateFormatter()
@@ -149,18 +157,24 @@ enum FoundingSupporter {
     ///
     /// 상태는 기본값으로 받아 둔다(호출부에서 평가) — 테스트에서 갈아 끼우기 위해서다.
     @discardableResult
+    ///
+    /// ⚠️ `isPro` 는 **평생 결제**만이다. 구독 · 평생 패스까지 넣으면 그것들은 개편 뒤에만 팔렸는데도
+    ///    "첫 실행에 이미 Pro"로 읽혀 평생 자격이 나갔다.
+    /// ⚠️ 새로 깐 설치(`isFreshInstall`)는 "지금 Pro 다"로 판정하지 않는다 — 결제가 언제였는지 모른다.
+    ///    그 설치는 `considerPurchase(date:)` 가 실제 결제 시각으로 판정한다.
     static func refreshFromCurrentState(
         now: Date = Date(),
         isGrandfathered: Bool = StoreManager.isGrandfathered,
-        isPro: Bool = StoreManager.isProUser,
-        isAutoPro: Bool = StoreManager.isAutoProEnvironment
+        isPro: Bool = StoreManager.storedPurchaseFlag || StoreManager.hasLegacyGiftPro,
+        isAutoPro: Bool = StoreManager.isAutoProEnvironment,
+        isFreshInstall: Bool = false
     ) -> Bool {
-        let justClosed = closeWindowIfNeeded(now: now)
+        let justClosed = closeWindowIfNeeded(now: now, isFreshInstall: isFreshInstall)
 
         if isGrandfathered {
             return grant(.grandfathered)
         }
-        guard justClosed, isPro, !isAutoPro else { return false }
+        guard justClosed, isPro, !isAutoPro, !isFreshInstall else { return false }
         return grant(.purchased)
     }
 
@@ -172,8 +186,10 @@ enum FoundingSupporter {
     ///    워치·위젯 빌드가 앱 전용 코드를 찾다가 깨진다.
     static func refreshFromStoreKit() async {
         for await result in Transaction.currentEntitlements {
+            // 가족 공유로 받은 것은 새로 자격을 만들지 않는다 — 약속은 값을 먼저 치른 사람에게 한 것이다.
             guard case .verified(let transaction) = result,
-                  transaction.productID == StoreManager.ProductID.pro.rawValue else { continue }
+                  transaction.productID == StoreManager.ProductID.pro.rawValue,
+                  transaction.ownershipType == .purchased else { continue }
             considerPurchase(date: transaction.originalPurchaseDate)
         }
     }

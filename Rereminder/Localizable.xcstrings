@@ -101538,160 +101538,6 @@
         }
       }
     },
-    "Your timers, pre-alerts, last setup, overtime and everything you've saved stay free." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تبقى مؤقتاتك وتنبيهاتك المسبقة وآخر إعداد والوقت الإضافي وكل ما حفظته مجانية."
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Časovače, upozornění, poslední nastavení, přesčas a vše uložené zůstává zdarma."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dine timere, forvarsler, seneste opsætning, overtid og alt det gemte forbliver gratis."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine Timer, Vorwarnungen, dein letztes Setup, die Überzeit und alles Gesicherte bleiben kostenlos."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Οι χρονομετρητές, οι προειδοποιήσεις, η τελευταία ρύθμιση, η υπέρβαση χρόνου και όσα αποθηκεύσατε μένουν δωρεάν."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your timers, pre-alerts, last setup, overtime and everything you've saved stay free."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tus temporizadores, avisos previos, última configuración, tiempo extra y todo lo guardado siguen gratis."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajastimet, muistutukset, viimeisimmät asetukset, yliaika ja kaikki tallennettu pysyvät ilmaisina."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vos minuteurs, pré-alertes, dernier réglage, dépassement et tout ce que vous avez enregistré restent gratuits."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Timer, peringatan awal, pengaturan terakhir, lewat waktu, dan semua yang tersimpan tetap gratis."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Timer, preavvisi, ultima configurazione, tempo extra e tutto ciò che hai salvato restano gratuiti."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "タイマー、事前アラート、前回の設定、オーバータイムの計測、保存したものはすべて無料のままです。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "타이머, 예비 알림, 마지막 설정, 초과 시간 기록, 저장해 둔 모든 것은 계속 무료예요."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Timerne, forvarslene, siste oppsett, overtid og alt du har lagret forblir gratis."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je timers, voorwaarschuwingen, laatste setup, overtijd en alles wat je hebt bewaard blijven gratis."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Minutniki, ostrzeżenia, ostatnia konfiguracja, czas po terminie i wszystko, co zapisano, pozostają bezpłatne."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seus timers, pré-alertas, última configuração, tempo extra e tudo o que você salvou continuam grátis."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Os seus temporizadores, pré-alertas, última configuração, tempo extra e tudo o que guardou continuam gratuitos."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Таймеры, сигналы, последняя настройка, овертайм и всё сохранённое остаются бесплатными."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dina timers, förvarningar, senaste upplägg, övertid och allt du sparat förblir gratis."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ตัวจับเวลา การแจ้งเตือนล่วงหน้า ชุดตั้งค่าล่าสุด เวลาเกิน และทุกอย่างที่บันทึกไว้ยังคงฟรี"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zamanlayıcılarınız, ön uyarılarınız, son ayarınız, ek süre ve kaydettiğiniz her şey ücretsiz kalır."
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hẹn giờ, báo trước, cài đặt gần nhất, quá giờ và mọi thứ đã lưu vẫn miễn phí."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "计时器、提前提醒、上次的设置、超时计时以及你保存的一切都继续免费。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "計時器、提前提醒、上次的設定、超時計時以及你儲存的一切都繼續免費。"
-          }
-        }
-      }
-    },
     "Alerts you %@ after the start" : {
       "localizations" : {
         "ar" : {
@@ -103998,6 +103844,930 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "只有在 Rereminder 顯示於螢幕上時燈光才會變化。計時器執行期間螢幕會保持開啟。"
+          }
+        }
+      }
+    },
+    "We'll remove setups the app saved for you" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "سنزيل الإعدادات التي حفظها التطبيق نيابةً عنك"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odstraníme nastavení, která aplikace uložila sama"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vi fjerner opsætninger, som appen gemte for dig"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wir entfernen Setups, die die App für dich gesichert hat"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Θα αφαιρέσουμε τις ρυθμίσεις που αποθήκευσε η εφαρμογή για εσάς"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We'll remove setups the app saved for you"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vamos a quitar las configuraciones que la app guardó por ti"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poistamme asetukset, jotka sovellus tallensi puolestasi"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nous allons supprimer les réglages enregistrés automatiquement"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kami akan menghapus pengaturan yang disimpan aplikasi untuk Anda"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuoveremo le configurazioni salvate dall’app per te"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "アプリが自動で保存した設定を削除します"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "앱이 저절로 저장한 설정을 지울게요"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vi fjerner oppsett som appen lagret for deg"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We verwijderen setups die de app voor je heeft bewaard"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuniemy konfiguracje zapisane automatycznie przez aplikację"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vamos remover as configurações que o app salvou para você"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vamos remover as configurações que a app guardou por si"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Мы удалим настройки, которые приложение сохранило само"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vi tar bort upplägg som appen sparade åt dig"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เราจะลบชุดตั้งค่าที่แอปบันทึกไว้ให้โดยอัตโนมัติ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uygulamanın sizin için kaydettiği ayarları kaldıracağız"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chúng tôi sẽ xoá các cài đặt ứng dụng tự lưu cho bạn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我们将删除应用自动保存的设置"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "我們將刪除 App 自動儲存的設定"
+          }
+        }
+      }
+    },
+    "While you used Rereminder for free, the app saved your setup each time you started a timer. We'll remove these so they don't take up your free saved setups. Your history stays." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "أثناء استخدامك Rereminder مجانًا، حفظ التطبيق إعدادك تلقائيًا في كل مرة بدأت فيها مؤقتًا. سنزيلها حتى لا تشغل أماكن إعداداتك المحفوظة المجانية. يبقى سجلك كما هو."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Když jste Rereminder používali zdarma, aplikace při každém spuštění časovače uložila vaše nastavení. Odstraníme je, aby nezabírala vaše bezplatná místa pro uložená nastavení. Historie zůstane."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mens du brugte Rereminder gratis, gemte appen din opsætning, hver gang du startede en timer. Vi fjerner dem, så de ikke optager dine gratis gemte opsætninger. Din historik bliver."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Während du Rereminder kostenlos genutzt hast, hat die App dein Setup bei jedem Timerstart automatisch gesichert. Wir entfernen diese, damit sie deine kostenlosen Plätze für gesicherte Setups nicht belegen. Dein Verlauf bleibt erhalten."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Όσο χρησιμοποιούσατε δωρεάν το Rereminder, η εφαρμογή αποθήκευε τη ρύθμισή σας κάθε φορά που ξεκινούσατε χρονόμετρο. Θα τις αφαιρέσουμε ώστε να μην πιάνουν τις δωρεάν αποθηκευμένες ρυθμίσεις σας. Το ιστορικό σας μένει."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "While you used Rereminder for free, the app saved your setup each time you started a timer. We'll remove these so they don't take up your free saved setups. Your history stays."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mientras usabas Rereminder gratis, la app guardó tu configuración cada vez que iniciabas un temporizador. Las quitaremos para que no ocupen tus configuraciones guardadas gratis. Tu historial se mantiene."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kun käytit Rereminderia ilmaiseksi, sovellus tallensi asetuksesi aina, kun käynnistit ajastimen. Poistamme ne, jotta ne eivät vie ilmaisia tallennuspaikkojasi. Historia säilyy."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pendant que vous utilisiez Rereminder gratuitement, l’app a enregistré votre réglage à chaque démarrage de minuteur. Nous allons les supprimer pour qu’ils n’occupent pas vos réglages enregistrés gratuits. Votre historique est conservé."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selama Anda memakai Rereminder gratis, aplikasi menyimpan pengaturan Anda setiap kali timer dimulai. Kami akan menghapusnya agar tidak memakai jatah pengaturan tersimpan gratis Anda. Riwayat Anda tetap ada."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mentre usavi Rereminder gratis, l’app ha salvato la tua configurazione a ogni avvio del timer. Le rimuoveremo perché non occupino le tue configurazioni salvate gratuite. La cronologia resta."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料で使っている間、タイマーを開始するたびにアプリがその設定を自動で保存していました。無料で保存できる枠を使わないよう削除します。履歴はそのまま残ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무료로 쓰는 동안 타이머를 걸 때마다 앱이 그 설정을 저절로 저장했어요. 무료로 저장할 수 있는 자리를 차지하지 않도록 지울게요. 실행 기록은 그대로 남아요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mens du brukte Rereminder gratis, lagret appen oppsettet ditt hver gang du startet en timer. Vi fjerner dem så de ikke tar opp de gratis lagrede oppsettene dine. Historikken blir værende."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terwijl je Rereminder gratis gebruikte, bewaarde de app je setup telkens als je een timer startte. We verwijderen deze zodat ze je gratis bewaarde setups niet innemen. Je geschiedenis blijft bewaard."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gdy korzystano z Rereminder bezpłatnie, aplikacja zapisywała konfigurację przy każdym uruchomieniu minutnika. Usuniemy je, aby nie zajmowały bezpłatnych miejsc na zapisane konfiguracje. Historia pozostanie."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enquanto você usava o Rereminder grátis, o app salvou sua configuração a cada timer iniciado. Vamos removê-las para que não ocupem suas configurações salvas grátis. Seu histórico continua."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enquanto usava o Rereminder gratuitamente, a app guardou a sua configuração sempre que iniciou um temporizador. Vamos removê-las para não ocuparem as suas configurações guardadas gratuitas. O seu histórico mantém-se."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пока вы пользовались Rereminder бесплатно, приложение сохраняло настройку при каждом запуске таймера. Мы удалим их, чтобы они не занимали ваши бесплатные места для сохранённых настроек. История останется."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medan du använde Rereminder gratis sparade appen ditt upplägg varje gång du startade en timer. Vi tar bort dem så att de inte tar upp dina gratis sparade upplägg. Din historik finns kvar."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ระหว่างที่คุณใช้ Rereminder ฟรี แอปบันทึกชุดตั้งค่าไว้ทุกครั้งที่คุณเริ่มตัวจับเวลา เราจะลบชุดเหล่านี้เพื่อไม่ให้กินที่ชุดตั้งค่าที่บันทึกได้ฟรีของคุณ ประวัติยังอยู่ครบ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rereminder'ı ücretsiz kullanırken uygulama, her zamanlayıcı başlattığınızda ayarınızı kendiliğinden kaydetti. Ücretsiz kayıtlı ayar yerlerinizi doldurmamaları için bunları kaldıracağız. Geçmişiniz kalır."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trong lúc bạn dùng Rereminder miễn phí, ứng dụng đã tự lưu cài đặt mỗi lần bạn bắt đầu hẹn giờ. Chúng tôi sẽ xoá chúng để không chiếm chỗ lưu miễn phí của bạn. Lịch sử vẫn được giữ."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费使用期间，每次开始计时器时应用都会自动保存该设置。为了不占用你的免费保存名额，我们将删除这些设置。记录会保留。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免費使用期間，每次開始計時器時 App 都會自動儲存該設定。為了不佔用你的免費儲存名額，我們將刪除這些設定。記錄會保留。"
+          }
+        }
+      }
+    },
+    "If you keep them, they won't count toward your free saved setups." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إذا أبقيتها فلن تُحتسب ضمن إعداداتك المحفوظة المجانية."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokud je ponecháte, nezapočítají se do bezplatných uložených nastavení."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvis du beholder dem, tæller de ikke med i dine gratis gemte opsætninger."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du sie behältst, zählen sie nicht zu deinen kostenlosen gesicherten Setups."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αν τις κρατήσετε, δεν μετρούν στις δωρεάν αποθηκευμένες ρυθμίσεις σας."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you keep them, they won't count toward your free saved setups."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si las conservas, no cuentan para tus configuraciones guardadas gratis."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jos säilytät ne, niitä ei lasketa ilmaisiin tallennettuihin asetuksiin."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si vous les gardez, ils ne comptent pas dans vos réglages enregistrés gratuits."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jika disimpan, pengaturan ini tidak dihitung dalam pengaturan tersimpan gratis Anda."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se le tieni, non contano tra le tue configurazioni salvate gratuite."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残しても無料の保存数には数えません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남겨 두어도 무료 저장 개수에는 세지 않아요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hvis du beholder dem, teller de ikke med i de gratis lagrede oppsettene."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als je ze houdt, tellen ze niet mee voor je gratis bewaarde setups."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeśli je zachowasz, nie będą liczone do bezpłatnych zapisanych konfiguracji."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se você mantiver, elas não contam para suas configurações salvas grátis."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se as mantiver, não contam para as suas configurações guardadas gratuitas."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Если оставить их, они не учитываются в бесплатных сохранённых настройках."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Om du behåller dem räknas de inte till dina gratis sparade upplägg."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ถ้าเก็บไว้ ชุดเหล่านี้จะไม่นับรวมในจำนวนที่บันทึกได้ฟรี"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saklarsanız ücretsiz kayıtlı ayarlarınıza sayılmazlar."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nếu giữ lại, chúng không tính vào số cài đặt lưu miễn phí."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果保留，它们不会计入免费保存数量。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "如果保留，它們不會計入免費儲存數量。"
+          }
+        }
+      }
+    },
+    "Remove them" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إزالتها"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Odstranit"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fjern"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernen"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Αφαίρεση"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove them"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quitar"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poista"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supprimer"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hapus"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimuovi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除する"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "지우기"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fjern"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwijderen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usuń"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remover"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ta bort"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ลบ"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaldır"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Xoá"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除"
+          }
+        }
+      }
+    },
+    "Keep them" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "إبقاؤها"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ponechat"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behold"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behalten"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Διατήρηση"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep them"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conservar"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Säilytä"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garder"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simpan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残す"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "남겨 두기"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behold"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behouden"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zachowaj"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manter"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manter"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оставить"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Behåll"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เก็บไว้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sakla"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giữ lại"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保留"
+          }
+        }
+      }
+    },
+    "Your timers, pre-alerts, last setup, overtime and the setups you saved yourself stay free." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تبقى مؤقتاتك وتنبيهاتك المسبقة وآخر إعداد والوقت الإضافي والإعدادات التي حفظتها بنفسك مجانية."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Časovače, upozornění, poslední nastavení, přesčas a nastavení, která jste sami uložili, zůstávají zdarma."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dine timere, forvarsler, seneste opsætning, overtid og de opsætninger, du selv har gemt, forbliver gratis."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Timer, Vorwarnungen, dein letztes Setup, die Überzeit und die Setups, die du selbst gesichert hast, bleiben kostenlos."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι χρονομετρητές, οι προειδοποιήσεις, η τελευταία ρύθμιση, η υπέρβαση χρόνου και οι ρυθμίσεις που αποθηκεύσατε εσείς μένουν δωρεάν."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your timers, pre-alerts, last setup, overtime and the setups you saved yourself stay free."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus temporizadores, avisos previos, última configuración, tiempo extra y las configuraciones que guardaste tú siguen gratis."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajastimet, muistutukset, viimeisimmät asetukset, yliaika ja itse tallentamasi asetukset pysyvät ilmaisina."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos minuteurs, pré-alertes, dernier réglage, dépassement et les réglages que vous avez enregistrés vous-même restent gratuits."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timer, peringatan awal, pengaturan terakhir, lewat waktu, dan pengaturan yang Anda simpan sendiri tetap gratis."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timer, preavvisi, ultima configurazione, tempo extra e le configurazioni che hai salvato tu restano gratuiti."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タイマー、事前アラート、前回の設定、オーバータイムの計測、自分で保存した設定は無料のままです。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "타이머, 예비 알림, 마지막 설정, 초과 시간 기록, 직접 저장한 설정은 계속 무료예요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timerne, forvarslene, siste oppsett, overtid og oppsettene du har lagret selv forblir gratis."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je timers, voorwaarschuwingen, laatste setup, overtijd en de setups die je zelf hebt bewaard blijven gratis."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minutniki, ostrzeżenia, ostatnia konfiguracja, czas po terminie i konfiguracje zapisane samodzielnie pozostają bezpłatne."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus timers, pré-alertas, última configuração, tempo extra e as configurações que você mesmo salvou continuam grátis."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os seus temporizadores, pré-alertas, última configuração, tempo extra e as configurações que guardou continuam gratuitos."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таймеры, сигналы, последняя настройка, овертайм и настройки, сохранённые вами, остаются бесплатными."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dina timers, förvarningar, senaste upplägg, övertid och upplägg du själv sparat förblir gratis."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตัวจับเวลา การแจ้งเตือนล่วงหน้า ชุดตั้งค่าล่าสุด เวลาเกิน และชุดตั้งค่าที่คุณบันทึกเองยังคงฟรี"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamanlayıcılarınız, ön uyarılarınız, son ayarınız, ek süre ve kendi kaydettiğiniz ayarlar ücretsiz kalır."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hẹn giờ, báo trước, cài đặt gần nhất, quá giờ và các cài đặt bạn tự lưu vẫn miễn phí."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "计时器、提前提醒、上次的设置、超时计时以及你自己保存的设置都继续免费。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "計時器、提前提醒、上次的設定、超時計時以及你自己儲存的設定都繼續免費。"
           }
         }
       }

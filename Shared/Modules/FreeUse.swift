@@ -95,3 +95,95 @@ enum FreeUse {
     }
     #endif
 }
+
+// MARK: - 무료 기간에 저절로 저장된 설정
+
+/// 무료 기간에는 타이머를 걸 때마다 그 설정이 템플릿으로 저절로 저장된다(`TimerConfigService.saveIfNeeded(automatic:)`).
+/// 사용자가 고른 것이 아니므로 문턱 뒤 무료 저장 몫(`ProGate.freeSavedSetups`)을 쓰지 않고,
+/// 문턱을 넘으면 **지운다고 알린 뒤 지운다** — 남겨 달라고 하면 남긴다(2026-12-02 결정, `AutoSavedCleanupView`).
+///
+/// ⚠️ 템플릿 모델에 필드를 더하지 않고 기기에 id 를 적는다 — 모델을 바꾸면 CloudKit 스키마 배포가 따라온다.
+/// ⚠️ 이 기록이 생기기 전(2.3.5 ~ 2.3.14)에 쌓인 것은 표시가 없다. 그래서 무료 기간이 열린 뒤 문턱 전에 만들어진,
+///    즐겨찾기·세션이 아닌 템플릿을 후보로 본다. 직접 저장한 것이 섞일 수 있어 **안내 화면이 목록을 보여 주고**
+///    사람이 남길 수 있게 한다.
+enum AutoSavedSetups {
+
+    /// 무료 기간이 처음 나간 때(2.3.5 업로드). 그 전에는 무료 사용자에게 저절로 저장되는 일이 없었다.
+    static let freeUseOpenedAt = Date(timeIntervalSince1970: 1_793_458_800) // 2026-11-01 00:00 KST (2.3.5 업로드 날)
+
+    private static let idsKey = "freeUse.autoSavedIDs"
+    private static let decidedKey = "freeUse.autoSavedCleanupDecided"
+
+    static var defaults: UserDefaults { FreeUse.defaults }
+
+    /// 앱이 저절로 저장한 템플릿(그리고 남기기로 한 후보). 무료 저장 몫을 세지 않는다.
+    static var ids: Set<UUID> {
+        Set((defaults.stringArray(forKey: idsKey) ?? []).compactMap(UUID.init(uuidString:)))
+    }
+
+    private static func store(_ ids: Set<UUID>) {
+        defaults.set(ids.map(\.uuidString).sorted(), forKey: idsKey)
+    }
+
+    /// 앱이 저절로 저장했다.
+    static func record(_ id: UUID) { store(ids.union([id])) }
+
+    /// 사람이 같은 설정을 직접 저장했다 — 이제 그 사람의 것이다(몫도 쓰고 정리하지도 않는다).
+    static func forget(_ id: UUID) {
+        var current = ids
+        guard current.remove(id) != nil else { return }
+        store(current)
+    }
+
+    /// 무료 저장 몫에서 빼는가.
+    static func isExcludedFromQuota(_ id: UUID) -> Bool { ids.contains(id) }
+
+    /// 템플릿 한 벌을 판정하는 데 필요한 것만 (순수 함수의 입력).
+    struct Template: Equatable {
+        let id: UUID
+        let createdAt: Date
+        let isFavorite: Bool
+        let isPresentation: Bool
+        let isSeed: Bool
+    }
+
+    /// 정리할 후보 (순수 함수 — 테스트 대상).
+    ///
+    /// - 기록된 id 는 언제나 후보다.
+    /// - 기록이 없는 것은 무료 기간이 열린 뒤 · 문턱 전에 만들어졌고, 즐겨찾기 · 세션 · 시드가 아닐 때만.
+    /// - ⚠️ 백지로 시작한 설치(`BlankStart.isNewInstall`)는 저절로 저장되지 않았다 — 기록 없는 것은 전부 직접 저장한 것이다.
+    static func candidates(_ templates: [Template], recorded: Set<UUID>, reachedAt: Date?,
+                           isNewInstall: Bool) -> [UUID] {
+        templates.filter { t in
+            if recorded.contains(t.id) { return true }
+            guard !isNewInstall, !t.isFavorite, !t.isPresentation, !t.isSeed,
+                  t.createdAt >= freeUseOpenedAt else { return false }
+            if let reachedAt, t.createdAt > reachedAt { return false }
+            return true
+        }.map(\.id)
+    }
+
+    /// 정리 안내를 띄울 차례인가 — 문턱을 넘은 무료 사용자에게 한 번.
+    static func shouldOffer(isPaid: Bool, hasCandidates: Bool) -> Bool {
+        !FreeUse.isActive && !isPaid && hasCandidates && !defaults.bool(forKey: decidedKey)
+    }
+
+    /// 지웠다.
+    static func markCleaned() {
+        store([])
+        defaults.set(true, forKey: decidedKey)
+    }
+
+    /// 남기기로 했다 — 남긴 것은 무료 저장 몫을 쓰지 않는다(직접 고른 것이 아니다).
+    static func markKept(_ kept: [UUID]) {
+        store(ids.union(kept))
+        defaults.set(true, forKey: decidedKey)
+    }
+
+    #if DEBUG
+    static func resetForTesting() {
+        defaults.removeObject(forKey: idsKey)
+        defaults.removeObject(forKey: decidedKey)
+    }
+    #endif
+}

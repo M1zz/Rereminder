@@ -127,7 +127,10 @@ final class TimerConfigService {
         if automatic {
             guard ProGate.canRememberSetup else { return false }
         } else {
-            let saved = fetchRecents().filter { !Timer.seedTemplateNames.contains($0.name) }.count
+            // 앱이 저절로 저장한 것은 몫에 넣지 않는다 — 사용자가 고른 설정이 아니다(`AutoSavedSetups`).
+            let saved = fetchRecents().filter {
+                !Timer.seedTemplateNames.contains($0.name) && !AutoSavedSetups.isExcludedFromQuota($0.id)
+            }.count
             guard ProGate.canSaveTemplate(currentCount: saved) else { return false }
         }
         guard let ctx = context else { return false }
@@ -150,6 +153,8 @@ final class TimerConfigService {
                 && template.rounds == max(1, rounds)
         }
         if let existing {
+            // 저절로 저장돼 있던 설정을 사람이 직접 저장했다 — 이제 그 사람의 것이다.
+            if !automatic { AutoSavedSetups.forget(existing.id) }
             // 같은 설정에 구간 이름·대본만 고쳐 다시 저장했으면 그 글을 새로 싣는다.
             if let sectionsData, existing.sectionsData != sectionsData {
                 existing.sectionsData = sectionsData
@@ -171,6 +176,8 @@ final class TimerConfigService {
         do {
             try ctx.save()
             AnalyticsManager.log(.presetSaved(name: entry.name, durationSeconds: mainSec))
+            // 무료 기간이라 저장된 것만 적는다 — 결제한 사람의 저절로 저장은 원래 권리다.
+            if automatic, !StoreManager.canRememberSetup { AutoSavedSetups.record(entry.id) }
         } catch {
             Self.log.error("타이머 템플릿 저장 실패: \(String(describing: error), privacy: .public)")
             ctx.delete(entry)
@@ -193,6 +200,39 @@ final class TimerConfigService {
             }
         }
         return true
+    }
+
+    // MARK: - 무료 기간에 저절로 저장된 설정 정리
+
+    /// 정리할 후보 템플릿 (`AutoSavedSetups.candidates`).
+    func autoSavedCleanupCandidates(isNewInstall: Bool) -> [Timer] {
+        let all = fetchRecents()
+        let ids = Set(AutoSavedSetups.candidates(
+            all.map { .init(id: $0.id, createdAt: $0.createdAt, isFavorite: $0.isFavorite,
+                            isPresentation: $0.isPresentation,
+                            isSeed: Timer.seedTemplateNames.contains($0.name)) },
+            recorded: AutoSavedSetups.ids, reachedAt: FreeUse.reachedAt, isNewInstall: isNewInstall))
+        return all.filter { ids.contains($0.id) }
+    }
+
+    /// 템플릿을 지운다. ⚠️ 실행 기록은 남긴다 — 관계가 cascade 라 그냥 지우면 그 설정으로 돈 기록까지 사라진다.
+    /// - Returns: 저장에 성공했으면 true.
+    @discardableResult
+    func deleteKeepingHistory(_ templates: [Timer]) -> Bool {
+        guard let ctx = context, !templates.isEmpty else { return true }
+        for template in templates {
+            for record in template.runs ?? [] { record.template = nil }
+            template.runs = []
+            ctx.delete(template)
+        }
+        do {
+            try ctx.save()
+            return true
+        } catch {
+            Self.log.error("저절로 저장된 템플릿 정리 실패: \(String(describing: error), privacy: .public)")
+            ctx.rollback()
+            return false
+        }
     }
 
     // MARK: - Template Name 생성
