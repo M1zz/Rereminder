@@ -29,6 +29,14 @@ struct TimeInputSheet: View {
     private enum Mode: Hashable { case total, intervals }
     @State private var detent: PresentationDetent = .medium
 
+    /// 초 단위까지 직접 고르는 구간(휠 시트)
+    @State private var exactTarget: ExactTarget?
+    private struct ExactTarget: Identifiable { let id: UUID; let index: Int }
+
+    /// 정한 시각에 시작(`ScheduledStart`). 켜면 "적용" 이 "예약" 이 된다.
+    @State private var schedulesStart: Bool
+    @State private var startAt: Date
+
     /// 구간 하나. 세션 모드의 이름·대본도 함께 들고 다닌다 — 줄을 지우거나 더해도 글이 제 구간을 따라간다.
     private struct Interval: Identifiable, Equatable {
         let id = UUID()
@@ -44,9 +52,12 @@ struct TimeInputSheet: View {
     /// 숫자를 누르면 고르는 자주 쓰는 길이
     private static let presetSeconds = [60, 120, 180, 300, 600, 900, 1200, 1800]
 
-    init(screenVM: TimerScreenViewModel, isPresented: Binding<Bool>) {
+    init(screenVM: TimerScreenViewModel, isPresented: Binding<Bool>, startsScheduling: Bool = false) {
         self.screenVM = screenVM
         self._isPresented = isPresented
+        let existing = screenVM.scheduledStart
+        self._schedulesStart = State(initialValue: startsScheduling || existing != nil)
+        self._startAt = State(initialValue: existing?.startAt ?? ScheduledStart.suggested())
         // ⚠️ 목록에 없는 값으로 시작하면 휠이 아무 반응도 하지 않는다 — 범위 안으로 맞춰서 연다
         let current = TimeMapper.clampedInput(minutes: screenVM.mainMinutes, seconds: screenVM.mainSeconds)
         self._inputMinutes = State(initialValue: current.minutes)
@@ -73,21 +84,16 @@ struct TimeInputSheet: View {
     var body: some View {
         NavigationView {
             VStack(spacing: DSSpacing.xl) {
-                Picker(selection: $mode) {
-                    Text("Total Time").tag(Mode.total)
-                    Text("Intervals").tag(Mode.intervals)
-                } label: {
-                    EmptyView()
-                }
-                .pickerStyle(.segmented)
-                .padding(.horizontal)
-
                 switch mode {
                 case .total: totalPage
                 case .intervals: intervalPage
                 }
             }
-            .padding(.vertical)
+            // 목록 칸은 위를 비우지 않는다 — 막대와 목록 사이가 흰 띠로 남았다
+            .padding(.vertical, mode == .total ? DSSpacing.lg : 0)
+            .padding(.bottom, mode == .intervals ? DSSpacing.lg : 0)
+            // 제목이 없어도 큰 제목 자리가 남아 막대 아래가 비었다
+            .navigationBarTitleDisplayMode(.inline)
             // ⚠️ 두 칸은 **같은 설정**이다. 각자 열 때의 값을 들고 있으면, 구간을 고쳐도 총 시간 휠이 그대로였다.
             //    구간을 바꾸면 총 시간이 그 합으로, 총 시간을 바꾸면 **첫 구간**이 늘거나 준다 —
             //    다이얼에서 총 시간을 바꿀 때와 같다(알림은 끝에서 잰 자리라 그대로고, 앞 구간이 달라진다).
@@ -107,6 +113,18 @@ struct TimeInputSheet: View {
                 withAnimation { detent = newMode == .intervals ? .large : .medium }
             }
             .toolbar {
+                // ⚠️ 칸 고르기는 막대 가운데(취소와 같은 줄)에 둔다. 막대 아래 줄에 두면 바로 위의 취소 유리 버튼이
+                //    번지며 "구간 목록" 칸을 덮었다(2026-12-03).
+                ToolbarItem(placement: .principal) {
+                    Picker(selection: $mode) {
+                        Text("Total Time").tag(Mode.total)
+                        Text("Intervals").tag(Mode.intervals)
+                    } label: {
+                        EmptyView()
+                    }
+                    .pickerStyle(.segmented)
+                    .fixedSize()
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Cancel") {
                         isPresented = false
@@ -116,6 +134,15 @@ struct TimeInputSheet: View {
         }
         .presentationDetents([.medium, .large], selection: $detent)
         .presentationDragIndicator(.visible)
+        .sheet(item: $exactTarget) { target in
+            ExactLengthSheet(
+                title: Text("Interval \(target.index + 1)"),
+                seconds: intervals.first { $0.id == target.id }?.seconds ?? 60,
+                maxSeconds: TimeMapper.maxSeconds - (intervalTotal - (intervals.first { $0.id == target.id }?.seconds ?? 0))
+            ) { newValue in
+                if let i = intervals.firstIndex(where: { $0.id == target.id }) { intervals[i].seconds = newValue }
+            }
+        }
     }
 
     // MARK: - 전체 시간
@@ -160,6 +187,8 @@ struct TimeInputSheet: View {
                     }
                 }
 
+                if canSchedule { startAtRow }
+
                 Button(action: {
                     // 상한(120:00)을 넘는 조합은 다이얼이 조용히 잘라 버리므로 여기서 맞춰 준다.
                     // 아래쪽(켜 둔 알림보다 짧게)은 setMainSeconds 가 막고 이유를 알려준다.
@@ -173,9 +202,9 @@ struct TimeInputSheet: View {
                         let applied = TimeMapper.clampedInput(minutes: inputMinutes, seconds: inputSeconds)
                         screenVM.setMainSeconds(applied.minutes * 60 + applied.seconds)
                     }
-                    isPresented = false
+                    finishApplying()
                 }) {
-                    Text("Apply")
+                    Text(applyTitle)
                         .font(DSFont.sectionHeader)
                         .frame(maxWidth: .infinity)
                         .frame(minHeight: 44)
@@ -209,6 +238,12 @@ struct TimeInputSheet: View {
             List {
                 if !isSession {
                     Section { pomodoroRow }
+                }
+                if isSession, hasScripts {
+                    Section { fitToScriptsRow } footer: {
+                        Text("Sets each interval to how long its script takes to read aloud.")
+                            .font(.body)
+                    }
                 }
                 Section {
                     ForEach(Array(intervals.enumerated()), id: \.element.id) { index, interval in
@@ -255,15 +290,17 @@ struct TimeInputSheet: View {
             }
             .listStyle(.insetGrouped)
 
+            if canSchedule { startAtRow.padding(.horizontal) }
+
             Button {
                 guard let setup = intervalSetup else { return }
                 screenVM.rounds = isSession ? 1 : rounds
                 applyIntervalMessages()
                 screenVM.applyRepeatConfig(mainSec: setup.total, offsets: Array(setup.offsets), toast: false)
                 if isSession { applySectionText() }
-                isPresented = false
+                finishApplying()
             } label: {
-                Text("Apply")
+                Text(applyTitle)
                     .font(DSFont.sectionHeader)
                     .frame(maxWidth: .infinity)
                     .frame(minHeight: 44)
@@ -274,6 +311,68 @@ struct TimeInputSheet: View {
             .disabled(intervalSetup == nil)
             .padding(.horizontal)
         }
+    }
+
+    // MARK: - 대본에 맞추기 (ScriptTiming)
+
+    private var hasScripts: Bool {
+        intervals.contains { !$0.script.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    }
+
+    /// 대본이 있는 구간을 읽는 시간으로 바꾼다. 대본이 없는 구간은 그대로. 적용은 늘 그렇듯 "적용" 이 한다.
+    private var fitToScriptsRow: some View {
+        Button {
+            withAnimation {
+                for i in intervals.indices {
+                    if let fitted = ScriptTiming.fittedLength(for: intervals[i].script) {
+                        intervals[i].seconds = fitted
+                    }
+                }
+            }
+            ActivityReporter.log("script_fit_all")
+        } label: {
+            Label("Fit lengths to scripts", systemImage: "text.badge.checkmark")
+                .font(.body.weight(.semibold))
+        }
+    }
+
+    // MARK: - 정한 시각에 시작
+
+    /// 돌고 있는 동안에는 예약하지 않는다 — 걸려 있는 타이머를 덮게 된다.
+    private var canSchedule: Bool { screenVM.state == .idle || screenVM.state == .finished }
+
+    private var applyTitle: LocalizedStringKey {
+        canSchedule && schedulesStart ? "Schedule" : "Apply"
+    }
+
+    /// 켜면 날짜·시각을 고른다. 고른 시각에 이 설정이 저절로 시작하고, 알림은 지금 미리 깔린다.
+    private var startAtRow: some View {
+        VStack(alignment: .leading, spacing: DSSpacing.sm) {
+            Toggle(isOn: $schedulesStart.animation()) {
+                Label("Start at a set time", systemImage: "calendar.badge.clock")
+                    .font(.body)
+            }
+            if schedulesStart {
+                DatePicker("Starts", selection: $startAt,
+                           in: ScheduledStart.earliest()...,
+                           displayedComponents: [.date, .hourAndMinute])
+                    .font(.body)
+            }
+        }
+        .padding(DSSpacing.md)
+        .background(RoundedRectangle(cornerRadius: DSRadius.md).fill(Color.dsCard))
+    }
+
+    /// 적용한 뒤: 예약을 켰으면 그 시각에 시작하도록 걸고, 껐으면 걸려 있던 예약을 치운다.
+    private func finishApplying() {
+        if canSchedule {
+            if schedulesStart {
+                screenVM.scheduleStart(at: max(startAt, ScheduledStart.earliest()))
+            } else if screenVM.scheduledStart != nil {
+                screenVM.cancelScheduledStart()
+            }
+        }
+        isPresented = false
     }
 
     // MARK: - 포모도로
@@ -476,6 +575,15 @@ struct TimeInputSheet: View {
                 ForEach(Self.presetSeconds, id: \.self) { preset in
                     Button(TimeMapper.durationText(preset)) { seconds.wrappedValue = preset }
                 }
+                Divider()
+                // 1:45 처럼 초까지 — 위 길이와 − + 는 1분(1분 아래는 10초) 단위라 닿지 않는다.
+                Button {
+                    if let id = intervals.indices.contains(index) ? intervals[index].id : nil {
+                        exactTarget = ExactTarget(id: id, index: index)
+                    }
+                } label: {
+                    Label("Set exact length", systemImage: "clock")
+                }
             } label: {
                 Text(TimeMapper.clockText(seconds.wrappedValue))
                     .font(.body.weight(.semibold))
@@ -507,5 +615,72 @@ struct TimeInputSheet: View {
         .buttonStyle(.borderless)
         .buttonRepeatBehavior(.enabled)
         .disabled(!enabled)
+    }
+}
+
+/// 구간 하나의 길이를 분·초 휠로 고른다 — 1:45 처럼 초 단위까지.
+private struct ExactLengthSheet: View {
+    let title: Text
+    let maxSeconds: Int
+    let onDone: (Int) -> Void
+
+    @Environment(\.dismiss) private var dismiss
+    @State private var minutes: Int
+    @State private var seconds: Int
+
+    init(title: Text, seconds total: Int, maxSeconds: Int, onDone: @escaping (Int) -> Void) {
+        self.title = title
+        self.maxSeconds = max(1, maxSeconds)
+        self.onDone = onDone
+        self._minutes = State(initialValue: total / 60)
+        self._seconds = State(initialValue: total % 60)
+    }
+
+    private var value: Int { minutes * 60 + seconds }
+    private var isValid: Bool { value > 0 && value <= maxSeconds }
+
+    var body: some View {
+        NavigationStack {
+            VStack(spacing: DSSpacing.md) {
+                HStack(spacing: DSSpacing.lg) {
+                    VStack {
+                        Text("min").font(DSFont.callout).foregroundStyle(.secondary)
+                        Picker("min", selection: $minutes) {
+                            ForEach(0...TimeMapper.maxMinutes, id: \.self) { Text("\($0)").tag($0) }
+                        }
+                        .numberWheelStyle(height: 140)
+                        .accessibilityLabel(String(localized: "Minutes"))
+                    }
+                    Text(":").font(.largeTitle).foregroundStyle(.secondary).accessibilityHidden(true)
+                    VStack {
+                        Text("sec").font(DSFont.callout).foregroundStyle(.secondary)
+                        Picker("sec", selection: $seconds) {
+                            ForEach(0..<60, id: \.self) { Text("\($0)").tag($0) }
+                        }
+                        .numberWheelStyle(height: 140)
+                        .accessibilityLabel(String(localized: "Seconds"))
+                    }
+                }
+                if value > maxSeconds {
+                    Text("Up to \(TimeMapper.maxMinutes) min in total")
+                        .font(.body)
+                        .foregroundStyle(DSColor.negativeSoft)
+                }
+            }
+            .padding()
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button { onDone(value); dismiss() } label: { Image(systemName: "checkmark") }
+                        .accessibilityLabel(Text("Done"))
+                        .disabled(!isValid)
+                }
+            }
+        }
+        .presentationDetents([.height(320)])
     }
 }

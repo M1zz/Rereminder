@@ -3,6 +3,9 @@
 <plist version="1.0">
 <dict>
 	<!-- 조명으로 알리기 (HomeLightAlert). 포털 App ID com.xa.toki 에 HomeKit 켬(2026-11-26). -->
+	<!-- 조용한 푸시 — 아이폰에서 건 타이머가 맥을 깨운다(CloudTimerRelay). -->
+	<key>com.apple.developer.aps-environment</key>
+	<string>development</string>
 	<key>com.apple.developer.homekit</key>
 	<true/>
 	<key>com.apple.security.app-sandbox</key>

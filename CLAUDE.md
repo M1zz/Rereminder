@@ -794,6 +794,27 @@ false 를 적었다. 그런데 `Transaction.currentEntitlements` 는 **App Store
   2.3.5 까지의 `RereminderAlarmControl` 은 Xcode 템플릿 그대로라 iOS 26 에서 눌러도 아무 일도 없었다 — 지웠다.
 - 제어센터는 시뮬레이터를 믿을 수 없다. 실기기에서 확인한다. 지표: `quick_start_used`.
 
+### 맥에서 건 타이머가 주머니 속 아이폰에도 (CloudTimerRelay, 2026-12-03)
+`Rereminder/Modules/CloudTimerRelay.swift`. KVS(`CloudTimerSyncManager`)는 앱을 깨우지 못해, 맥에서 걸면 아이폰은 앱을 열 때까지 몰랐다.
+- 보내는 쪽: KVS 에 적을 때(`onPushed`) 같은 사전을 CloudKit private DB 레코드 `ActiveTimer`(필드 `payload`, JSON 문자열) 하나에 덮어쓴다.
+- 받는 쪽: `CKQuerySubscription` 의 조용한 푸시 → `RereminderAppDelegate` → 레코드를 읽어 `CloudTimerSyncManager.apply`. 화면이 있으면 평소대로, 없으면(뒤에서 깨어난 실행) 엔진 하나로 알림만 깐다(`onSnapshotWithoutScreen`). 화면이 서면 그 엔진의 틱은 멈춘다(`screenDidAppear`).
+- ⚠️ 판정(자기 것 무시·더 새 것만)은 `apply` 한 곳이다. 두 길이 각자 거르지 말 것.
+- ⚠️ 레코드 타입을 Production 에 배포해야 출시 빌드에서 돈다(`docs/OPERATIONS_CHECKLIST.md` 11번). 킬스위치·세이프 모드·스크린샷 실행에서는 켜지 않는다.
+
+### 정한 시각에 시작 (ScheduledStart, 2026-12-03)
+`Rereminder/Modules/ScheduledStart.swift` + 시간 시트 ▸ **정한 시각에 시작** + 원 아래 줄(취소).
+- 예약하는 순간 알림(시작·예비·종료)을 미리 깐다(`TimerEngine.scheduleAhead` — 경과를 음수로 넘긴다). 앱이 꺼져 있어도 제시각에 울린다.
+- 앱은 그 시각에 깨어나지 못한다 — 그 뒤에 열면(콜드 런치·전경 복귀·앞에 있으면 그 시각) `adoptScheduledStartIfDue` 가 **그 시각부터 돈 타이머로** 이어받는다(`start(startedAt:)`, 지난 알림은 울리지 않는다).
+- 예약은 하나, 이 기기에만. 손으로 다른 타이머를 걸면 물러난다(`TimerViewModel.start`). 도는 타이머를 덮지 않는다.
+- ⚠️ 잠금화면 Live Activity 는 앱을 열기 전에는 뜨지 않는다. 캘린더 권한은 쓰지 않는다(사용자 결정).
+
+### 대본 읽는 시간 · 대본에 구간 맞추기 (ScriptTiming, 2026-12-03)
+`Rereminder/Modules/ScriptTiming.swift`. 대본 시트(`SectionScriptSheet`)에 "소리 내어 읽으면 약 M:SS", 구간과의 차이, 말 빠르기(느리게·보통·빠르게, 기기에 남는다), **M:SS로 맞추기**(그 구간만 길이를 바꾼다, `setSectionLength`). 시간 시트 구간 칸(세션 모드)에 **대본 길이에 맞추기**.
+- 기준: 한국어 분당 280자 · 일본어 350 · 중국어 230(공백·문장부호 제외), 띄어 쓰는 언어는 분당 140단어. 숫자·한중일 글 속 로마자 약어는 소리 나는 만큼 늘리고, 장표 경계(빈 줄)마다 2초.
+- ⚠️ 어림이다 — 문구에 "정확히"라고 쓰지 말 것. 맞춘 길이는 5초 단위로 올리고 10초 아래로 두지 않는다. 도는 중에는 맞추기 버튼이 없다.
+- 구간 길이는 **초 단위까지** 고를 수 있다(길이 메뉴 ▸ 초까지 직접 정하기, `ExactLengthSheet`). − + 는 여전히 1분(1분 아래 10초) 단위다.
+- 테스트: `ScriptTimingTests`, `ScheduledStartTests`
+
 ### 맥 메뉴 막대에서 바로 걸기 · 포모도로 (2026-11-25)
 제보: "While coding" 한 줄. 코딩하는 사람은 에디터를 떠나지 않고 건다.
 - 메뉴 막대(`RereminderMenuBar/MenuBarController.swift`)는 **열 때마다** 메뉴를 다시 짠다(`menuNeedsUpdate`). 쉬는 동안: 저장한 설정(위젯과 같은 순서·이름) → 포모도로. 도는 동안: 일시정지·정지.
@@ -1391,6 +1412,8 @@ false 를 적었다. 그런데 `Transaction.currentEntitlements` 는 **App Store
 - ⚠️ 가로에서는 화면을 아래 막대(🔖·⚙︎) 밑까지 깐다(`TimerUnifiedView`, `bottomBarInset`). 막대 위 영역의 가운데에 두면 막대가 아래만 차지해
   원과 글이 막대 절반만큼 위로 쏠린다. 원은 화면 가운데에 크게 서고, 오른쪽 묶음은 위아래로 막대만큼 똑같이 비운다.
   확인: DEBUG 빌드에 `-screenshotLandscape YES` 를 주면 가로로 열린다(시뮬레이터를 명령줄로 돌릴 길이 없다).
+- ⚠️ **세로 세션 모드도 막대 밑까지 깐다**(`TimerUnifiedView.runsUnderBottomBar`, 2026-12-03). 구간 목록만 막대 뒤로 흐르고(`PresentationSectionList.bottomInset` = 스크롤 여백) 대본·카운트다운은 막대 위에서 끝난다. 목록을 막대 앞에서 자르면 유리 막대 뒤가 흰 띠로 남아 불투명한 탭 막대처럼 보였다.
+- 가로 프롬프터는 글을 1.4 배로 쓰고(`PresentationScriptPanel.textScale`, Dynamic Type 은 따른다) 위를 비우지 않는다 — 세로 크기 그대로면 넓은 상자에 글이 작게 떴다.
 
 ### 원 아래 영역 — 하나의 묶음
 원 아래 조각들(구간 길이 칩·기기 연결·템플릿 바/구간 리스트)은 **하나의 `VStack` 으로 묶여**

@@ -13,6 +13,8 @@ import LeeoKit
 
 @main
 struct RereminderApp: App {
+    /// 조용한 푸시(맥·다른 아이폰에서 건 타이머)를 받는 자리 — `CloudTimerRelay`.
+    @UIApplicationDelegateAdaptor(RereminderAppDelegate.self) private var appDelegate
     @StateObject private var storeManager = StoreManager.shared
     @StateObject private var themeManager = ThemeManager.shared
 
