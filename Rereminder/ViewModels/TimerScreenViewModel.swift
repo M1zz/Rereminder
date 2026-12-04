@@ -74,6 +74,13 @@ final class TimerScreenViewModel: ObservableObject {
             .store(in: &bag)
 
         restoreSectionText()
+        // 구간 이름·대본은 내 다른 기기와 맞춘다(`SectionTextSync`) — 받은 글은 여기서 적용한다.
+        let sync = SectionTextSync.shared
+        sync.currentText = { [weak self] in
+            SectionTextSync.Text(names: self?.sectionNames ?? [:], scripts: self?.sectionScripts ?? [:])
+        }
+        sync.onRemoteText = { [weak self] text in self?.applyRemoteSectionText(text) }
+        sync.reconcile()
 
         vm.onTimerFinish = { [weak self] in
             self?.showTimerAlert = true
@@ -567,6 +574,18 @@ final class TimerScreenViewModel: ObservableObject {
         guard !isRestoringSectionText else { return }
         let text = SectionText(names: sectionNames, scripts: sectionScripts)
         if let data = try? JSONEncoder().encode(text) {
+            Self.lastUsedDefaults.set(data, forKey: Self.sectionTextKey)
+        }
+        SectionTextSync.shared.localDidChange()
+    }
+
+    /// 다른 기기에서 고친 구간 이름·대본을 받는다. 기기에 남기되 다시 올리지는 않는다(되돌아 올라가면 핑퐁이 된다).
+    private func applyRemoteSectionText(_ text: SectionTextSync.Text) {
+        isRestoringSectionText = true
+        sectionNames = text.names
+        sectionScripts = text.scripts
+        isRestoringSectionText = false
+        if let data = try? JSONEncoder().encode(SectionText(names: text.names, scripts: text.scripts)) {
             Self.lastUsedDefaults.set(data, forKey: Self.sectionTextKey)
         }
     }

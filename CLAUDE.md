@@ -815,6 +815,17 @@ false 를 적었다. 그런데 `Transaction.currentEntitlements` 는 **App Store
 - 구간 길이는 **초 단위까지** 고를 수 있다(길이 메뉴 ▸ 초까지 직접 정하기, `ExactLengthSheet`). − + 는 여전히 1분(1분 아래 10초) 단위다.
 - 테스트: `ScriptTimingTests`, `ScheduledStartTests`
 
+### 맥 글자 크기 · 대본을 맥에서 쓰고 아이폰과 맞추기 (2026-12-04)
+제보: "맥앱일 때 글자가 너무 작다 · 스크립트를 편집하기 쉽게 · 아이폰과 동기화가 잘 되게".
+- **맥 화면 배율**(`Rereminder/Modules/MacTextSize.swift`): 창 안의 화면 전체를 1.2배로 연다(`macZoom`, 좁게 배치한 뒤 키운다). 보기 ▸ 글자 크게 · 작게 · 기본 크기(⌘+ · ⌘− · ⌘0), 1.0~1.8배, 이 맥에만 남는다(`mac.textSize`).
+  ⚠️ `dynamicTypeSize` 로 키우지 말 것 — "Mac에 최적화"(기기 종류 6)는 그것을 무시해 본문이 13pt 에 묶인다. 예전의 `.environment(\.dynamicTypeSize, .xLarge)` 는 아무 일도 하지 않았다(스크린샷으로 확인).
+  시트는 따로 뜨는 창이라 배율이 닿지 않는다 — 대본 시트는 글꼴을 같은 배율로 직접 키운다(본문 13pt × 배율, 글 칸 16pt × 배율). 글 칸(`TextEditor`)에 배율 변환을 걸면 글자가 흐려진다.
+- **대본 시트**(`SectionScriptSheet`): 구간 목록을 받아 시트 안에서 앞뒤 구간으로 넘기며 쓴다(‹ › · ⌘[ · ⌘], `1 / 3`). ⌘Return · Esc 로 닫는다(글은 쓰는 대로 저장된다). 맥은 넉넉한 크기(`presentationSizing(.page)`)로 연다.
+- **구간 이름·대본 동기화**(`Rereminder/Modules/SectionTextSync.swift`): iCloud 키-값 저장소 키 `sectionText.v1` 하나에 한 벌. **더 나중에 고친 쪽이 이긴다**(`decide`, 순수 함수). 쓰는 동안은 1.5초 쉬면 보내고, 앱이 뒤로 가면 바로 보낸다. 받는 쪽은 앞으로 올 때·저장소가 바뀔 때 맞춘다.
+  ⚠️ 빈 기기는 올리지 않는다(다른 기기의 대본을 지운다). 업데이트 전부터 있던 글은 시각이 없어 처음 켤 때 지금 시각을 찍어 올린다. 받은 글은 기기에 남기되 다시 올리지 않는다(`applyRemoteSectionText`).
+  ⚠️ 구간 **번호**로 맞춘다 — 두 기기의 알림(구간 경계)이 다르면 대본이 다른 길이의 구간에 붙는다. 키-값 저장소는 앱 전체 1MB 라 512KB 넘는 글은 보내지 않는다. 킬스위치·세이프 모드·스크린샷 실행에서는 켜지 않는다.
+- 테스트: `SectionTextSyncTests` (10개)
+
 ### 맥 메뉴 막대에서 바로 걸기 · 포모도로 (2026-11-25)
 제보: "While coding" 한 줄. 코딩하는 사람은 에디터를 떠나지 않고 건다.
 - 메뉴 막대(`RereminderMenuBar/MenuBarController.swift`)는 **열 때마다** 메뉴를 다시 짠다(`menuNeedsUpdate`). 쉬는 동안: 저장한 설정(위젯과 같은 순서·이름) → 포모도로. 도는 동안: 일시정지·정지.

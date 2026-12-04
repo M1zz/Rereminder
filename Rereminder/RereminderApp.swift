@@ -95,6 +95,8 @@ struct RereminderApp: App {
         // 세이프 모드에서는 쉰다 — 다른 기기의 상태를 받아 덮는 길이 시작에서 가장 많은 것을 건드린다.
         if LeeoRemoteFlags.isEnabled(RereminderFlag.cloudSyncEnabled), !safeLaunch, !Self.isScreenshotRun {
             _ = CloudTimerSyncManager.shared
+            // 구간 이름·대본도 같은 저장소로 맞춘다(`SectionTextSync`).
+            SectionTextSync.shared.start()
         }
 
         // TipKit (iOS 17+)
@@ -136,7 +138,10 @@ struct RereminderApp: App {
         }
         .modelContainer(Self.sharedModelContainer)
         #if targetEnvironment(macCatalyst)
-        .commands { MacTimerCommands() }
+        .commands {
+            MacTimerCommands()
+            MacTextSizeCommands()
+        }
         #endif
     }
 

@@ -72,19 +72,20 @@ struct PresentationSectionList: View {
             }
         }
         .sheet(item: $scriptTarget) { target in
-            let index = target.id
-            let segment = segments.first { $0.index == index }
             SectionScriptSheet(
-                sectionName: sectionTitle(index),
-                sectionSeconds: Int(segment?.durationSec ?? 0),
+                // 시트 안에서 앞뒤 구간으로 넘기며 쓴다(맥은 ⌘[ · ⌘])
+                sections: segments.map {
+                    SectionScriptSheet.Section(index: $0.index, name: sectionTitle($0.index),
+                                               seconds: Int($0.durationSec))
+                },
+                startIndex: target.id,
+                text: scriptBinding,
                 // 도는 동안은 길이를 바꾸지 않는다 — 걸려 있는 타이머의 경계가 움직인다.
-                onFitLength: isEditable ? { seconds in
+                onFitLength: isEditable ? { index, seconds in
                     if screenVM.setSectionLength(index: index, seconds: seconds) {
                         ActivityReporter.log("script_fit_section")
                     }
-                } : nil,
-                color: SectionPalette.color(index),
-                text: scriptBinding(index)
+                } : nil
             )
             .presentationDetents([.medium, .large])
         }
