@@ -17,5 +17,9 @@
 	<string>Rereminder uses alarms so the end of a timer can wake you even in Silent Mode.</string>
 	<key>NSHomeKitUsageDescription</key>
 	<string>Rereminder changes the color of the lights you choose when a timer alert rings.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+	</array>
 </dict>
 </plist>

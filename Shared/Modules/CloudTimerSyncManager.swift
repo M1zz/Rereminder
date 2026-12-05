@@ -41,6 +41,14 @@ final class CloudTimerSyncManager: ObservableObject {
     /// 다른 기기에서 변경된 타이머 상태 수신 콜백
     var onRemoteSnapshot: ((CloudTimerSnapshot) -> Void)?
 
+    /// 화면(`TimerScreenViewModel`)이 아직 없을 때 받은 상태 — 조용한 푸시가 앱을 뒤에서 깨운 경우다(`CloudTimerRelay`).
+    /// 이때는 화면 없이 알림만 깔아 둔다. ⚠️ `lastAppliedAt` 을 올리지 않는다 — 화면이 뜨면 같은 상태를 다시 받아 그린다.
+    var onSnapshotWithoutScreen: ((CloudTimerSnapshot) -> Void)?
+
+    /// 보낸 스냅샷을 KVS 말고 한 길로 더 보낸다(`CloudTimerRelay` — CloudKit + 조용한 푸시).
+    /// KVS 는 앱을 깨우지 못해, 맥에서 건 타이머를 주머니 속 아이폰이 몰랐다.
+    var onPushed: (([String: Any]) -> Void)?
+
     private let store = NSUbiquitousKeyValueStore.default
     private static let snapshotKey = "cloudTimerSnapshot"
     nonisolated private static let deviceIDKey = "cloudSyncDeviceID"
@@ -118,6 +126,7 @@ final class CloudTimerSyncManager: ObservableObject {
         }
         store.set(dict, forKey: Self.snapshotKey)
         store.synchronize()
+        onPushed?(dict)
     }
 
     // MARK: - Receive
@@ -130,8 +139,13 @@ final class CloudTimerSyncManager: ObservableObject {
     /// 현재 KVS에 저장된 최신 스냅샷을 읽어 콜백으로 전달
     /// cold launch 시(로컬 복원 이후)에도 호출해서 다른 기기의 마지막 상태를 반영한다
     func applyStoredSnapshotIfNeeded() {
-        guard let dict = store.dictionary(forKey: Self.snapshotKey),
-              let stateRaw = dict["state"] as? String,
+        guard let dict = store.dictionary(forKey: Self.snapshotKey) else { return }
+        apply(dict)
+    }
+
+    /// 다른 기기가 보낸 스냅샷 하나를 적용한다 — KVS 와 CloudKit 두 길이 같은 판정(자기 것 무시·더 새 것만)을 거친다.
+    func apply(_ dict: [String: Any]) {
+        guard let stateRaw = dict["state"] as? String,
               let state = CloudTimerSnapshot.State(rawValue: stateRaw),
               let updatedAtEpoch = dict["updatedAt"] as? Double else { return }
 
@@ -139,7 +153,6 @@ final class CloudTimerSyncManager: ObservableObject {
 
         let updatedAt = Date(timeIntervalSince1970: updatedAtEpoch)
         guard updatedAt > lastAppliedAt else { return }
-        lastAppliedAt = updatedAt
 
         // 다른 기기가 적은 값을 그대로 믿지 않는다 — 무한대·NaN 이 시간 계산과 `Int()` 에 들어가면 앱이 죽는다.
         let mainSeconds = dict["mainSeconds"] as? Int ?? 0
@@ -160,7 +173,12 @@ final class CloudTimerSyncManager: ObservableObject {
             updatedAt: updatedAt,
             sourceDeviceName: dict["sourceDeviceName"] as? String ?? ""
         )
-        onRemoteSnapshot?(snapshot)
+        if let onRemoteSnapshot {
+            lastAppliedAt = updatedAt
+            onRemoteSnapshot(snapshot)
+        } else {
+            onSnapshotWithoutScreen?(snapshot)
+        }
     }
 
     /// 기기 종류 — `DevicePresence.Platform` 과 같은 문자열을 쓴다(따로 정의하면 갈라진다).

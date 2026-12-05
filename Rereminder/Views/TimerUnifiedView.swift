@@ -503,19 +503,27 @@ struct TimerUnifiedView: View {
         }
     }
 
+    /// 다이얼 화면을 아래 막대 밑까지 까는가 — 눕힌 화면, 그리고 세로 세션 모드(구간 목록이 막대 뒤로 흐른다).
+    private var runsUnderBottomBar: Bool {
+        verticalSizeClass == .compact || screenVM.currentMode == .presentation
+    }
+
     /// 하단 바: 왼쪽 = 모드 세그먼트(타이머·발표), 오른쪽 = 도구(템플릿·설정)
     private var dialScreen: some View {
         NavigationStack {
             // 두 모드 모두 다이얼 화면 사용 — 발표 모드는 구간 링·구간 편집 모달이 추가됨
             TimerMainView(holdsDialFill: isShowingLaunchNotice,
-                          bottomBarInset: verticalSizeClass == .compact ? bottomBarInset : 0)
-                .padding()
+                          bottomBarInset: runsUnderBottomBar ? bottomBarInset : 0)
+                // 세로 세션 모드는 구간 목록이 화면 아래 끝까지 흐른다 — 아래 여백을 두면 막대 뒤에 흰 띠가 남는다.
+                .padding(runsUnderBottomBar && verticalSizeClass != .compact ? [.horizontal, .top] : .all)
                 // **눕힌 화면은 아래 막대(🔖·⚙︎) 밑까지 깐다.** 막대 위 영역의 가운데에 두면 막대가 아래만
                 // 차지해 원과 글이 막대 절반만큼 위로 쏠렸다(원 중심이 화면 높이 41% 자리).
                 // 원은 막대가 없는 왼쪽에 있어 화면 가운데에 크게 서고, 막대를 피해야 하는 오른쪽 묶음은
                 // 다이얼 화면이 위아래로 막대만큼 똑같이 비운다(`bottomBarInset`). 세로는 예전 그대로.
                 // ⚠️ 키보드는 계속 피한다(.container 만 무시).
-                .ignoresSafeArea(.container, edges: verticalSizeClass == .compact ? .bottom : [])
+                // **세로 세션 모드도** 막대 밑까지 깐다 — 구간 목록이 유리 막대 뒤로 흘러야 막대가 투명하게 보인다.
+                //    막대 위에서 목록을 자르면 막대 뒤가 흰 띠로 남아 불투명한 탭 막대처럼 보였다.
+                .ignoresSafeArea(.container, edges: runsUnderBottomBar ? .bottom : [])
                 // 막대 몫 재기 — 안전 영역을 무시한 칸이라야 막대가 얼마나 덮는지 읽힌다.
                 .background {
                     Color.clear
@@ -876,6 +884,7 @@ struct TimerUnifiedView: View {
         }
         if newPhase == .active {
             screenVM.timerVM.engine.recalculateOnForeground()
+            screenVM.adoptScheduledStartIfDue()
             handleControlWidgetAction()
             startRequestedSetupIfAny()
             screenVM.applyPendingLiveActivityCommand()

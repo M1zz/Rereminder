@@ -211,8 +211,15 @@ final class TimerViewModel: ObservableObject {
 
     // MARK: - Timer Controls
 
-    func start() {
-        timerStartTime = Date()
+    /// - Parameter startedAt: 예약해 둔 시작(`ScheduledStart`)을 늦게 열어 이어받을 때만 과거다.
+    func start(startedAt: Date = Date()) {
+        timerStartTime = startedAt
+        // 손으로 다른 타이머를 걸면 걸어 둔 예약은 물러난다 — 한 번에 하나만 돈다. 미리 깐 알림은 엔진이 다시 깔며 걷는다.
+        let isScheduledStart = startedAt < Date()
+        if !isScheduledStart, ScheduledStart.current != nil {
+            ScheduledStart.clear()
+            engine.cancelPendingNotifications()
+        }
 
         let testModeEnabled = UserDefaults.standard.bool(forKey: "testModeEnabled")
         let stored = testModeEnabled
@@ -222,9 +229,9 @@ final class TimerViewModel: ObservableObject {
         let multiplier = stored.isFinite && stored > 0 ? stored : 1.0
         engine.timeMultiplier = multiplier
 
-        engine.start()
+        engine.start(startedAt: startedAt)
         currentRound = 0
-        state = .running
+        state = engine.state
         // 조명을 켜 둔 사람이면 집 목록을 미리 읽어 둔다 — 첫 종에서 열면 그 종은 놓친다.
         HomeLightController.shared.activateIfEnabled()
 
@@ -237,7 +244,7 @@ final class TimerViewModel: ObservableObject {
 
         // Live Activity
         if let template = currentTemplate {
-            startLiveActivity(template: template)
+            startLiveActivity(template: template, endDate: engine.endDate)
         }
 
         // Watch 동기화 (전송만, 수신 콜백은 TimerScreenViewModel에서 관리)

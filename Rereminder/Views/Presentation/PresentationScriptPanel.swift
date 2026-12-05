@@ -33,6 +33,10 @@ struct PresentationScriptPanel: View {
     /// 이 구간을 쓴 비율(0 → 1). 글이 흐르는 위치다.
     let progress: Double
     let maxHeight: CGFloat
+    /// 글 크기 배율 — 눕힌 화면은 글 상자가 넓어 크게 쓴다. 글자 크기 설정(Dynamic Type)은 그대로 따른다.
+    var textScale: CGFloat = 1
+
+    @ScaledMetric(relativeTo: .title) private var promptSize: CGFloat = 28
 
     @State private var position = ScrollPosition(edge: .top)
     /// 글 전체 높이 − 보이는 높이. 0 이면 다 보여서 흐를 필요가 없다.
@@ -66,8 +70,8 @@ struct PresentationScriptPanel: View {
             ScrollView {
                 // 프롬프터로 읽는다 — 화면을 내려다보는 짧은 순간에 한 줄이 잡혀야 한다.
                 Text(shownText)
-                    .font(.system(.title, design: .rounded).weight(.semibold))
-                    .lineSpacing(6)
+                    .font(.system(size: promptSize * textScale, weight: .semibold, design: .rounded))
+                    .lineSpacing(6 * textScale)
                     // 대본 속 링크·숫자·한 문장을 길게 눌러 복사해 채팅에 붙일 수 있게.
                     .textSelection(.enabled)
                     .frame(maxWidth: .infinity, alignment: .leading)

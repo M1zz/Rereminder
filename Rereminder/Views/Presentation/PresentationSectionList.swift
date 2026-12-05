@@ -23,6 +23,8 @@ struct PresentationSectionList: View {
     let maxHeight: CGFloat
     /// 실행 중에는 이름을 고칠 수 없다.
     let isEditable: Bool
+    /// 목록이 아래 막대 뒤까지 흐를 때 막대가 덮는 높이. 마지막 카드를 막대 위까지 끌어올릴 수 있게 그만큼 비운다.
+    var bottomInset: CGFloat = 0
 
     /// 대본을 열어 둔 구간 (시트). `Int` 는 Identifiable 이 아니라 감싸서 쓴다.
     @State private var scriptTarget: ScriptTarget?
@@ -50,6 +52,7 @@ struct PresentationSectionList: View {
                 // 편집 포커스 이동 시 하이라이트 전환
                 .animation(.easeInOut(duration: 0.2), value: focusedSectionIndex)
             }
+            .contentMargins(.bottom, bottomInset, for: .scrollContent)
             .frame(maxHeight: maxHeight)
             // 리스트를 끌면 키보드가 따라 내려감
             #if !os(visionOS)
@@ -69,16 +72,32 @@ struct PresentationSectionList: View {
             }
         }
         .sheet(item: $scriptTarget) { target in
-            let index = target.id
-            let segment = segments.first { $0.index == index }
             SectionScriptSheet(
-                sectionName: sectionTitle(index),
-                durationText: TimeMapper.mmss(segment?.durationSec ?? 0),
-                color: SectionPalette.color(index),
-                text: scriptBinding(index)
+                // 시트 안에서 앞뒤 구간으로 넘기며 쓴다(맥은 ⌘[ · ⌘])
+                sections: segments.map {
+                    SectionScriptSheet.Section(index: $0.index, name: sectionTitle($0.index),
+                                               seconds: Int($0.durationSec))
+                },
+                startIndex: target.id,
+                text: scriptBinding,
+                // 도는 동안은 길이를 바꾸지 않는다 — 걸려 있는 타이머의 경계가 움직인다.
+                onFitLength: isEditable ? { index, seconds in
+                    if screenVM.setSectionLength(index: index, seconds: seconds) {
+                        ActivityReporter.log("script_fit_section")
+                    }
+                } : nil
             )
             .presentationDetents([.medium, .large])
         }
+        #if DEBUG
+        // `-screenshotScriptSheet YES` — 첫 구간의 대본 시트를 바로 연다(시트를 확인할 때)
+        .task {
+            if UserDefaults.standard.bool(forKey: "screenshotScriptSheet"), let first = segments.first {
+                try? await Task.sleep(for: .seconds(1.5))
+                scriptTarget = ScriptTarget(id: first.index)
+            }
+        }
+        #endif
     }
 
     /// 시트 제목에 쓸 구간 이름 — 이름을 안 지었으면 "Section N".

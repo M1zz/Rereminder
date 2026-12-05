@@ -158,3 +158,17 @@ CloudKit 허브가 담당). 분석 관련 대시보드 작업은 3번(사용 통
 - [x] `Rereminder/Modules/HomeLightAlert.swift` 의 `entitlementReady` 를 true
 - [ ] 기기·맥 빌드 확인 → 실기기에서 설정 ▸ 알림 ▸ 조명으로 알리기 ▸ 전구 고르기 ▸ 시험해 보기
 - [ ] 타이머를 걸어 예비 알림에 구간 색으로, 끝에 빨강으로 바뀌는지, 정지하면 원래 색으로 돌아오는지
+
+## 11. 맥 → 다른 기기 타이머 전달 (CloudKit 조용한 푸시) — 🚨 배포 **전에** (2026-12-03)
+
+`Rereminder/Modules/CloudTimerRelay.swift`. 맥(또는 어느 기기)에서 건 타이머를 CloudKit 레코드 하나에 적고,
+다른 기기는 조용한 푸시로 뒤에서 깨어나 알림을 깐다.
+
+1. CloudKit Console ▸ `iCloud.com.xa.toki` ▸ Schema ▸ **Deploy Schema Changes** 로 Development → Production 배포.
+   레코드 타입 `ActiveTimer`, 필드 `payload` (String). 개발 빌드로 타이머를 한 번 걸면 Development 에 생긴다.
+   ⚠️ 안 하면 출시 빌드에서 저장·구독이 조용히 실패하고 예전처럼 KVS 만 남는다(앱을 열어야 맞춰진다).
+2. App ID `com.xa.toki` 의 Push Notifications 는 2026-12-03 에 켰다(자동 서명 `-allowProvisioningUpdates`).
+   출시 프로파일을 다시 받을 때 Push 가 포함됐는지 확인.
+3. 실기기 확인: 맥에서 걸기 → 잠긴 아이폰 · 워치에서 예비 알림. 조용한 푸시는 시스템이 늦추거나 거를 수 있고
+   앱을 쓸어 올려 종료했으면 오지 않는다 — "되도록"이지 보장이 아니다.
+

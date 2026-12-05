@@ -152,23 +152,29 @@ final class TimerEngine {
         }
     }
 
-    func start() {
+    /// - Parameter startedAt: 언제부터 돈 타이머인가. 예약해 둔 시작(`ScheduledStart`)을 늦게 열어 이어받을 때만 과거다.
+    func start(startedAt: Date = Date()) {
         guard let cfg = config else { return }
+        // 예약 시작을 이어받으면 미리 깔아 둔 알림(시작 알림 포함)을 걷고 지금 기준으로 다시 깐다.
+        let isCatchingUp = startedAt < Date().addingTimeInterval(-1)
+        if isCatchingUp { cancelScheduledNotifications() }
         firedOffsets.removeAll()
         pausedElapsed = 0
         currentRound = 0
-        startDate = Date()
-        endDate = Date().addingTimeInterval(cfg.totalDuration / timeMultiplier)
-        state = .running
+        startDate = startedAt
+        endDate = startedAt.addingTimeInterval(cfg.totalDuration / timeMultiplier)
+        let elapsed = max(0, Date().timeIntervalSince(startedAt) * timeMultiplier)
+        if isCatchingUp { markPassedAlerts(elapsed: elapsed, config: cfg) }
+        state = elapsed >= cfg.totalDuration ? .overtime : .running
 
-        onTick?(cfg.mainDuration)
+        onTick?(cfg.mainDuration - elapsed)
 
         #if !APPCLIP
         escalationRole = .primary
         #endif
 
         // 백그라운드 알림 스케줄
-        scheduleNotifications(elapsed: 0)
+        scheduleNotifications(elapsed: elapsed)
 
         // UI tick 시작
         startUITick()
@@ -522,6 +528,39 @@ final class TimerEngine {
         t.resume()
         timer = t
     }
+
+    /// **정한 시각에 시작할** 타이머의 알림을 지금 미리 깐다(`ScheduledStart`). 상태는 대기 그대로다.
+    /// 경과를 음수로 넘기면 예비·종료 알림이 그 시각 기준으로 선다 — 앱을 꺼 둬도 제시각에 울린다.
+    /// 시작하는 순간에도 한 번 알린다. 그 시각이 지나 앱을 열면 `start(startedAt:)` 로 이어받는다.
+    func scheduleAhead(startAt: Date) {
+        guard config != nil else { return }
+        cancelScheduledNotifications()
+        timeMultiplier = 1.0
+        #if !APPCLIP
+        escalationRole = .primary
+        #endif
+        let lead = startAt.timeIntervalSinceNow
+        guard lead > 0 else { return }
+        let content = UNMutableNotificationContent()
+        content.title = AppName.notification
+        content.body = String(localized: "Your scheduled timer has started")
+        content.sound = RingMode.notificationSound
+        #if !APPCLIP
+        content.interruptionLevel = .timeSensitive
+        #endif
+        let trigger = UNTimeIntervalNotificationTrigger(timeInterval: lead, repeats: false)
+        addNotification(UNNotificationRequest(identifier: "\(Self.notificationPrefix)scheduledStart",
+                                              content: content, trigger: trigger),
+                        center: UNUserNotificationCenter.current())
+        scheduleNotifications(elapsed: -lead)
+    }
+
+    /// 깔아 둔 알림을 걷는다 — 예약을 취소할 때.
+    func cancelPendingNotifications() { cancelScheduledNotifications() }
+
+    /// 알림·저장 상태는 그대로 두고 화면용 틱만 멈춘다 — 화면 없이 알림만 깔아 둔 엔진을 화면 엔진에 넘길 때 쓴다
+    /// (`CloudTimerRelay`). 두 엔진이 함께 틱을 돌면 끝날 때 상태를 두 번 적는다.
+    func stopTickingOnly() { stopUITick() }
 
     private func stopUITick() {
         guard let t = timer else { return }

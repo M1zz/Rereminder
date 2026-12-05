@@ -12,7 +12,8 @@ import LeeoKit
 struct TimerMainView: View {
     /// 앱을 열 때 뜨는 안내가 떠 있다. 닫힌 뒤에 다이얼을 채운다. 가려진 채 재생하면 본 적 없이 지나간다.
     var holdsDialFill = false
-    /// 눕힌 화면에서 아래 막대(🔖·⚙︎)가 덮는 높이 — 화면이 막대 밑까지 깔린다(`TimerUnifiedView`). 세로는 0.
+    /// 아래 막대(🔖·⚙︎)가 덮는 높이 — 화면이 막대 밑까지 깔릴 때만 0 이 아니다(`TimerUnifiedView`):
+    /// 눕힌 화면, 그리고 세로 세션 모드(구간 목록이 막대 뒤로 흐른다).
     var bottomBarInset: CGFloat = 0
 
     @EnvironmentObject var screenVM: TimerScreenViewModel
@@ -294,6 +295,10 @@ struct TimerMainView: View {
             // 아래 묶음 **안쪽** 간격 — 구간 칩·기기 칩·버튼이 한 덩이로 보이도록 더 좁다.
             // 셋이 같은 값을 쓰는 것은 그대로다(균등).
             let clusterGap = max(DSSpacing.sm, gapUnit * 0.6)
+            // 세로인데 화면이 막대 밑까지 깔려 있다(세션 모드). 구간 목록만 막대 뒤로 흐르고(유리 막대가 비쳐 보인다),
+            // 대본·카운트다운처럼 다 보여야 하는 것은 막대 위에서 끝난다.
+            let portraitUnderBar = !isSideBySide && bottomBarInset > 0
+            let listUnderBar = portraitUnderBar && isPresentationMode && !isPrompting && !isNamingSections
 
             // 드래그 배지가 원 밖으로 나가므로 아래쪽 템플릿 바·구간 리스트보다 위에 그린다
             // ⚠️ 원은 언제나 온 크기로 그리고 **통째로** 줄인다. 크기를 값으로 넘기면 프레임은 보간되는데
@@ -339,7 +344,9 @@ struct TimerMainView: View {
                                             script: panel.script,
                                             nextName: panel.nextName,
                                             progress: panel.progress,
-                                            maxHeight: availableHeight * (isSideBySide ? 0.9 : 0.6))
+                                            maxHeight: availableHeight * (isSideBySide ? 0.9 : 0.6),
+                                            // 눕힌 화면은 글 상자가 넓다 — 세로 크기 그대로면 글이 작게 떠 보였다.
+                                            textScale: isSideBySide ? 1.4 : 1)
                         .transition(.opacity)
                 } else if isPresentationMode {
                     // 알림 지점 기준 파생 구간 리스트 (원 밖 아래쪽)
@@ -349,8 +356,10 @@ struct TimerMainView: View {
                         screenVM: screenVM,
                         focusedSectionIndex: $focusedSectionIndex,
                         segments: derivedSegments,
-                        maxHeight: isNamingSections || isSideBySide ? .infinity : availableHeight * 0.4,
-                        isEditable: isTimeEditable
+                        maxHeight: isNamingSections || isSideBySide ? .infinity
+                            : availableHeight * 0.4 + (listUnderBar ? bottomBarInset : 0),
+                        isEditable: isTimeEditable,
+                        bottomInset: listUnderBar ? bottomBarInset : 0
                     )
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                 } else if isProgressMode && derivedSegments.count > 1 && !fold.isUnfolded {
@@ -379,6 +388,10 @@ struct TimerMainView: View {
                                 .accessibilityHidden(true)
                         }
                         VStack(spacing: clusterGap) {
+                            if let scheduled = screenVM.scheduledStart,
+                               screenVM.state == .idle || screenVM.state == .finished {
+                                scheduledStartLine(scheduled)
+                            }
                             rememberLines
                             // 끝까지 마친 직후, 이미 Pro 를 가진 사람에게 드물게 — 팁 부탁(`TipAskLine`).
                             if screenVM.state == .finished, let moment = tipAsk.moment, let tipJar = store.tipJar {
@@ -457,8 +470,11 @@ struct TimerMainView: View {
                            alignment: isNamingSections || isPrompting ? .top : .center)
                     // 가로: 화면은 아래 막대 밑까지 깔려 있다 — 목록이 막대에 덮이지 않게 비우되,
                     // 위에도 같은 만큼 비워 원과 같은 가운데에 선다. 세로: 묶음은 화면 아래에 붙는다.
-                    .padding(.vertical, isSideBySide ? bottomBarInset : 0)
-                    .padding(.bottom, isSideBySide ? 0 : stackGap)
+                    // 대본을 읽는 가로 화면은 위를 비우지 않는다 — 막대는 아래에만 있고, 그 몫까지 글이 쓴다.
+                    .padding(.top, isSideBySide ? (isPrompting ? stackGap : bottomBarInset) : 0)
+                    .padding(.bottom, isSideBySide ? bottomBarInset
+                             : listUnderBar ? 0
+                             : stackGap + (portraitUnderBar && !isNamingSections ? bottomBarInset : 0))
 
                 // 세로에서 원이 없을 때는 목록을 위에 붙인다(카드가 적으면 가운데에 떠 보인다)
                 if !isSideBySide && isNamingSections { Spacer(minLength: 0) }
@@ -1684,6 +1700,34 @@ extension TimerMainView {
         .opacity(controlsHidden ? 0 : 1)
         // 조건으로 붙였다 떼면 버튼이 새로 만들어져 알약 → 원 전환이 끊긴다. 늘 붙이고 내용만 비운다.
         .contextMenu { startMenu }
+    }
+
+    /// 걸어 둔 예약(`ScheduledStart`) — 언제 시작하는지와 취소. 누르면 시간 시트가 열려 시각을 고친다.
+    private func scheduledStartLine(_ scheduled: ScheduledStart) -> some View {
+        HStack(spacing: DSSpacing.sm) {
+            Image(systemName: "calendar.badge.clock")
+                .foregroundStyle(Color.accentColor)
+                .accessibilityHidden(true)
+            Text("Starts \(scheduled.startAt.formatted(date: .abbreviated, time: .shortened))")
+                .font(.body.weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            Spacer(minLength: 0)
+            Button {
+                withAnimation { screenVM.cancelScheduledStart() }
+            } label: {
+                Image(systemName: "xmark.circle.fill")
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(String(localized: "Cancel schedule"))
+        }
+        .padding(.horizontal, DSSpacing.lg)
+        .padding(.vertical, DSSpacing.sm)
+        .background(Capsule().fill(Color.dsCard))
+        .padding(.horizontal)
+        .transition(.opacity)
     }
 
     /// 시작 버튼을 길게 누르면: 저장한 설정을 골라 **바로 건다**(메일의 보내기 버튼을 길게 누르는 것과 같은 문법).

@@ -74,6 +74,13 @@ final class TimerScreenViewModel: ObservableObject {
             .store(in: &bag)
 
         restoreSectionText()
+        // 구간 이름·대본은 내 다른 기기와 맞춘다(`SectionTextSync`) — 받은 글은 여기서 적용한다.
+        let sync = SectionTextSync.shared
+        sync.currentText = { [weak self] in
+            SectionTextSync.Text(names: self?.sectionNames ?? [:], scripts: self?.sectionScripts ?? [:])
+        }
+        sync.onRemoteText = { [weak self] text in self?.applyRemoteSectionText(text) }
+        sync.reconcile()
 
         vm.onTimerFinish = { [weak self] in
             self?.showTimerAlert = true
@@ -138,6 +145,8 @@ final class TimerScreenViewModel: ObservableObject {
     // MARK: - Cloud Sync (iPhone ↔ Mac, 단일 진입점)
 
     private func setupCloudSync() {
+        // 화면 없이 알림만 깔아 둔 엔진이 있으면 물러난다 — 이제 이 화면의 엔진이 같은 타이머를 이어 돈다.
+        CloudTimerRelay.shared.screenDidAppear()
         CloudTimerSyncManager.shared.onRemoteSnapshot = { [weak self] snapshot in
             guard let self = self else { return }
             let device = snapshot.sourceDeviceName
@@ -185,6 +194,82 @@ final class TimerScreenViewModel: ObservableObject {
         selectedOffsets = Set(offsets)
     }
 
+    // MARK: - 예약 시작 (ScheduledStart)
+
+    /// 걸어 둔 예약 — 원 아래 한 줄이 이것을 그린다. 저장된 값을 그대로 읽는다:
+    /// 손으로 다른 타이머를 걸면 `TimerViewModel.start` 가 예약을 치우는데, 사본을 들고 있으면 줄이 남았다.
+    var scheduledStart: ScheduledStart? {
+        _ = scheduleRevision
+        return ScheduledStart.current
+    }
+    /// 예약을 바꾸면 올려 화면을 다시 그리게 한다.
+    @Published private var scheduleRevision = 0
+    /// 앱이 앞에 있는 채로 그 시각이 되면 이어받는다.
+    private var scheduledStartWork: DispatchWorkItem?
+
+    /// 지금 다이얼의 설정을 `date` 에 시작하도록 예약한다. 알림은 지금 미리 깐다.
+    func scheduleStart(at date: Date) {
+        guard state == .idle || state == .finished, date > Date() else { return }
+        if state == .finished { timerVM.stop() }
+        justConfigure(save: false, toast: false)
+        let mainSec = configuredMainSeconds
+        let value = ScheduledStart(startAt: date,
+                                   mainSeconds: mainSec,
+                                   offsets: selectedOffsets.filter { $0 > 0 && $0 < mainSec }.sorted(),
+                                   rounds: max(1, rounds))
+        ScheduledStart.save(value)
+        scheduleRevision += 1
+        timerVM.engine.scheduleAhead(startAt: date)
+        armScheduledStart(value)
+        showToast?(String(localized: "Scheduled for \(date.formatted(date: .abbreviated, time: .shortened))"))
+        ActivityReporter.log("scheduled_start_set")
+    }
+
+    func cancelScheduledStart() {
+        guard scheduledStart != nil else { return }
+        ScheduledStart.clear()
+        scheduleRevision += 1
+        scheduledStartWork?.cancel()
+        // 대기 중일 때만 걷는다 — 돌고 있는 타이머의 알림은 이것과 상관없다.
+        if state == .idle || state == .finished { timerVM.engine.cancelPendingNotifications() }
+        showToast?(String(localized: "Schedule cancelled"))
+    }
+
+    /// 예약한 시각이 지났으면 그 시각부터 돈 타이머로 이어받는다. 앱을 열 때·앞으로 올 때·그 시각이 될 때 부른다.
+    func adoptScheduledStartIfDue() {
+        guard let value = ScheduledStart.current else { return }
+        switch value.phase() {
+        case .upcoming:
+            armScheduledStart(value)
+        case .over:
+            ScheduledStart.clear()
+            scheduleRevision += 1
+        case .running:
+            ScheduledStart.clear()
+            scheduleRevision += 1
+            // 다른 타이머가 이미 돌고 있으면 덮지 않는다(그 타이머가 걸리며 예약은 이미 물러났어야 한다).
+            guard state == .idle || state == .finished else { return }
+            if state == .finished { timerVM.stop() }
+            mainMinutes = value.mainSeconds / 60
+            mainSeconds = value.mainSeconds % 60
+            selectedOffsets = Set(value.offsets)
+            rounds = value.rounds
+            justConfigure(save: false, toast: false)
+            timerVM.start(startedAt: value.startAt)
+            showToast?(String(localized: "Your scheduled timer has started"))
+        }
+    }
+
+    private func armScheduledStart(_ value: ScheduledStart) {
+        scheduledStartWork?.cancel()
+        let work = DispatchWorkItem { [weak self] in self?.adoptScheduledStartIfDue() }
+        scheduledStartWork = work
+        let delay = max(0, value.startAt.timeIntervalSinceNow)
+        // 몇 주 뒤의 예약에 타이머를 거는 것은 의미가 없다 — 앱이 앞에 있는 하루 안쪽만 건다(나머지는 열 때 이어받는다).
+        guard delay < 86_400 else { return }
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
+    }
+
     // MARK: - Cold Launch Restore
 
     /// 앱 시작 시 타이머 상태 복원 시도
@@ -205,6 +290,10 @@ final class TimerScreenViewModel: ObservableObject {
         // KVS는 앱을 깨우지 못하므로, 다른 기기의 마지막 상태를 여기서 반영
         // (다른 기기에서 시작/정지된 타이머가 로컬 복원 결과를 덮어쓴다)
         CloudTimerSyncManager.shared.applyStoredSnapshotIfNeeded()
+        // 예약한 시각이 지나 있으면 그 시각부터 돈 타이머로 이어받는다(다른 기기 상태보다 뒤 — 그쪽이 돌고 있으면 덮지 않는다).
+        adoptScheduledStartIfDue()
+        // CloudKit 쪽이 KVS 보다 먼저 닿아 있을 수 있다(푸시를 놓쳤거나 KVS 가 늦을 때). 같은 판정을 거치므로 겹치지 않는다.
+        Task { await CloudTimerRelay.shared.fetchAndApply() }
     }
 
     // MARK: - Context
@@ -414,6 +503,49 @@ final class TimerScreenViewModel: ObservableObject {
         if toast { showToast?(String(localized: "Set up your usual timer")) }
     }
 
+    // MARK: - 대본에 시간 맞추기 (ScriptTiming)
+
+    /// 지금 구간 길이들(먼저 지나가는 것부터)
+    var sectionLengths: [Int] {
+        IntervalList.lengths(total: mainMinutes * 60 + mainSeconds, offsets: selectedOffsets)
+    }
+
+    /// 구간 하나의 길이를 바꾼다 — 나머지 구간은 그대로, 총 시간이 그만큼 늘거나 준다.
+    /// - Returns: 상한(`TimeMapper.maxSeconds`)을 넘어 못 바꿨으면 false
+    @discardableResult
+    func setSectionLength(index: Int, seconds: Int) -> Bool {
+        var lengths = sectionLengths
+        guard lengths.indices.contains(index), seconds > 0 else { return false }
+        lengths[index] = seconds
+        return applySectionLengths(lengths)
+    }
+
+    /// 대본이 있는 구간을 전부 대본 읽는 시간에 맞춘다. 대본이 없는 구간은 그대로.
+    /// - Returns: 바꾼 구간 수. 상한을 넘으면 0(아무것도 바꾸지 않는다).
+    @discardableResult
+    func fitSectionsToScripts() -> Int {
+        var lengths = sectionLengths
+        var changed = 0
+        for index in lengths.indices {
+            guard let fitted = ScriptTiming.fittedLength(for: sectionScripts[index] ?? ""),
+                  fitted != lengths[index] else { continue }
+            lengths[index] = fitted
+            changed += 1
+        }
+        guard changed > 0, applySectionLengths(lengths) else { return 0 }
+        ActivityReporter.log("script_fit_all")
+        return changed
+    }
+
+    private func applySectionLengths(_ lengths: [Int]) -> Bool {
+        guard let setup = IntervalList.setup(from: lengths) else {
+            showToast?(String(localized: "Up to \(TimeMapper.maxMinutes) min in total"))
+            return false
+        }
+        applyRepeatConfig(mainSec: setup.total, offsets: Array(setup.offsets), toast: false)
+        return true
+    }
+
     /// 포모도로(`Pomodoro`)를 다이얼에 올리고 바로 건다 — 메뉴 막대·시작 버튼 메뉴에서 고를 때.
     func startPomodoro() {
         guard let setup = IntervalList.setup(from: Pomodoro.lengths) else { return }
@@ -442,6 +574,18 @@ final class TimerScreenViewModel: ObservableObject {
         guard !isRestoringSectionText else { return }
         let text = SectionText(names: sectionNames, scripts: sectionScripts)
         if let data = try? JSONEncoder().encode(text) {
+            Self.lastUsedDefaults.set(data, forKey: Self.sectionTextKey)
+        }
+        SectionTextSync.shared.localDidChange()
+    }
+
+    /// 다른 기기에서 고친 구간 이름·대본을 받는다. 기기에 남기되 다시 올리지는 않는다(되돌아 올라가면 핑퐁이 된다).
+    private func applyRemoteSectionText(_ text: SectionTextSync.Text) {
+        isRestoringSectionText = true
+        sectionNames = text.names
+        sectionScripts = text.scripts
+        isRestoringSectionText = false
+        if let data = try? JSONEncoder().encode(SectionText(names: text.names, scripts: text.scripts)) {
             Self.lastUsedDefaults.set(data, forKey: Self.sectionTextKey)
         }
     }
