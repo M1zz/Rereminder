@@ -46,6 +46,12 @@ enum ScreenshotScene: String {
             screenVM.mainMinutes = 30
             screenVM.mainSeconds = 0
             screenVM.selectedOffsets = [600, 300, 60]
+            // `-screenshotMinutes 8` 처럼 주면 그 길이 + 3분·1분 전 알림으로 선다(원의 한 바퀴 길이를 확인할 때).
+            let minutes = UserDefaults.standard.integer(forKey: "screenshotMinutes")
+            if minutes > 0 {
+                screenVM.mainMinutes = minutes
+                screenVM.selectedOffsets = [180, 60]
+            }
             // 구간 이름·대본은 기기에 남는다(`rereminder.sectionText.v1`) — 비우지 않으면 바로 앞 언어로 찍은
             // 세션 장면의 이름이 타이머 화면 가운데에 남는다.
             screenVM.sectionNames = [:]

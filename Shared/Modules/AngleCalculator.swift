@@ -59,6 +59,42 @@ enum TimeMapper {
         return Int(round(clamped)) * Int(secondsPerDegree)
     }
 
+    // MARK: - 한 바퀴의 길이 (총 시간에 맞춰 줄어드는 다이얼)
+    //
+    // 원 한 바퀴가 늘 60분이면 5분·10분짜리 타이머는 12시 근처 좁은 호에 종까지 몰려 잡기 어렵다
+    // (10분 + 3분·1분 전 알림 = 60° 안에 노브 셋). 그래서 총 시간이 10분 이하면 **한 바퀴가 10분**이 된다.
+    // 8분 → 10분 원, 45분 → 60분 원. 60분을 넘으면 예전처럼 60분 원의 두 번째 바퀴(안쪽 줄)다.
+    //
+    // ⚠️ 한 바퀴 길이를 받는 아래 변형들을 쓸 것. 받지 않는 위 함수들은 60분 원 고정이다(App Clip 이 쓴다).
+    // ⚠️ 끄는 동안에는 바퀴 길이를 바꾸지 않는다 — 손가락 밑에서 좌표가 바뀌면 핸들이 튄다.
+    //    손을 뗀 뒤에 맞춘다(`TimerScreenViewModel.dialLapSeconds`).
+
+    /// 짧은 타이머의 한 바퀴(10분)
+    static let shortLapSeconds = 600
+
+    /// 이 총 시간을 그릴 원의 한 바퀴 길이(초).
+    static func lapSeconds(fitting totalSeconds: Int) -> Int {
+        totalSeconds <= shortLapSeconds ? shortLapSeconds : secondsPerLap
+    }
+
+    /// 한 바퀴가 `lapSeconds` 인 원에서 초 → 각도. 두 바퀴까지.
+    static func secondsToAngle(from s: Int, lapSeconds: Int) -> Double {
+        let clamped = max(0, min(s, maxSeconds(lapSeconds: lapSeconds)))
+        return Double(clamped) * 360 / Double(max(1, lapSeconds))
+    }
+
+    /// 한 바퀴가 `lapSeconds` 인 원에서 각도 → 초. 어느 원에서든 **10초 단위**로 맞춘다.
+    static func angleToSeconds(from a: Double, lapSeconds: Int) -> Int {
+        let raw = max(0, a) * Double(max(1, lapSeconds)) / 360
+        let snapped = Int((raw / secondsPerDegree).rounded()) * Int(secondsPerDegree)
+        return min(snapped, maxSeconds(lapSeconds: lapSeconds))
+    }
+
+    /// 그 원에서 끌어서 닿는 가장 긴 시간 — 두 바퀴. 10분 원은 20분까지 가고, 놓으면 60분 원으로 넘어간다.
+    static func maxSeconds(lapSeconds: Int) -> Int {
+        min(maxSeconds, lapSeconds * 2)
+    }
+
     /// 드래그 시 스냅 처리 (가장 가까운 정수 각도로)
     static func snappedAngle(from rawAngle: Double) -> Double {
         let totalSeconds = rawAngle * secondsPerDegree

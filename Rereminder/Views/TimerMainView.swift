@@ -137,6 +137,8 @@ struct TimerMainView: View {
     /// 마지막으로 링을 진행 중 좌표로 그렸나. 상태가 바뀐 그 화면에서는 아직 이전 좌표로 그린다 —
     /// 장면은 상태가 바뀐 **뒤**(`onChange`)에 걸리므로, 그 한 화면을 새 좌표로 그리면 시작·정지·끝마다 종이 탁 튀었다가 돌아왔다.
     @State private var drawnAsProgress = false
+    /// 마지막으로 그린 원의 한 바퀴 길이. 바뀐 그 화면은 아직 이전 원으로 그린다(`activeMorph`).
+    @State private var drawnLapSeconds: Int?
     @State private var rewindTask: Task<Void, Never>?
     /// 마지막으로 그린 진행 중 링 — 정지하는 순간에는 남은 시간이 이미 초기화돼 있어 따로 들고 있는다.
     /// 화면을 다시 그리지 않도록 상태가 아니라 상자에 둔다.
@@ -192,6 +194,25 @@ struct TimerMainView: View {
                                                 configuredSeconds: screenVM.configuredMainSeconds)
     }
 
+    /// 지금 원의 한 바퀴 길이(초) — 10분 이하 타이머는 10분, 넘으면 60분. 끄는 동안에는 바뀌지 않는다.
+    private var dialLap: Int { screenVM.dialLapSeconds }
+    /// 걸기 전 링의 좌표 — 1초가 몇 바퀴인가.
+    private var idleLapsPerSecond: Double { 1 / Double(max(1, dialLap)) }
+    /// 걸기 전 링에서 그 시간이 놓이는 각도.
+    private func idleAngle(ofSeconds seconds: Int) -> Double { Double(seconds) * idleLapsPerSecond * 360 }
+
+    /// 손을 떼어 총 시간이 10분을 넘나들면(또는 시트·저장한 설정으로 바뀌면) 원이 새 한 바퀴 길이로 옮겨 간다.
+    /// 핸들과 종이 링을 따라 새 자리로 간다. 바로 바꾸면 8분짜리 호가 48° 에서 288° 로 순간이동한다.
+    private func refitDialLap(from old: Int?, to new: Int) {
+        defer { drawnLapSeconds = new }
+        guard let old, old != new, !reduceMotion, !isProgressMode, dialFillAngle == nil else { return }
+        let seconds = Double(screenVM.mainMinutes * 60 + screenVM.mainSeconds)
+        let from = 1 / Double(old), to = 1 / Double(new)
+        play(DialRewind(fromSeconds: seconds, toSeconds: seconds,
+                        fromLapsPerSecond: from, toLapsPerSecond: to, progress: 0),
+             duration: 0.35 + 0.35 * min(1, abs(seconds * to - seconds * from)))
+    }
+
     /// 남은 시간을 링 좌표로 (1.0 = 한 바퀴). 절대 각도로 그릴 때 쓴다.
     private var remainingLaps: CGFloat { DialRing.laps(ofSeconds: ringRemaining) }
 
@@ -245,7 +266,7 @@ struct TimerMainView: View {
         guard let dragging = draggingMarkerOffset else { return screenVM.selectedOffsets }
         var offsets = screenVM.selectedOffsets
         offsets.remove(dragging)
-        let dragged = TimeMapper.angleToSeconds(from: markerDragAngle)
+        let dragged = TimeMapper.angleToSeconds(from: markerDragAngle, lapSeconds: dialLap)
         if dragged > 0 { offsets.insert(dragged) }
         return offsets
     }
@@ -257,7 +278,7 @@ struct TimerMainView: View {
             let total = CGFloat(max(1, screenVM.configuredMainSeconds))
             return offsets.map { CGFloat($0) / total }
         }
-        return offsets.map { CGFloat($0) / CGFloat(TimeMapper.secondsPerLap) }
+        return offsets.map { CGFloat($0) / CGFloat(dialLap) }
     }
 
     var body: some View {
@@ -518,7 +539,9 @@ struct TimerMainView: View {
             .onAppear {
                 // 도는 타이머를 되살려 열었으면 펼치지 않는다
                 drawnAsProgress = isProgressMode
+                drawnLapSeconds = dialLap
             }
+            .onChange(of: dialLap) { old, new in refitDialLap(from: drawnLapSeconds ?? old, to: new) }
             .onChange(of: ringRemaining) { _, value in
                 if isProgressMode { lastProgressRing.update(seconds: value, lapsPerSecond: progressLapsPerSecond) }
             }
@@ -526,6 +549,8 @@ struct TimerMainView: View {
                 if running { lastProgressRing.update(seconds: ringRemaining, lapsPerSecond: progressLapsPerSecond) }
             }
             .onChange(of: mainDrag.isActive) { _, active in if active { stopRewind() } }
+            // 걸리거나 끝나는 순간에는 붙잡아 둔 원을 놓는다(끄던 제스처가 끝을 알리지 않고 끊겼을 때를 위해).
+            .onChange(of: screenVM.state) { _, _ in if !mainDrag.isActive { screenVM.endDialDrag() } }
             .onChange(of: screenVM.state) { _, newState in
                 // 시작할 때 펼치는 장면은 도는 동안의 것이라 남긴다
                 if newState != .idle, rewind?.followsLive != true { stopRewind() }
@@ -870,7 +895,7 @@ struct TimerMainView: View {
         let unfolding = rewind.flatMap { $0.followsLive ? $0 : nil }
         let fromSeconds = min(total, max(0, lastProgressRing.seconds ?? total))
         let fromScale = unfolding?.lapsPerSecond ?? lastProgressRing.lapsPerSecond ?? progressLapsPerSecond
-        let toScale = 1 / Double(TimeMapper.secondsPerLap)
+        let toScale = idleLapsPerSecond
         guard !reduceMotion, dialFillAngle == nil, !mainDrag.isActive else { return }
         lastProgressRing.clear()
         let distance = abs(total * toScale - fromSeconds * fromScale)
@@ -885,7 +910,7 @@ struct TimerMainView: View {
     private func unfoldDialOnStart() {
         guard !reduceMotion, screenVM.state == .running else { return }
         let total = Double(max(1, screenVM.configuredMainSeconds))
-        let fromScale = 1 / Double(TimeMapper.secondsPerLap)
+        let fromScale = idleLapsPerSecond
         let toScale = progressLapsPerSecond
         guard abs(toScale - fromScale) > .ulpOfOne else { return }
         play(DialRewind(followsLive: true, fromSeconds: total, toSeconds: total,
@@ -915,9 +940,17 @@ struct TimerMainView: View {
     /// 지금 그리는 좌표 장면. 막 시작해 펼치기가 아직 걸리지 않은 순간도 출발점(걸기 전 좌표)으로 그린다.
     private var activeMorph: DialRewind? {
         if let rewind { return rewind }
-        guard isProgressMode != drawnAsProgress, !reduceMotion else { return nil }
+        guard !reduceMotion else { return nil }
+        // 원의 한 바퀴 길이가 막 바뀌었다(10분 ↔ 60분): 아직 바뀌기 전 원
+        if !isProgressMode, !drawnAsProgress, dialFillAngle == nil,
+           let drawn = drawnLapSeconds, drawn != dialLap {
+            let seconds = Double(screenVM.mainMinutes * 60 + screenVM.mainSeconds)
+            return DialRewind(fromSeconds: seconds, toSeconds: seconds,
+                              fromLapsPerSecond: 1 / Double(drawn), toLapsPerSecond: idleLapsPerSecond, progress: 0)
+        }
+        guard isProgressMode != drawnAsProgress else { return nil }
         let total = Double(max(1, screenVM.configuredMainSeconds))
-        let idleScale = 1 / Double(TimeMapper.secondsPerLap)
+        let idleScale = idleLapsPerSecond
         if isProgressMode {
             // 막 시작했다: 아직 걸기 전 좌표
             return DialRewind(followsLive: true, fromSeconds: total, toSeconds: total,
@@ -955,7 +988,7 @@ struct TimerMainView: View {
 
         // 길어도 길게 끌지 않는다. 대기 시간이 되면 넛지가 아니다.
         let duration = 0.6 + 0.5 * min(1, target / TimeMapper.maxAngle)
-        let bells = screenVM.selectedOffsets.map { Double($0) / TimeMapper.secondsPerDegree }.filter { $0 < target }
+        let bells = screenVM.selectedOffsets.map { idleAngle(ofSeconds: $0) }.filter { $0 < target }
         // 들르는 자리: 종들, 줄이 바뀌는 한 바퀴, 핸들
         let stops = Set(bells + (target > 360 ? [360] : []) + [target]).sorted()
         withAnimation(.linear(duration: duration * min(target, 360) / target)) { dialFillAngle = min(target, 360) }
@@ -1005,7 +1038,7 @@ struct TimerMainView: View {
         let isRunning = screenVM.state == .running
         // 알림 종과 같은 좌표계로 잰다. 도는 동안은 설정 시간이 한 바퀴일 수 있다.
         let total = Double(max(1, screenVM.configuredMainSeconds))
-        let degreesPerSecond = isRunning && !usesAbsoluteRing ? 360 / total : 1 / TimeMapper.secondsPerDegree
+        let degreesPerSecond = isRunning && !usesAbsoluteRing ? 360 / total : idleLapsPerSecond * 360
         let headAngle = isRunning
             ? Double(usesAbsoluteRing ? remainingLaps : ratio) * 360
             : screenVM.mainAngle
@@ -1083,15 +1116,15 @@ struct TimerMainView: View {
 
     /// 지금 끌고 있는 종이 울릴 시점(종료 전 초). 끌고 있지 않으면 nil.
     private var draggingBellSeconds: Int? {
-        draggingMarkerOffset == nil ? nil : TimeMapper.angleToSeconds(from: markerDragAngle)
+        draggingMarkerOffset == nil ? nil : TimeMapper.angleToSeconds(from: markerDragAngle, lapSeconds: dialLap)
     }
 
     private var highlightedMarker: (seconds: Int, angle: Double)? {
         if draggingMarkerOffset != nil {
-            return (TimeMapper.angleToSeconds(from: markerDragAngle), markerDragAngle)
+            return (TimeMapper.angleToSeconds(from: markerDragAngle, lapSeconds: dialLap), markerDragAngle)
         }
         if let sec = lingeringMarkerOffset {
-            return (sec, Double(sec) / TimeMapper.secondsPerDegree)
+            return (sec, idleAngle(ofSeconds: sec))
         }
         return nil
     }
@@ -1173,12 +1206,13 @@ struct TimerMainView: View {
     private static let lapChangeAnimation: Animation = .easeInOut(duration: 0.22)
 
     /// 이 각도가 두 번째 바퀴(안쪽 줄)에 속하는가 — 애니메이션 트리거 값
-    private func isSecondLap(_ angle: Double) -> Bool { angle >= 360 }
+    private func isSecondLap(_ angle: Double) -> Bool { angle > 360 }
 
     /// 이 각도가 놓일 줄의 지름 — 호·종 노브·드래그 핸들이 **모두 이 하나를 따라야**
     /// 60분을 넘겼을 때 종만 바깥에 남는 식으로 어긋나지 않는다.
     private func ringSize(forAngle angle: Double, size: CGFloat, lineWidth: CGFloat) -> CGFloat {
-        angle >= 360 ? innerRingSize(size, lineWidth: lineWidth) : size
+        // 딱 한 바퀴(10분 원의 10:00)는 아직 바깥 줄이다 — 호가 바깥 줄에서 끝난다.
+        angle > 360 ? innerRingSize(size, lineWidth: lineWidth) : size
     }
 
     /// 전체 호를 알림 경계로 자른 지점들 (1.0 = 한 바퀴, 바퀴 구분 없는 절대 좌표)
@@ -1206,7 +1240,7 @@ struct TimerMainView: View {
             // 오버타임: 빨간 원 (음수 시간은 각도로 바꾸지 않고 0으로 둔다)
             (outer, inner, color) = (0, 0, Color.red)
         } else {
-            // 대기/Done: 설정한 시간을 절대 각도(1° = 10초)로
+            // 대기/Done: 설정한 시간을 절대 각도로(60분 원이면 1° = 10초, 10분 이하는 10분 원 — `dialLap`)
             let rows = DialRing.rows(laps: CGFloat(max(0, screenVM.mainAngle) / 360.0))
             (outer, inner, color) = (rows.outer, rows.inner, Color.accentColor)
         }
@@ -1268,7 +1302,7 @@ struct TimerMainView: View {
         .frame(width: size, height: size)
         .coordinateSpace(name: Self.dialSpace)
         // 손끝의 딸깍 — **스냅된 값**이 한 칸 바뀔 때만 온다(각도에 반응시키면 초당 수십 번 울린다)
-        .dialTickFeedback(mainDrag.isActive ? TimeMapper.angleToSeconds(from: screenVM.mainAngle) : nil)
+        .dialTickFeedback(mainDrag.isActive ? TimeMapper.angleToSeconds(from: screenVM.mainAngle, lapSeconds: dialLap) : nil)
         .dialGrabFeedback(isDragging: mainDrag.isActive)
         .accessibilityHidden(true)
     }
@@ -1298,7 +1332,7 @@ struct TimerMainView: View {
         let inner = innerRingSize(size, lineWidth: lineWidth) / 2
         let total = screenVM.mainMinutes * 60 + screenVM.mainSeconds
         // 60분을 넘으면 두 번째 바퀴가 안쪽 줄이다. 어느 줄을 눌렀는지로 바퀴를 고른다.
-        let hasSecondLap = usesAbsoluteRing && TimeMapper.secondsToAngle(from: total) > 360
+        let hasSecondLap = usesAbsoluteRing && total > dialLap
         let onInnerLap = hasSecondLap && abs(distance - inner) < abs(distance - outer)
         let ringRadius = onInnerLap ? inner : outer
         guard abs(distance - ringRadius) <= lineWidth * 1.6 else { return }
@@ -1306,7 +1340,7 @@ struct TimerMainView: View {
         var angle = TimeMapper.ringAngle(at: point, center: center)
         if onInnerLap { angle += 360 }
         let seconds = usesAbsoluteRing
-            ? TimeMapper.angleToSeconds(from: angle)
+            ? TimeMapper.angleToSeconds(from: angle, lapSeconds: dialLap)
             // 비율 링(60분 초과가 아닌 실행 좌표)일 때는 10초 단위로만 맞춘다
             : Int((Double(total) * angle / 360 / 10).rounded()) * 10
         guard seconds > 0, seconds < total, !screenVM.selectedOffsets.contains(seconds) else { return }
@@ -1341,6 +1375,8 @@ struct TimerMainView: View {
         dragTooltipLingerTask?.cancel()
 
         if !mainDrag.isActive {
+            // 놓을 때까지 원의 한 바퀴 길이를 붙잡는다 — 끄는 중에 바뀌면 핸들이 손끝에서 튄다.
+            screenVM.beginDialDrag()
             mainDrag.begin(at: start ?? location,
                            center: center,
                            knobAngle: screenVM.mainAngle)
@@ -1354,9 +1390,9 @@ struct TimerMainView: View {
 
     private func endDialDrag() {
         mainDrag.end()
-        let snapped = snappedAngle(from: screenVM.mainAngle)
-        screenVM.mainAngle = snapped
-        dragTooltipAngle = snapped - 90
+        // 10초 단위 자리로 맞추고, 총 시간이 10분을 넘나들었으면 원이 그에 맞춰 바뀐다(`refitDialLap`).
+        screenVM.endDialDrag()
+        dragTooltipAngle = screenVM.mainAngle - 90
         // 손을 놓은 뒤에도 잠시 유지
         dragTooltipLingerTask = Task {
             try? await Task.sleep(for: .seconds(Self.tooltipLingerSeconds))
@@ -1402,7 +1438,7 @@ struct TimerMainView: View {
             ForEach(sortedOffsets, id: \.self) { offsetSec in
                 let baseAngle: Double = activeMorph.map { Double(offsetSec) * $0.lapsPerSecond * 360 }
                     ?? (usesAbsoluteRing
-                        ? Double(offsetSec) / TimeMapper.secondsPerDegree
+                        ? idleAngle(ofSeconds: offsetSec)
                         : Double(CGFloat(offsetSec) / total) * 360.0)
                 let displayAngle = draggingMarkerOffset == offsetSec ? markerDragAngle : baseAngle
                 let isDraggingThis = draggingMarkerOffset == offsetSec
@@ -1418,7 +1454,7 @@ struct TimerMainView: View {
                 // 배지가 녹아 사라질 때 같이 작아진다.
                 let knobScale: CGFloat = isTimeEditable ? (isFocused ? 2.0 : 1.6) : 1.15
                 // 지금 놓으면 지워지는 자리다. 놓기 전에 미리 흐려서, 놓는 순간이 놀랍지 않게 한다.
-                let willRemove = isDraggingThis && TimeMapper.angleToSeconds(from: markerDragAngle) == 0
+                let willRemove = isDraggingThis && TimeMapper.angleToSeconds(from: markerDragAngle, lapSeconds: dialLap) == 0
                 // 나타나고 사라지는 기준점 = 그 종이 놓인 자리. 바깥 틀은 원 한가운데라,
                 // 기준점을 안 주면 종이 가운데에서 날아왔다(제보 2026-11-17).
                 let knobFrame = lineWidth * 2.8
@@ -1433,7 +1469,7 @@ struct TimerMainView: View {
                     Circle()
                         // 그 종이 끝내는 구간의 색 — 링과 아래 문장의 시간이 같은 색이다
                         .fill(SectionPalette.color(AlertPresets.bellSectionIndex(
-                            of: isDraggingThis ? TimeMapper.angleToSeconds(from: markerDragAngle) : offsetSec,
+                            of: isDraggingThis ? TimeMapper.angleToSeconds(from: markerDragAngle, lapSeconds: dialLap) : offsetSec,
                             among: liveOffsets)))
                         .raisedKnob(isHeld: isFocused)
                     Image(systemName: fired ? "bell.slash.fill" : "bell.fill")
@@ -1478,7 +1514,7 @@ struct TimerMainView: View {
                                     markerDrag.begin(
                                         at: value.startLocation,
                                         center: center,
-                                        knobAngle: Double(offsetSec) / TimeMapper.secondsPerDegree
+                                        knobAngle: idleAngle(ofSeconds: offsetSec)
                                     )
                                 }
                                 markerLingerTask?.cancel()
@@ -1489,13 +1525,13 @@ struct TimerMainView: View {
                                     to: value.location,
                                     center: center,
                                     // 알림은 총 시간보다 10초 앞이어야 의미가 있다
-                                    maxAngle: DialDragTracker.maxAlertAngle(totalSeconds: mainSec)
+                                    maxAngle: DialDragTracker.maxAlertAngle(totalSeconds: mainSec, lapSeconds: dialLap)
                                 )
                                 // 짧은 타이머는 종과 핸들이 겹친다. 시계 방향으로 더 끌면 핸들을 잡으려던 것이다.
                                 let grabSpan = lineWidth * 2.8 / (size / 2) * 180 / .pi
                                 if DialDragTracker.shouldHandOffToDial(
                                     rawAngle: markerDrag.rawAngle,
-                                    maxAlertAngle: DialDragTracker.maxAlertAngle(totalSeconds: mainSec),
+                                    maxAlertAngle: DialDragTracker.maxAlertAngle(totalSeconds: mainSec, lapSeconds: dialLap),
                                     bellAngle: baseAngle,
                                     dialAngle: screenVM.mainAngle,
                                     grabSpanDegrees: grabSpan
@@ -1514,7 +1550,7 @@ struct TimerMainView: View {
                                 }
                                 markerDrag.end()
                                 guard let dragOffset = draggingMarkerOffset else { return }
-                                let newSec = TimeMapper.angleToSeconds(from: markerDragAngle)
+                                let newSec = TimeMapper.angleToSeconds(from: markerDragAngle, lapSeconds: dialLap)
                                 let mainSec = screenVM.mainMinutes * 60 + screenVM.mainSeconds
                                 let keeps = newSec > 0 && newSec < mainSec
 
@@ -1559,7 +1595,7 @@ struct TimerMainView: View {
         .frame(width: size, height: size)
         .coordinateSpace(name: Self.alertSpace)
         .dialTickFeedback(draggingMarkerOffset != nil
-                          ? TimeMapper.angleToSeconds(from: markerDragAngle)
+                          ? TimeMapper.angleToSeconds(from: markerDragAngle, lapSeconds: dialLap)
                           : nil)
         .dialGrabFeedback(isDragging: draggingMarkerOffset != nil)
         .animation(.easeInOut(duration: 0.25), value: screenVM.sortedOffsetsDesc)

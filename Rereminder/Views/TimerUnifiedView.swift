@@ -72,6 +72,19 @@ private struct MultiDeviceTipAnchor: ViewModifier {
     }
 }
 
+/// LeeoKit 축하 · 감사 · 아래쪽 카드. `isOn` 은 실행 내내 바뀌지 않는 값만 넘길 것(바뀌면 화면을 다시 만든다).
+private struct CelebrationsHost: ViewModifier {
+    let isOn: Bool
+
+    func body(content: Content) -> some View {
+        if isOn {
+            content.leeoCelebrations(appName: RereminderSpec.displayName)
+        } else {
+            content
+        }
+    }
+}
+
 struct TimerUnifiedView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.scenePhase) private var scenePhase
@@ -239,16 +252,23 @@ struct TimerUnifiedView: View {
         FeatureTips.markPresentationModeUsed()
     }
 
-    /// 첫 실행 그림 · 스크린샷 장면(UI 시험도 이것으로 연다)에서는 축하 · 감사 카드를 띄우지 않는다.
+    /// 스크린샷 장면(UI 시험도 이것으로 연다)에서는 축하 · 감사 · 아래쪽 카드를 붙이지 않는다.
+    /// 실행 내내 같은 값이라 화면이 다시 만들어지지 않는다.
     private var showsCelebrations: Bool {
         #if DEBUG
         if ScreenshotScene.isActive { return false }
         #endif
-        return !showOnboarding
+        return true
     }
 
     var body: some View {
         mainContent
+            // 유료가 되면 축하, 모든 사용자에게 한 번은 감사 인사, 아래쪽 카드(LeeoKit).
+            // ⚠️ **화면에 직접 붙인다.** 빈 덮개(`Color.clear`)에 붙여 화면 위에 얹었더니 아이패드에서
+            //    아래 막대(🔖 · ⚙︎)가 눌리지 않았다(제보 2026-12-08) — LeeoKit 이 바탕에 까는 빈 컨트롤러가
+            //    화면 전체를 덮어 터치를 가져갔다. 직접 붙이면 그 바탕은 화면 뒤에 깔린다.
+            // 첫 실행 그림보다 먼저 붙어 있어, 그림이 떠 있는 동안에는 그 밑에 있다.
+            .modifier(CelebrationsHost(isOn: showsCelebrations))
             // 첫 실행의 그림은 **덮는다** — 시트로 띄우면 뒤의 화면이 먼저 비쳤다가 올라온다.
             .overlay {
                 if showOnboarding {
@@ -266,12 +286,6 @@ struct TimerUnifiedView: View {
                         .accessibilityAddTraits(.isModal)
                         .foldConfined()
                         .transition(.opacity)
-                }
-            }
-            // 유료가 되면 축하, 모든 사용자에게 한 번은 감사 인사 (LeeoKit). 첫 실행 그림이 끝난 뒤에 선다.
-            .overlay {
-                if showsCelebrations {
-                    Color.clear.leeoCelebrations(appName: RereminderSpec.displayName)
                 }
             }
             .fullScreenCover(item: $activeLesson) { lesson in

@@ -196,7 +196,7 @@ extension TimerView {
 ### Core Components
 - **TimerSections** (`Shared/Modules/TimerSections.swift`): 알림 경계로 구간을 나누는 단일 소스.
   링·구간 리스트·발표 시작이 전부 이 계산을 쓴다 (따로 계산하면 보이는 구간과 울리는 구간이 갈라진다)
-- **TimeMapper** (`Shared/Modules/AngleCalculator.swift`): 시간↔각도 + 시간 표기(`mmss`,
+- **TimeMapper** (`Shared/Modules/AngleCalculator.swift`): 시간↔각도(원의 한 바퀴 길이 포함 — 아래 "원의 한 바퀴 길이") + 시간 표기(`mmss`,
   한 시간 넘으면 `clockText`)·입력 범위
   (`maxMinutes`/`clampedInput`). 다이얼 범위를 아는 유일한 곳 — 피커가 따로 60분을 적어 뒀다가
   110분을 못 줄이던 버그가 났다
@@ -1406,6 +1406,27 @@ false 를 적었다. 그런데 `Transaction.currentEntitlements` 는 **App Store
 - **종과 흰 핸들이 겹치면 방향으로 가릅니다.** 30초 타이머 + 20초 알림은 둘이 1° 차이라 위에 있는 종이 터치를 가져갑니다. 종이 한계까지 왔는데 시계 방향으로 더 끌면 핸들로 넘어갑니다(`shouldHandOffToDial`). 반시계 방향은 종입니다.
 - **종을 지울 때도 페이드가 없습니다.** 0 자리에 들어오면 놓기 전에 미리 흐려지고(`willRemove`), 놓는 순간 바로 없어집니다. 천천히 녹이면 링은 이미 합쳐졌는데 종만 남아 지워졌는지 헷갈립니다.
 - 메인 앱(`TimerMainView.alertKnobs`)과 App Clip(`ClipClock.alertKnobs`) **둘 다 같은 규칙**입니다.
+
+### 원의 한 바퀴 길이 — 총 시간을 따라간다 (2026-12-08)
+`TimeMapper.lapSeconds(fitting:)` + `TimerScreenViewModel.dialLapSeconds`. 제보: "5분이나 10분을 설정할 때 원이 1시간인 게 불편하다."
+한 바퀴가 늘 60분이면 10분 + 3분·1분 전 알림이 60° 안에 몰려 종끼리 겹쳤다(아이패드 스크린샷).
+
+- 총 시간이 **10분 이하면 한 바퀴가 10분**, 넘으면 60분(60분 초과는 예전처럼 안쪽 줄). 8분 → 10분 원, 45분 → 60분 원.
+  기본 설정(10분)은 꽉 찬 한 바퀴이고 핸들이 12시에 선다. 스냅은 어느 원에서든 10초다(10분 원에서는 6°).
+- ⚠️ **끄는 동안에는 한 바퀴 길이를 바꾸지 않는다**(`beginDialDrag` 가 붙잡고 `endDialDrag` 가 놓는다). 손가락 밑에서 좌표가 바뀌면 핸들이 튄다.
+  10분 원에서 한 바퀴를 넘겨 끌면 안쪽 줄로 20분까지 가고, 놓으면 60분 원으로 옮겨 간다. 60분 원에서 10분 아래로 줄여 놓으면 10분 원이 된다.
+- 옮겨 가는 장면은 시작·정지와 같은 장치다(`refitDialLap` → `DialRewind`, 바뀐 그 화면은 `drawnLapSeconds` 로 아직 이전 원을 그린다). 시트·저장한 설정으로 바뀌어도 같다.
+- 끄는 동안 핸들은 스냅된 값이 아니라 손끝 각도를 그린다(`liveDialAngle`). 10분 원은 10초가 6° 라 스냅 값만 그리면 뚝뚝 끊긴다.
+- ⚠️ 걸기 전 링의 좌표를 쓰는 곳은 `TimerMainView.dialLap` · `idleAngle(ofSeconds:)` · `idleLapsPerSecond` 를 쓸 것. `TimeMapper` 의 한 바퀴 길이를 받지 않는 함수(`secondsToAngle(from:)` 등)는 60분 원 고정이고 App Clip 만 쓴다.
+- 딱 한 바퀴(360°)는 바깥 줄이다(`ringSize(forAngle:)` 는 `> 360` 일 때만 안쪽).
+- 도는 동안은 예전 그대로다(설정 시간 = 한 바퀴, 60분 초과는 60분 원). 워치 · 위젯 · 첫 실행 해 보기는 자기 링을 그려 영향이 없다.
+- 확인: DEBUG 빌드에 `-screenshotScene dial -screenshotMinutes 8`. 테스트: `DialLapTests`
+
+### LeeoKit 축하 카드는 화면에 직접 붙인다 (2026-12-08)
+`TimerUnifiedView` 의 `CelebrationsHost`. ⚠️ `Color.clear.leeoCelebrations(…)` 를 덮개(`.overlay`)로 화면 위에 얹지 말 것 — **아이패드에서 아래 막대(🔖 · ⚙︎)가 눌리지 않았다**(제보).
+LeeoKit 이 바탕에 까는 빈 컨트롤러(`LeeoStoreSheet`)가 화면 전체를 덮어 터치를 가져갔다. 화면(`mainContent`)에 직접 붙이면 그 바탕은 화면 뒤에 깔린다.
+첫 실행 그림보다 먼저 붙어 있어 그림이 떠 있는 동안에는 그 밑이다. 스크린샷 장면에서는 붙이지 않는다(실행 내내 같은 값이어야 화면이 다시 만들어지지 않는다).
+⚠️ 다른 UI 시험은 `-screenshotScene` 으로 열어 이 카드가 없다. 평소 실행의 아래 막대는 `testSettingsOpensOnBlankStart` 가 본다 — 아이패드 시뮬레이터에서도 돌려 볼 것.
 
 ### 기본 타이머 설정 (초기화의 기준점)
 `TimerScreenViewModel.DefaultSetup` — **10분 + 종료 3분 전·1분 전 알림 둘**(2026-11-16, 하나뿐이면 "여러 번"이 첫 화면에서 안 보였다).

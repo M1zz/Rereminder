@@ -64,6 +64,27 @@ final class RereminderUITests: XCTestCase {
         XCTAssertTrue(mail.exists)
     }
 
+    /// 평소 실행(스크린샷 장면이 아닌)에서 아래 막대가 눌린다 — 아이패드에서 ⚙︎ · 🔖 이 안 눌린다는 제보(2026-12-08).
+    /// LeeoKit 축하 카드를 빈 덮개에 붙여 화면 위에 얹었더니 아이패드에서 아래 막대의 터치를 가져갔다.
+    /// ⚠️ 다른 시험은 `-screenshotScene` 으로 열어 그 카드가 아예 붙지 않는다. 이 시험만 평소처럼 연다.
+    func testSettingsOpensOnBlankStart() throws {
+        app.terminate()
+        app.launchArguments = ["-hasSeenOnboarding", "YES",
+                               "-blankStart.isNewInstall", "<true/>",
+                               "-blankStart.completions", "0",
+                               "-AppleLanguages", "(en)",
+                               "-AppleLocale", "en_US"]
+        app.launch()
+        XCTAssertTrue(app.buttons["Start Timer"].waitForExistence(timeout: 10))
+        // 시뮬레이터에 쌓인 실행 횟수에 따라 의견 요청이 뜰 수 있다.
+        let later = app.alerts.buttons["Later"]
+        if later.waitForExistence(timeout: 3) { later.tap() }
+        let settings = app.buttons["Settings"].firstMatch
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        settings.tap()
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+    }
+
     func testMainScreenAccessibilityAudit() throws {
         XCTAssertTrue(app.buttons["Start Timer"].waitForExistence(timeout: 10))
         try app.performAccessibilityAudit { issue in

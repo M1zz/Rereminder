@@ -30,6 +30,11 @@ final class TimerScreenViewModel: ObservableObject {
         static let offsets: Set<Int> = [180, 60]
     }
 
+    /// 흰 핸들을 끄는 동안 붙잡아 둔 한 바퀴 길이. 끄는 중에 원이 바뀌면 손가락 밑에서 핸들이 튄다.
+    @Published private(set) var heldDialLapSeconds: Int?
+    /// 끄는 동안 손끝을 그대로 따라가는 각도. 10분 원은 10초가 6°라, 스냅된 값만 그리면 핸들이 뚝뚝 끊긴다.
+    @Published private(set) var liveDialAngle: Double?
+
     @Published var mainMinutes: Int = DefaultSetup.mainSeconds / 60
     @Published var mainSeconds: Int = DefaultSetup.mainSeconds % 60
     @Published var selectedOffsets: Set<Int> = DefaultSetup.offsets {
@@ -941,21 +946,48 @@ extension TimerScreenViewModel {
 // MARK: - Angle Binding (delegates to TimeMapper)
 
 extension TimerScreenViewModel {
+    /// 지금 원의 한 바퀴 길이(초) — 총 시간이 10분 이하면 10분, 넘으면 60분(`TimeMapper.lapSeconds`).
+    /// 끄는 동안에는 잡은 순간의 값에 머물고, 손을 떼면 새 총 시간에 맞춘다.
+    var dialLapSeconds: Int {
+        heldDialLapSeconds ?? TimeMapper.lapSeconds(fitting: dialTotalSeconds)
+    }
+
+    private var dialTotalSeconds: Int {
+        max(0, mainMinutes) * 60 + max(0, min(59, mainSeconds))
+    }
+
     var mainAngle: Double {
         get {
-            let totalSeconds = max(0, mainMinutes) * 60 + max(0, min(59, mainSeconds))
-            return TimeMapper.secondsToAngle(from: totalSeconds)
+            let lap = dialLapSeconds
+            // 손끝 각도는 그것이 지금 총 시간을 가리킬 때만 그린다. 끄는 도중에 다른 길(시트 · 저장한 설정)로
+            // 시간이 바뀌었으면 — 제스처가 끝을 알리지 않고 끊긴 경우 — 옛 자리에 남지 않는다.
+            if let live = liveDialAngle,
+               max(alertFloorSeconds, TimeMapper.angleToSeconds(from: live, lapSeconds: lap)) == dialTotalSeconds {
+                return live
+            }
+            return TimeMapper.secondsToAngle(from: dialTotalSeconds, lapSeconds: lap)
         }
         set {
             // 켜 둔 알림보다 짧게는 줄일 수 없다 — 줄이는 순간 그 알림이 조용히 사라지기 때문.
-            let requested = TimeMapper.angleToSeconds(from: newValue)
+            let lap = dialLapSeconds
+            let requested = TimeMapper.angleToSeconds(from: newValue, lapSeconds: lap)
             let totalSeconds = max(alertFloorSeconds, requested)
             mainMinutes = totalSeconds / 60
             mainSeconds = totalSeconds % 60
+            if heldDialLapSeconds != nil {
+                liveDialAngle = max(newValue, TimeMapper.secondsToAngle(from: alertFloorSeconds, lapSeconds: lap))
+            }
         }
     }
 
-    var configureMainAngle: Double {
-        TimeMapper.secondsToAngle(from: configuredMainSeconds)
+    /// 흰 핸들을 잡았다 — 놓을 때까지 원의 한 바퀴 길이를 붙잡는다.
+    func beginDialDrag() {
+        if heldDialLapSeconds == nil { heldDialLapSeconds = dialLapSeconds }
+    }
+
+    /// 놓았다 — 10초 단위 자리로 맞추고, 원을 새 총 시간에 맞춘다.
+    func endDialDrag() {
+        liveDialAngle = nil
+        heldDialLapSeconds = nil
     }
 }

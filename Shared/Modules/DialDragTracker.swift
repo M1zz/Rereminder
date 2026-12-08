@@ -81,7 +81,8 @@ struct DialDragTracker {
 
     /// 종 노브가 갈 수 있는 최대 각도 — 알림은 총 시간보다 **10초 앞**이어야 의미가 있다.
     /// 메인 앱과 클립이 같은 여유를 쓰도록 여기 둔다.
-    static func maxAlertAngle(totalSeconds: Int) -> Double {
-        Double(totalSeconds - 10) / TimeMapper.secondsPerDegree
+    /// `lapSeconds` 는 그 원의 한 바퀴 길이(기본 60분 원).
+    static func maxAlertAngle(totalSeconds: Int, lapSeconds: Int = TimeMapper.secondsPerLap) -> Double {
+        Double(totalSeconds - 10) * 360 / Double(max(1, lapSeconds))
     }
 }
