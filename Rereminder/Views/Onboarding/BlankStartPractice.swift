@@ -16,14 +16,17 @@ struct BlankStartPractice: View {
     /// 남은 알림 지점(초)들을 넘긴다. 다 지웠으면 빈 배열, 건너뛰면 nil.
     let onFinish: ([Int]?) -> Void
 
-    /// 옮기기 → 시작 → 보기 → **두 번 눌러 더하기** → **두 번 눌러 지우기**(전부 지워도 된다) → 끝.
+    /// 옮기고 시작 → 보기 → **두 번 눌러 더하기** → **두 번 눌러 지우기**(전부 지워도 된다) → 끝.
     /// 더하기·지우기는 화면에 보이지 않는 손짓이라 여기서 한 번씩 해 보게 한다.
-    private enum Step { case drag, start, watch, add, remove, done }
+    /// ⚠️ 단계는 **안내 문장**만 바꾼다. 종 끌기와 시작은 보는 동안만 빼고 언제나 된다 —
+    ///    단계마다 한 손짓만 받던 시절에는 "눌러도 아무 일도 없는 모형"으로 읽혔다(제보 2026-12-08).
+    private enum Step { case drag, watch, add, remove, done }
     private static let total = 600
     private static let coordinateName = "blankStart.practice"
 
     /// 가로로 눕힌 아이폰에서는 원을 줄이고, 안내 한 줄과 시작 버튼을 원 옆에 둔다.
     @Environment(\.verticalSizeClass) private var verticalSizeClass
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     private var isCompactHeight: Bool { verticalSizeClass == .compact }
     /// 화면 높이(안전 영역 안쪽). 작은 아이폰에서는 원을 줄여야 아래 버튼이 화면 안에 선다.
     @State private var screenHeight: CGFloat = 800
@@ -34,19 +37,26 @@ struct BlankStartPractice: View {
     }
 
     @State private var step: Step = .drag
-    /// 옮기기 단계에서 끄는 종(첫 종).
-    @State private var alert = 60
-    /// 더하기 단계부터의 종들. 첫 종도 여기 들어 있다.
-    @State private var bells: [Int] = []
-    /// 더하기·지우기 단계에서 한 번이라도 해 봤나. 해 봐야 다음 버튼이 나온다.
-    @State private var didAct = false
+    /// 보기가 끝나면 돌아갈 단계. 처음 본 뒤에는 더하기, 그 뒤에 다시 돌려 보면 있던 자리다.
+    @State private var stepAfterWatch: Step = .add
+    /// 종들(종료까지 남은 초). 처음에는 하나다.
+    @State private var bells: [Int] = [60]
+    /// 종을 한 번이라도 옮겼나. 옮겼으면 문장이 시작을 누르라고 말한다.
+    @State private var didMove = false
     @State private var tracker = DialDragTracker()
+    /// 지금 끄는 종의 자리(`bells` 의 번호).
+    @State private var dragIndex: Int?
+    /// 이번 끌기는 종을 잡지 못했다. 손을 뗄 때까지 무시한다.
+    @State private var dragMissed = false
+    /// 두 번 누르기가 빗나간 횟수. 바뀔 때마다 원이 고개를 젓는다.
+    @State private var missCount = 0
     @State private var demo: OnboardingDemoTimer?
 
     private var line: String {
         switch step {
-        case .drag: return String(localized: "Drag the bell to when you want a heads-up")
-        case .start: return String(localized: "Now press start")
+        case .drag: return didMove
+            ? String(localized: "Now press start")
+            : String(localized: "Drag the bell to when you want a heads-up")
         case .watch: return String(localized: "It's sped up. Watch for the bell")
         case .add: return String(localized: "Double-tap the ring to add an alert.")
         case .remove: return bells.isEmpty
@@ -56,14 +66,15 @@ struct BlankStartPractice: View {
         }
     }
 
-    private var shownBells: [Int] { step == .add || step == .remove || step == .done ? bells : [alert] }
-
     private var isActing: Bool { step == .add || step == .remove }
+    /// 시작 버튼이 보이는 단계. 보는 동안과 맨 끝(진짜 타이머로 가는 자리)에서만 물러난다.
+    private var canRun: Bool { step == .drag || isActing }
 
     var body: some View {
-        LessonShell(line: line, isDone: step == .drag || step == .done || (isActing && didAct),
+        // 더하기·지우기는 해 보지 않아도 넘어갈 수 있다. 손짓을 못 찾은 사람이 갇히면 안 된다.
+        LessonShell(line: line, isDone: isActing || step == .done,
                     doneTitle: step == .done ? String(localized: "Get Started") : String(localized: "Next"),
-                    alwaysSkippable: step == .drag || isActing, scrollsStageWhenCompact: false,
+                    alwaysSkippable: isActing, scrollsStageWhenCompact: false,
                     onDone: advance,
                     // 더하기까지 왔으면 종은 이미 골랐다. 여기서 건너뛰어도 남은 종은 다이얼에 올린다.
                     onSkip: { onFinish(isActing ? bells.sorted(by: >) : nil) }) {
@@ -73,7 +84,7 @@ struct BlankStartPractice: View {
                 : AnyLayout(VStackLayout(spacing: DSSpacing.xl))
             layout {
                 if let demo {
-                    DemoStage(demo: demo, size: ringSize) { showAddStep() }
+                    DemoStage(demo: demo, size: ringSize) { finishWatch() }
                 } else {
                     // 무대의 배너 자리(`DemoStage`)와 같은 몫을 비워, 시작해도 원이 움직이지 않게 한다
                     dial.padding(.top, DemoStage.bannerSpace)
@@ -84,38 +95,38 @@ struct BlankStartPractice: View {
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                     LessonPlayButton(action: run)
-                        .opacity(step == .start ? 1 : 0)
-                        .disabled(step != .start)
-                        .accessibilityHidden(step != .start)
+                        .opacity(canRun ? 1 : 0)
+                        .disabled(!canRun)
+                        .accessibilityHidden(!canRun)
                 }
             }
         }
         .animation(.easeInOut(duration: 0.25), value: step)
-        .animation(.easeOut(duration: 0.2), value: didAct)
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { screenHeight = $0 }
     }
 
     private var summary: String {
-        let list = shownBells.sorted(by: >)
+        let list = bells.sorted(by: >)
         guard !list.isEmpty else { return String(localized: "No alerts") }
         let joined = ListFormatter.localizedString(byJoining: list.map { TimeMapper.durationText($0) })
         return String(localized: "You'll get a heads-up with \(joined) left")
     }
 
+    private var center: CGPoint { CGPoint(x: ringSize / 2, y: ringSize / 2) }
+
     private var dial: some View {
-        OnboardingDemoRing(totalSeconds: Self.total, alerts: shownBells,
+        OnboardingDemoRing(totalSeconds: Self.total, alerts: bells,
                            elapsed: 0, size: ringSize)
             .coordinateSpace(name: Self.coordinateName)
             .contentShape(Circle().inset(by: -24))
-            // 끄는 단계에서만 끈다. 더하기·지우기 단계에 끌기까지 받으면 두 번 누르기가 끌기에 먹힌다.
-            .gesture(drag, isEnabled: step == .drag)
+            .gesture(drag)
             .simultaneousGesture(doubleTap, isEnabled: isActing)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(line)
             .accessibilityValue(summary)
             .accessibilityAdjustableAction { direction in
-                guard step == .drag else { return }
-                move(to: alert + (direction == .increment ? 60 : -60))
+                guard let first = bells.indices.first else { return }
+                move(first, to: bells[first] + (direction == .increment ? 60 : -60))
             }
             // VoiceOver 는 링의 한 자리를 골라 두 번 누를 수 없다. 같은 일을 동작 하나씩으로 한다.
             .accessibilityAction(named: Text("Add an alert")) {
@@ -127,49 +138,66 @@ struct BlankStartPractice: View {
                 remove(last)
             }
             .animation(.easeOut(duration: 0.2), value: bells)
+            .modifier(HeadShake(animatableData: CGFloat(missCount)))
+    }
+
+    private func angle(of bell: Int) -> Double { Double(bell) / Double(Self.total) * 360 }
+
+    /// 그 자리에서 가장 가까운 종과, 거기까지의 각도 차.
+    private func nearestBell(to tapped: Double) -> (index: Int, gap: Double)? {
+        bells.indices
+            .map { index -> (index: Int, gap: Double) in
+                let gap = abs(tapped - angle(of: bells[index])).truncatingRemainder(dividingBy: 360)
+                return (index, min(gap, 360 - gap))
+            }
+            .min { $0.gap < $1.gap }
+    }
+
+    /// 링 근처인가. 가운데(숫자)를 누른 것은 종을 만지려던 것이 아니다.
+    private func isNearRing(_ location: CGPoint) -> Bool {
+        hypot(location.x - center.x, location.y - center.y) >= ringSize / 4
     }
 
     /// 본 화면과 같은 손짓: **종 위**를 두 번 누르면 지우고(지우기 단계), **빈 링**을 두 번 누르면 그 자리에 더한다.
     /// 지우기 단계에서도 빈 링을 누르면 더해진다 — 전부 지운 뒤 되돌아갈 길이 있어야 한다.
+    /// ⚠️ 링을 눌렀는데 더할 수 없는 자리면 **말없이 넘기지 않고** 원이 고개를 젓는다.
     private var doubleTap: some Gesture {
         SpatialTapGesture(count: 2, coordinateSpace: .named(Self.coordinateName))
             .onEnded { value in
-                let center = CGPoint(x: ringSize / 2, y: ringSize / 2)
-                let radius = ringSize / 2
-                let distanceFromCenter = hypot(value.location.x - center.x, value.location.y - center.y)
-                // 링 근처만. 가운데를 누른 것은 알림을 만들 뜻이 아니다.
-                guard abs(distanceFromCenter - radius) <= 40 else { return }
+                guard isNearRing(value.location) else { return }
                 let tapped = TimeMapper.ringAngle(at: value.location, center: center)
-                func distance(to bell: Int) -> Double {
-                    let gap = abs(tapped - Double(bell) / Double(Self.total) * 360).truncatingRemainder(dividingBy: 360)
-                    return min(gap, 360 - gap)
-                }
-                if step == .remove,
-                   let nearest = bells.min(by: { distance(to: $0) < distance(to: $1) }),
-                   distance(to: nearest) <= 25 {
-                    remove(nearest)
+                let nearest = nearestBell(to: tapped)
+                if step == .remove, let nearest, nearest.gap <= 25 {
+                    remove(bells[nearest.index])
                     return
                 }
                 // 종과 너무 가까우면 더하지 않는다(두 종이 겹쳐 집을 수 없다)
                 let seconds = Int((tapped / 360 * Double(Self.total) / 60).rounded()) * 60
-                guard seconds > 0, seconds < Self.total,
-                      bells.allSatisfy({ distance(to: $0) > 15 }) else { return }
+                guard seconds > 0, seconds < Self.total, (nearest?.gap ?? 360) > 15 else {
+                    miss()
+                    return
+                }
                 add(seconds)
             }
     }
 
-    /// 체험이 끝나면 고른 종 하나로 더하기를 해 보게 한다.
-    private func showAddStep() {
-        bells = [alert]
-        didAct = false
+    private func miss() {
+        #if os(iOS)
+        UINotificationFeedbackGenerator().notificationOccurred(.warning)
+        #endif
+        guard !reduceMotion else { return }
+        withAnimation(.linear(duration: 0.35)) { missCount += 1 }
+    }
+
+    /// 보기가 끝났다. 처음이면 더하기를 해 보게 하고, 다시 돌려 본 것이면 있던 단계로 돌아간다.
+    private func finishWatch() {
         demo = nil
-        step = .add
+        step = stepAfterWatch
     }
 
     private func add(_ seconds: Int) {
         guard !bells.contains(seconds) else { return }
         bells.append(seconds)
-        if step == .add { didAct = true }
         #if os(iOS)
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
         #endif
@@ -177,53 +205,86 @@ struct BlankStartPractice: View {
 
     private func remove(_ seconds: Int) {
         bells.removeAll { $0 == seconds }
-        didAct = true
         #if os(iOS)
         UIImpactFeedbackGenerator(style: .light).impactOccurred()
         #endif
     }
 
+    /// 종 끌기. 보는 동안만 빼고 어느 단계에서나 된다.
+    /// 종이 하나뿐인 첫 단계는 원 어디를 잡아도 그 종이 따라오고(바로 반응한다), 종이 여럿일 수 있는
+    /// 그 뒤로는 잡은 자리의 종만 끈다 — 조금 움직여야 끌기로 쳐서 두 번 누르기를 먹지 않는다.
     private var drag: some Gesture {
-        DragGesture(minimumDistance: 0, coordinateSpace: .named(Self.coordinateName))
+        DragGesture(minimumDistance: step == .drag ? 0 : 10, coordinateSpace: .named(Self.coordinateName))
             .onChanged { value in
-                let center = CGPoint(x: ringSize / 2, y: ringSize / 2)
                 if !tracker.isActive {
-                    tracker.begin(at: value.startLocation, center: center,
-                                  knobAngle: Double(alert) / Double(Self.total) * 360)
+                    guard !dragMissed else { return }
+                    guard let index = grabbedBell(at: value.startLocation) else {
+                        dragMissed = true
+                        return
+                    }
+                    dragIndex = index
+                    tracker.begin(at: value.startLocation, center: center, knobAngle: angle(of: bells[index]))
                 }
+                guard let dragIndex else { return }
                 let angle = tracker.update(to: value.location, center: center, maxAngle: 360)
-                move(to: Int((angle / 360 * Double(Self.total) / 60).rounded()) * 60)
+                move(dragIndex, to: Int((angle / 360 * Double(Self.total) / 60).rounded()) * 60)
             }
-            .onEnded { _ in tracker.end() }
+            .onEnded { _ in
+                tracker.end()
+                dragIndex = nil
+                dragMissed = false
+            }
+    }
+
+    private func grabbedBell(at location: CGPoint) -> Int? {
+        if step == .drag { return bells.indices.first }
+        guard isNearRing(location),
+              let nearest = nearestBell(to: TimeMapper.ringAngle(at: location, center: center)),
+              nearest.gap <= 30 else { return nil }
+        return nearest.index
     }
 
     /// 화면은 사람이 눌러야 넘어간다. 종을 옮겼다고 저절로 다음 단계로 가지 않는다.
     private func advance() {
         switch step {
-        case .drag: step = .start
-        case .add:
-            didAct = false
-            step = .remove
+        case .add: step = .remove
         case .remove: step = .done
         case .done: onFinish(bells.sorted(by: >))
-        case .start, .watch: break
+        case .drag, .watch: break
         }
     }
 
-    private func move(to seconds: Int) {
+    private func move(_ index: Int, to seconds: Int) {
+        guard bells.indices.contains(index) else { return }
         let snapped = max(60, min(Self.total - 60, seconds))
-        guard snapped != alert else { return }
-        alert = snapped
+        // 다른 종이 선 자리로는 가지 않는다(겹치면 둘 다 집을 수 없다)
+        guard snapped != bells[index], !bells.contains(snapped) else { return }
+        // 종의 id 가 초라서, 그냥 바꾸면 옛 종이 녹고 새 종이 피어난다. 끄는 동안은 바로 따라와야 한다.
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) { bells[index] = snapped }
+        didMove = true
         #if os(iOS)
         UISelectionFeedbackGenerator().selectionChanged()
         #endif
     }
 
     private func run() {
+        guard canRun else { return }
+        stepAfterWatch = step == .drag ? .add : step
         step = .watch
-        let timer = OnboardingDemoTimer(totalSeconds: Self.total, alerts: [alert], pacing: .slowNearAlerts)
+        let timer = OnboardingDemoTimer(totalSeconds: Self.total, alerts: bells, pacing: .slowNearAlerts)
         demo = timer
         timer.start()
+    }
+}
+
+/// 안 되는 자리를 눌렀을 때 좌우로 짧게 젓는다. `animatableData` 가 1 늘 때마다 한 번이다.
+private struct HeadShake: GeometryEffect {
+    var animatableData: CGFloat
+
+    func effectValue(size: CGSize) -> ProjectionTransform {
+        ProjectionTransform(CGAffineTransform(translationX: 6 * sin(animatableData * .pi * 4), y: 0))
     }
 }
 

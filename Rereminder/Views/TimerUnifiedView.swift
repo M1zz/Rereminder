@@ -694,7 +694,8 @@ struct TimerUnifiedView: View {
         // ⚠️ 혜택 변경 안내보다 **뒤에서** 판정하고 양보한다. 알림창이 먼저 뜨면 그 시트가 가려져
         //    뜨지 못한다(시뮬레이터에서 실제로 그랬다). 의견 요청은 다음 차례에 와도 되지만
         //    혜택 변경 안내는 그날이 아니면 의미가 줄어든다.
-        if !isShowingPlanChangeNotice, !showWhatsNew, !showMacWelcome, FeedbackNudge.isDue(policy: Self.satisfactionPolicy) {
+        // 첫 실행의 그림·해 보기를 아직 못 끝낸 사람에게는 묻지 않는다 — 써 본 적이 없고, 알림창이 해 보기를 덮는다.
+        if !showOnboarding, !isShowingPlanChangeNotice, !showWhatsNew, !showMacWelcome, FeedbackNudge.isDue(policy: Self.satisfactionPolicy) {
             FeedbackNudge.markShown()
             showFeedbackNudge = true
         }
