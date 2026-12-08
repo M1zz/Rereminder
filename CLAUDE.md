@@ -795,6 +795,13 @@ false 를 적었다. 그런데 `Transaction.currentEntitlements` 는 **App Store
   2.3.5 까지의 `RereminderAlarmControl` 은 Xcode 템플릿 그대로라 iOS 26 에서 눌러도 아무 일도 없었다 — 지웠다.
 - 제어센터는 시뮬레이터를 믿을 수 없다. 실기기에서 확인한다. 지표: `quick_start_used`.
 
+### Siri · 단축어 (2026-12-08)
+`Shared/Intents/TimerIntents.swift`(App Shortcuts 목록) + `Rereminder/Modules/TimerStatusIntents.swift` + `QuickStartPublisher.swift`(`SavedSetupEntity`·`OpenSavedSetupIntent`).
+- 앱을 열지 않고 답한다: **남은 시간**(남은 분 `Int`, 다음 알림 시각을 함께 말한다) · **끝나는 시각**(`Date`) · **대본 읽는 시간**(글을 받아 초 `Int`, `ScriptTiming`). 상태는 엔진이 앱 그룹에 적은 값(`SiriTimerStatus.read`, 위젯과 같은 키)이다.
+- 앱을 연다: 시작(분)·정지·일시정지·재개, **저장한 설정 시작**(문구에 `${target}`, 위젯과 같은 길 `QuickStartShelf.request`).
+- ⚠️ 대본 읽는 시간은 Pro(또는 무료 기간)에서만 답한다 — 대본이 세션 모드(Pro) 기능이라서. 칸을 바꾸면 `ScriptReadingTimeIntent` 를 고칠 것.
+- 문구는 `AppShortcuts.xcstrings`, 제목·대답은 `Localizable.xcstrings` 에 25개 언어. App Shortcut 은 9개(상한 10). 테스트: `SiriTimerStatusTests`
+
 ### 맥에서 건 타이머가 주머니 속 아이폰에도 (CloudTimerRelay, 2026-12-03)
 `Rereminder/Modules/CloudTimerRelay.swift`. KVS(`CloudTimerSyncManager`)는 앱을 깨우지 못해, 맥에서 걸면 아이폰은 앱을 열 때까지 몰랐다.
 - 보내는 쪽: KVS 에 적을 때(`onPushed`) 같은 사전을 CloudKit private DB 레코드 `ActiveTimer`(필드 `payload`, JSON 문자열) 하나에 덮어쓴다.

@@ -174,5 +174,41 @@ struct TimerShortcuts: AppShortcutsProvider {
             shortTitle: "Resume Timer",
             systemImageName: "play.circle"
         )
+        // 아래는 `Rereminder/Modules/QuickStartPublisher.swift` · `TimerStatusIntents.swift` 의 인텐트다.
+        AppShortcut(
+            intent: OpenSavedSetupIntent(),
+            phrases: [
+                "Start \(\.$target) in \(.applicationName)",
+                "Start \(\.$target) with \(.applicationName)"
+            ],
+            shortTitle: "Start a saved setup",
+            systemImageName: "bookmark"
+        )
+        AppShortcut(
+            intent: TimeLeftIntent(),
+            phrases: [
+                "How much time is left in \(.applicationName)",
+                "\(.applicationName) time left"
+            ],
+            shortTitle: "Time left",
+            systemImageName: "hourglass"
+        )
+        AppShortcut(
+            intent: TimerEndTimeIntent(),
+            phrases: [
+                "When does my \(.applicationName) timer end"
+            ],
+            shortTitle: "Timer end time",
+            systemImageName: "clock"
+        )
+        AppShortcut(
+            intent: ScriptReadingTimeIntent(),
+            phrases: [
+                "How long will my script take in \(.applicationName)",
+                "\(.applicationName) reading time"
+            ],
+            shortTitle: "Reading time",
+            systemImageName: "text.quote"
+        )
     }
 }
