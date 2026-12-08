@@ -9,6 +9,216 @@ DeployBar 가 배포할 때 아래 버전 절의 언어별 문구를 읽어 스�
 사용자에게 무엇이 좋아졌는지만 쓴다. 내부 구조나 빌드 설정 이야기는 쓰지 않는다.
 언어마다 다시 쓴다. 기계번역하지 말고 항목 수와 순서만 맞춘다.
 
+## 2026.50.1
+
+### 앱스토어 (한국어)
+
+정한 시각에 타이머가 시작되게 예약해요
+대본을 소리 내어 읽는 시간을 알려 줘요
+Mac에서 건 타이머가 다른 기기로 이어져요
+Siri에게 남은 시간을 물어볼 수 있어요
+Mac에서 글자를 키우고 대본을 편하게 써요
+
+### App Store (English)
+
+Schedule a timer to start at a set time
+See how long your script takes to read
+Timers set on Mac carry to other devices
+Ask Siri how much time is left
+Larger text and easier scripts on Mac
+
+### App Store (en-GB)
+
+Schedule a timer to start at a set time
+See how long your script takes to read
+Timers set on Mac carry to other devices
+Ask Siri how much time is left
+Larger text and easier scripts on Mac
+
+### App Store (Japanese, ja)
+
+決めた時刻にタイマーを開始予約できます
+台本を読み上げる時間の目安がわかります
+Macで始めたタイマーがほかのデバイスにも届きます
+残り時間をSiriに聞けます
+Macで文字を大きく、台本も書きやすく
+
+### App Store (Chinese Simplified, zh-Hans)
+
+可预约在指定时间开始计时
+估算朗读讲稿所需的时间
+在 Mac 上开始的计时会同步到其他设备
+可以问 Siri 还剩多少时间
+Mac 上文字可放大，写讲稿更顺手
+
+### App Store (Chinese Traditional, zh-Hant)
+
+可預約在指定時間開始計時
+估算朗讀講稿所需的時間
+在 Mac 上開始的計時會同步到其他裝置
+可以問 Siri 還剩多少時間
+Mac 上文字可放大，寫講稿更順手
+
+### App Store (German, de)
+
+Timer zu einer festen Uhrzeit starten
+Sieh, wie lange dein Skript dauert
+Mac-Timer laufen auf anderen Geräten mit
+Frag Siri, wie viel Zeit noch bleibt
+Größere Schrift und Skripte am Mac
+
+### App Store (French, fr)
+
+Programmez le départ du minuteur
+Estimez la durée de lecture du script
+Minuteur du Mac sur vos autres appareils
+Demandez à Siri le temps restant
+Texte plus grand et scripts sur Mac
+
+### App Store (Spanish, es)
+
+Programa el inicio del temporizador
+Mira cuánto tardas en leer tu guion
+Inicia en el Mac y sigue en el iPhone
+Pregunta a Siri cuánto tiempo queda
+Texto más grande y guiones en el Mac
+
+### App Store (Portuguese Brazil, pt-BR)
+
+Agende o início do timer
+Veja quanto tempo leva ler o roteiro
+Timer do Mac segue em outros aparelhos
+Pergunte à Siri quanto tempo falta
+Texto maior e roteiros no Mac
+
+### App Store (Portuguese Portugal, pt-PT)
+
+Agende o início do temporizador
+Veja quanto demora a ler o seu guião
+Temporizador do Mac noutros dispositivos
+Pergunte à Siri quanto tempo falta
+Texto maior e guiões no Mac
+
+### App Store (Italian, it)
+
+Programma l’avvio del timer
+Scopri quanto dura leggere il copione
+Il timer del Mac sugli altri dispositivi
+Chiedi a Siri quanto tempo manca
+Testo più grande e copioni sul Mac
+
+### App Store (Russian, ru)
+
+Запуск таймера в назначенное время
+Узнайте, сколько читать ваш текст вслух
+Таймер с Mac виден на других устройствах
+Спросите Siri, сколько осталось
+Крупный текст и сценарии на Mac
+
+### App Store (Czech, cs)
+
+Naplánujte start časovače na určitý čas
+Zjistěte, jak dlouho se čte váš text
+Časovač z Macu i na dalších zařízeních
+Zeptejte se Siri, kolik času zbývá
+Větší písmo a psaní textů na Macu
+
+### App Store (Danish, da)
+
+Planlæg, hvornår timeren starter
+Se, hvor lang tid dit manuskript tager
+Mac-timere følger med til andre enheder
+Spørg Siri, hvor lang tid der er tilbage
+Større tekst og manuskripter på Mac
+
+### App Store (Greek, el)
+
+Όρισε ώρα έναρξης για το χρονόμετρο
+Δες πόση ώρα θέλει το κείμενό σου
+Χρονόμετρο από Mac και σε άλλες συσκευές
+Ρώτα τη Siri πόσος χρόνος απομένει
+Μεγαλύτερα γράμματα και κείμενα σε Mac
+
+### App Store (Finnish, fi)
+
+Ajasta ajastin alkamaan tiettyyn aikaan
+Näe, kauanko tekstin lukeminen kestää
+Macin ajastin näkyy muilla laitteilla
+Kysy Siriltä, paljonko aikaa on jäljellä
+Isompi teksti ja muistiinpanot Macissa
+
+### App Store (Indonesian, id)
+
+Jadwalkan timer mulai pada jam tertentu
+Lihat lama waktu membaca naskahmu
+Timer dari Mac lanjut di perangkat lain
+Tanya Siri berapa waktu yang tersisa
+Teks lebih besar dan naskah di Mac
+
+### App Store (Norwegian, nb)
+
+Planlegg når tidtakeren skal starte
+Se hvor lang tid manuset tar å lese
+Tidtaker fra Mac på andre enheter
+Spør Siri hvor mye tid som er igjen
+Større tekst og manus på Mac
+
+### App Store (Dutch, nl)
+
+Plan wanneer je timer start
+Zie hoelang je script duurt
+Mac-timers ook op je andere apparaten
+Vraag Siri hoeveel tijd er nog is
+Grotere tekst en scripts op de Mac
+
+### App Store (Polish, pl)
+
+Zaplanuj start minutnika o danej porze
+Sprawdź, ile trwa czytanie tekstu
+Minutnik z Maca na innych urządzeniach
+Zapytaj Siri, ile czasu zostało
+Większy tekst i wygodne notatki na Macu
+
+### App Store (Swedish, sv)
+
+Schemalägg när timern ska starta
+Se hur lång tid manuset tar att läsa
+Mac-timern syns på dina andra enheter
+Fråga Siri hur mycket tid som är kvar
+Större text och manus på Mac
+
+### App Store (Thai, th)
+
+ตั้งให้ตัวจับเวลาเริ่มตามเวลาที่กำหนด
+ดูว่าอ่านสคริปต์ใช้เวลานานเท่าไร
+ตัวจับเวลาจาก Mac ต่อไปยังอุปกรณ์อื่น
+ถาม Siri ได้ว่าเหลือเวลาเท่าไร
+ตัวอักษรใหญ่ขึ้นและเขียนสคริปต์บน Mac
+
+### App Store (Turkish, tr)
+
+Zamanlayıcıyı belirli bir saatte başlat
+Metnini okumanın ne kadar sürdüğünü gör
+Mac’teki zamanlayıcı diğer cihazlarda
+Siri’ye ne kadar süre kaldığını sor
+Mac’te daha büyük yazı ve metinler
+
+### App Store (Vietnamese, vi)
+
+Hẹn giờ để bộ đếm bắt đầu đúng lúc
+Xem đọc kịch bản mất bao lâu
+Hẹn giờ trên Mac chạy tiếp ở máy khác
+Hỏi Siri còn lại bao nhiêu thời gian
+Chữ to hơn và kịch bản trên Mac
+
+### App Store (Arabic, ar)
+
+جدوِل بدء المؤقّت في وقت محدّد
+اعرف كم يستغرق إلقاء نصّك
+مؤقّت Mac يصل إلى أجهزتك الأخرى
+اسأل Siri كم بقي من الوقت
+خط أكبر وكتابة أسهل للنص على Mac
+
 ## 2026.49.1
 
 ### 앱스토어 (한국어)
