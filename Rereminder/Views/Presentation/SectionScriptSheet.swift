@@ -82,7 +82,9 @@ struct SectionScriptSheet: View {
                 TextEditor(text: binding)
                     .focused($isFocused)
                     // 글 칸을 아래로 끌면 키보드가 내려간다 — 눕힌 화면에서 키보드가 시트를 덮으면 닫을 길이 이것뿐이다.
-                    .scrollDismissesKeyboard(.interactively)
+                    #if !os(visionOS)
+                    .scrollDismissesKeyboard(.interactively)   // visionOS 에는 없다(빌드가 깨진다)
+                    #endif
                     .frame(maxHeight: .infinity)
                     .font(editorFont)
                     // 맥은 오래 앉아 쓰는 자리라 줄 사이를 띄워 읽기 편하게

@@ -191,12 +191,12 @@ struct RereminderApp: App {
         #endif
 
         // 1. iCloud. 기기에 있던 템플릿·기록은 그대로 올라가고, 새 기기는 계정에 있던 것을 받아 온다.
-        //    앱 그룹 컨테이너 — 위젯·인텐트와 같은 자리를 쓰던 기존 스토어 경로를 유지한다.
+        //    파일은 앱 그룹이 아니라 앱 폴더에 둔다 — 공유 폴더의 잠긴 파일이 0xdead10cc 를 냈다(`StoreLocation`).
         if let synced = try? ModelContainer(
             for: schema,
             configurations: ModelConfiguration(
                 schema: schema,
-                groupContainer: .identifier("group.leeo.toki"),
+                url: StoreLocation.url,
                 cloudKitDatabase: .private(cloudContainer)
             )
         ) {
@@ -207,7 +207,7 @@ struct RereminderApp: App {
         // 2. 같은 파일을 기기 안에서만. entitlement 가 없는 빌드(시험 · CI)도 기록은 잃지 않는다.
         let configuration = ModelConfiguration(
             schema: schema,
-            groupContainer: .identifier("group.leeo.toki"),
+            url: StoreLocation.url,
             cloudKitDatabase: .none
         )
         do {
