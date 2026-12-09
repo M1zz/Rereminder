@@ -96,7 +96,7 @@
 ## visionOS 2.3.9 (38) 심사 거절 (2026-11-18)
 - [x] Guideline 4 "글자가 읽기 어렵다": 유리 위 색 글자를 밝게(`Color.onGlass`), 검정 카드를 유리에 맞는 바탕으로(`Color.dsCard`), 글자 크기 하한 xxLarge(`ContentView`). `Views/Components/GlassLegibility.swift`
 - [ ] **화면으로 확인하지 못했다** — 이 맥에 visionOS 시뮬레이터 런타임이 없다(빌드만 통과). Xcode ▸ Settings ▸ Components 에서 받아 `scripts/capture_vision_screenshots.sh` 로 찍어 볼 것. 스토어 스크린샷도 다시 찍기
-- [ ] Guideline 2.1(b) "Lifetime $17.99 상품 미제출": `com.xa.toki.pro` 는 승인됨이다. 나머지 상품(평생 패스 넷·구독 둘·graduate·upgrade·remember) 상태 확인 → 전부 승인됨이면 답장으로 알리기
+- [ ] Guideline 2.1(b) "Lifetime $17.99 상품 미제출": $17.99 평생 상품은 `com.xa.toki.pro`(미국 $17.99)다. 12-09 ASC 확인 — 앱 내 구입 12개(pro $17.99 · pro.upgrade $8.99 · pro.graduate $12.99 · remember $8.99 · forever $99.99 · forever.upgrade $79.99 · forever.graduate $64.99 · gift.pro · gift.plus · tip 셋)와 구독 3개(pro.yearly · plus.yearly · forever.yearly) 모두 **승인됨**, 새로 심사에 넣을 상품 없음. 남은 일: visionOS 반려 묶음 답장으로 "상품은 이미 승인됨" 알리기(사람이 보냄)
 - [x] 새 빌드 올림: visionOS 2.3.12 (44) 업로드(11/18). API 재제출 409 → 웹에서 빌드 44 고르고 [심사에 다시 제출] 남음
 
 ## Mac 심사 추가 정보 요청 (2026-11-18)
