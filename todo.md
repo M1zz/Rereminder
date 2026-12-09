@@ -17,7 +17,7 @@
 ## 맥에서 건 타이머를 다른 기기에도 (2026-12-03)
 - [x] CloudKit 레코드 `ActiveTimer` + 조용한 푸시(`CloudTimerRelay`) — 뒤에서 깨어난 아이폰이 알림을 깐다. KVS 는 빠른 길로 그대로
 - [x] 푸시 권한(App ID Push 켜짐, `aps-environment`) · `UIBackgroundModes: remote-notification`, iOS · Catalyst 빌드 통과
-- [ ] 🚨 배포 전: CloudKit Console 에서 `ActiveTimer`(필드 `payload` String)를 Production 으로 배포(`docs/OPERATIONS_CHECKLIST.md` 11번)
+- [x] 🚨 배포 전: CloudKit Console 에서 `ActiveTimer`(필드 `payload` String)를 Production 으로 배포(`docs/OPERATIONS_CHECKLIST.md` 11번) — Development 에 직접 만들고 Deploy, `CD_Timer.CD_rounds` 도 함께 나감 (2026-12-09)
 - [ ] 실기기: 맥에서 걸고 잠긴 아이폰 · 워치에서 예비 알림이 울리는지
 
 ## 정한 시각에 시작 · 대본 시간 · 초 단위 구간 (2026-12-03)
