@@ -16,6 +16,7 @@
 		8ED173613F9FC1F71B0DB8AC /* RereminderUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7653E5DFA75539A050DB2789 /* RereminderUITests.swift */; };
 		9D00000E2F4000000000000E /* RereminderWatchWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9D0000012F40000000000001 /* RereminderWatchWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		AA10AB0D2F20C0000000000D /* RereminderMenuBar.bundle in Embed PlugIns */ = {isa = PBXBuildFile; fileRef = AA10AB012F20C00000000001 /* RereminderMenuBar.bundle */; platformFilter = maccatalyst; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C11A0B0A2F50000000000001 /* RereminderClip.app in Embed App Clips */ = {isa = PBXBuildFile; fileRef = A78942BCAED1D1FFB2FDB397 /* RereminderClip.app */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -60,6 +61,13 @@
 			proxyType = 1;
 			remoteGlobalIDString = AA10AB032F20C00000000003;
 			remoteInfo = RereminderMenuBar;
+		};
+		C11A0B0A2F50000000000002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 260414C32E1B9FA200CBA29B /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6ED914668010A8B195B84C58;
+			remoteInfo = RereminderClip;
 		};
 /* End PBXContainerItemProxy section */
 
@@ -114,6 +122,7 @@
 			dstPath = "$(CONTENTS_FOLDER_PATH)/AppClips";
 			dstSubfolderSpec = 16;
 			files = (
+				C11A0B0A2F50000000000001 /* RereminderClip.app in Embed App Clips */,
 			);
 			name = "Embed App Clips";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -479,6 +488,7 @@
 				2B302B132E4375170089A14A /* PBXTargetDependency */,
 				58AA3EC22ECF550B007D4BBD /* PBXTargetDependency */,
 				AA10AB0B2F20C0000000000B /* PBXTargetDependency */,
+				C11A0B0A2F50000000000003 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				260414CD2E1B9FA200CBA29B /* Rereminder */,
@@ -866,6 +876,12 @@
 			target = AA10AB032F20C00000000003 /* RereminderMenuBar */;
 			targetProxy = AA10AB0A2F20C0000000000A /* PBXContainerItemProxy */;
 		};
+		C11A0B0A2F50000000000003 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			platformFilter = ios;
+			target = 6ED914668010A8B195B84C58 /* RereminderClip */;
+			targetProxy = C11A0B0A2F50000000000002 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -1154,6 +1170,7 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.xa.toki.Clip;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1162,7 +1179,7 @@
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "APPCLIP DEBUG $(inherited)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -1392,6 +1409,7 @@
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.xa.toki.Clip;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1400,7 +1418,7 @@
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "APPCLIP $(inherited)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = 1;
+				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;

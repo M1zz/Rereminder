@@ -1512,14 +1512,17 @@ LeeoKit 이 바탕에 까는 빈 컨트롤러(`LeeoStoreSheet`)가 화면 전체
 
 ### App Clip (RereminderClip)
 
-> ⚠️ **지금 App Clip 은 앱에 임베드되지 않는다 — 잠시 끊어 둔 상태다(2026-09-05).**
-> 타겟·소스·엔타이틀먼트는 **그대로 살아 있고**, 메인 앱과의 연결 두 줄만 뺐다:
-> ① `Embed App Clips` 페이즈의 `RereminderClip.app in Embed App Clips` 항목
-> ② 메인 앱 타겟 `dependencies` 의 `454D3869CE4B00C1FF7146B1 /* PBXTargetDependency */`
-> 두 정의는 이제 pbxproj 에 없다(Xcode 가 정리했다). **되살릴 때는 임베드 항목과 타겟 의존성을 새로 만든다.** 확인법: 빌드한 `Rereminder.app` 에
-> `AppClips/` 폴더가 생기는지 본다.
-> 되살릴 때 함께 볼 것 — 클립 `MARKETING_VERSION` 이 메인 앱과 같아야 하고(제출 게이트),
-> Catalyst 빌드를 위해 임베드 항목에 `platformFilter = ios;` 가 붙어 있어야 한다.
+**2026-12-09 에 다시 앱에 넣었다**(2026-09-05 에 끊어 두었던 것). 친구에게 소개하기(`ShareAppRow`)가 보내는 링크를
+받은 사람이 설치 없이 바로 써 보게 하려는 것이다.
+- 메인 앱의 `Embed App Clips` 페이즈 항목과 타겟 의존성 둘 다 `platformFilter = ios` 다(Catalyst 빌드에서 빠진다).
+  확인: 빌드한 `Rereminder.app/AppClips/RereminderClip.app` 이 있는지.
+- ⚠️ **클립의 기기 종류는 메인 앱과 같아야 한다**(`TARGETED_DEVICE_FAMILY = "1,2"` + 아이패드 방향 넷). 클립만 `1` 이면 업로드가
+  "UIDeviceFamily of an App Clip must be equal to parent app" 로 거부된다.
+- 버전은 `Config/Version.xcconfig` 를 함께 읽어 메인 앱과 저절로 같다.
+- App Store Connect: 기본 경험은 DeployBar 가 지난 버전(2.2.5) 것을 복사해 붙인다. 고급 경험 `https://m1zz.github.io/rereminder` 이 있다.
+  ⚠️ 클립을 다시 끊으면 버전에 붙지 않은 기본 경험 초안이 남아 제출이 409 로 막힌다(2026-12-09 겪음). 그 초안을 지우면 된다.
+- 이 맥의 개발용 프로파일에는 클립이 없어 서명 빌드(실기기 실행)가 실패한다. 확인은 `CODE_SIGNING_ALLOWED=NO` 빌드나 시뮬레이터로. 배포 서명은 DeployBar 가 한다.
+- 초대 페이지 `web/index.html` 의 `apple-itunes-app` 에 `app-clip-bundle-id` 가 있어 아이폰 Safari 에서 클립 카드가 뜬다.
 
 앱의 핵심 가치인 **"끝나기 전 여러 번 알림"**만 남긴 경량 체험판입니다.
 
@@ -1592,6 +1595,10 @@ LeeoKit 이 바탕에 까는 빈 컨트롤러(`LeeoStoreSheet`)가 화면 전체
     써서 실제로 끊겨 있었다). ⚠️ **자동 감지 결과는 저장하지 않는다** — 저장하면 기기 언어를
     바꿔도 첫 방문에 감지한 언어가 계속 따라온다. 자세한 건 `web/README.md` 참고.
 - **주의**: 클립 버전(`MARKETING_VERSION`)은 메인 앱과 **반드시 일치**해야 제출이 통과합니다.
+
+### 친구에게 소개하기 (ShareAppRow, 2026-12-09)
+설정 ▸ 요금제와 응원 끝의 한 줄. 공유 시트로 **App Clip 초대 페이지**(`https://m1zz.github.io/rereminder/`)를 보낸다 — App Store 링크가 아니다.
+아이폰에서 받은 사람은 클립으로 바로 써 보고, 다른 기기는 같은 페이지의 웹 데모와 App Store 링크를 본다. 문구는 LeeoKit `LeeoShareText`.
 
 ### Models
 - **Timer**: 타이머 데이터 구조

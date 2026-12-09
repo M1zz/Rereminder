@@ -352,6 +352,9 @@ struct NoticeSettingView: View {
             // 응원도 같은 칸 — 돈 이야기는 여기 모여 있다(클립키보드와 같다). 상품이 App Store 에서 와야 선다.
             GiftAndTipSection()
 
+            // 친구에게 소개하기 — 받은 사람은 App Clip 으로 설치 없이 바로 써 본다.
+            ShareAppRow()
+
             // 평생을 가진 사람은 되돌릴 구매가 없다. 나머지는 칸 끝에 복원을 둔다.
             if !(StoreManager.storedPurchaseFlag || StoreManager.isGrandfathered) {
                 Button {
