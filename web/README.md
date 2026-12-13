@@ -10,6 +10,11 @@ App Clip 도메인 연결과 랜딩 페이지는 **블로그 저장소**에 있�
 
 초대 URL: `https://m1zz.github.io/rereminder/` (`?minutes=N` 으로 시작 시간 지정 가능, 1~120)
 
+## 그림 둘
+
+`appclip-card-1800x1200.png`(App Store Connect 의 클립 카드, 사람이 올린다)와 `og-1200x630.png`(링크 미리보기, 페이지와 함께 블로그 저장소 `rereminder/` 에 둔다)는
+`swift scripts/app_icon/clip_card.swift Rereminder/AppIcon.icon/Assets <out.png> <폭> <높이>` 로 앱 아이콘 재료에서 만든다.
+
 ## 이 페이지에서 바로 써 본다 (체험 다이얼)
 
 랜딩 페이지에는 **실제로 도는 다이얼**이 들어 있습니다(소개 페이지의 Live Demo 와 같은 것).

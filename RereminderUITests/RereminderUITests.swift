@@ -85,6 +85,25 @@ final class RereminderUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
     }
 
+    /// 설정 ▸ 친구에게 소개하기를 누르면 QR 초대 카드가 뜨고, 보낼 그림이 구워져 보내기 버튼이 선다.
+    func testInviteCardShowsQR() throws {
+        XCTAssertTrue(app.buttons["Start Timer"].waitForExistence(timeout: 10))
+        app.buttons["Settings"].firstMatch.tap()
+        let row = app.buttons["inviteFriend"]
+        let list = app.collectionViews.firstMatch
+        for _ in 0..<8 where !row.isHittable { list.swipeUp() }
+        row.tap()
+        XCTAssertTrue(app.images["inviteQR"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Close"].exists)
+        // 보내기 버튼은 그림이 구워진 뒤에야 선다(설정 줄과 같은 이름이라 둘 이상이 된다).
+        let share = app.buttons.matching(NSPredicate(format: "label == %@", row.label))
+        XCTAssertTrue(share.count >= 1)
+        let shot = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        shot.name = "invite-card"
+        shot.lifetime = .keepAlways
+        add(shot)
+    }
+
     func testMainScreenAccessibilityAudit() throws {
         XCTAssertTrue(app.buttons["Start Timer"].waitForExistence(timeout: 10))
         try app.performAccessibilityAudit { issue in

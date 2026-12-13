@@ -1596,9 +1596,14 @@ LeeoKit 이 바탕에 까는 빈 컨트롤러(`LeeoStoreSheet`)가 화면 전체
     바꿔도 첫 방문에 감지한 언어가 계속 따라온다. 자세한 건 `web/README.md` 참고.
 - **주의**: 클립 버전(`MARKETING_VERSION`)은 메인 앱과 **반드시 일치**해야 제출이 통과합니다.
 
-### 친구에게 소개하기 (ShareAppRow, 2026-12-09)
-설정 ▸ 요금제와 응원 끝의 한 줄. 공유 시트로 **App Clip 초대 페이지**(`https://m1zz.github.io/rereminder/`)를 보낸다 — App Store 링크가 아니다.
-아이폰에서 받은 사람은 클립으로 바로 써 보고, 다른 기기는 같은 페이지의 웹 데모와 App Store 링크를 본다. 문구는 LeeoKit `LeeoShareText`.
+### 친구에게 소개하기 (ShareAppRow, 2026-12-09 · QR 초대 카드 2026-12-13)
+설정 ▸ 요금제와 응원 끝의 한 줄. 누르면 **QR 초대 카드** 시트가 뜬다(다이얼 그림 · 한 줄 · QR · 주소). 옆 사람은 카메라로 비추고, 멀리 있는 사람에게는 카드를 그림으로 보낸다(메시지에 주소도 함께).
+QR 과 주소는 **App Clip 초대 페이지**(`https://m1zz.github.io/rereminder/`)다 — App Store 링크가 아니다.
+아이폰에서 받은 사람은 클립으로 바로 써 보고, 다른 기기는 같은 페이지의 웹 데모와 App Store 링크를 본다. 문구는 LeeoKit `LeeoShareText` + 카탈로그의 한 줄.
+- 카드는 그림으로 나가서 크기 · 색 · 글자 크기를 못박는다(`InviteCard`). 다이얼은 `Assets.xcassets/InviteDial`.
+- **아이콘을 바꾸면 세 그림을 다시 뽑는다**(`scripts/app_icon/clip_card.swift`): `InviteDial`(600×600 `dial`) · 클립 카드 `web/appclip-card-1800x1200.png` · 초대 페이지 미리보기 `web/og-1200x630.png`.
+- ⚠️ 클립 카드 그림(1800×1200)은 App Store Connect 에 **사람이 올린다**(기본 경험은 버전 페이지 ▸ App Clip, 고급 경험은 App Clip 경험 ▸ 편집). 2026-12-13 까지 걸려 있던 것은 7월의 잘린 스크린샷이다.
+- 시험: `RereminderUITests/testInviteCardShowsQR`
 
 ### Models
 - **Timer**: 타이머 데이터 구조
