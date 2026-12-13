@@ -519,6 +519,12 @@
             "value" : "Το Rereminder αλλάζει το χρώμα των φώτων που επιλέγετε όταν χτυπά μια ειδοποίηση χρονομέτρου."
           }
         },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rereminder changes the color of the lights you choose when a timer alert rings."
+          }
+        },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
