@@ -47,28 +47,38 @@ struct TimerMainView: View {
 
     /// 이름을 편집하는 중인가.
     ///
-    /// ⚠️ `focusedSectionIndex != nil` 을 그대로 쓰면 안 된다. 구간 1 → 구간 2 로 포커스를 옮길 때
-    ///    그 사이에 잠깐 nil 이 되는데, 그 한 프레임 때문에 리스트 높이(0.55 → 0.4 → 0.55)와
-    ///    원 크기가 왕복하면서 화면이 통째로 흩어졌다 다시 조립되는 것처럼 보인다.
-    ///    그래서 포커스가 풀려도 잠깐 붙잡아 두고, 정말 끝났을 때만 되돌린다.
-    @State private var isEditingSectionName = false
+    /// 포커스가 막 풀린 뒤 잠깐(0.25초) 이름 고치기를 붙잡아 두는 중인가.
+    ///
+    /// ⚠️ 구간 1 → 구간 2 로 포커스를 옮길 때 그 사이에 잠깐 nil 이 되는데, 그 한 프레임 때문에
+    ///    리스트 높이와 원 크기가 왕복하면서 화면이 흩어졌다 다시 조립되는 것처럼 보인다. 그 틈만 메운다.
+    /// ⚠️ "편집 중" 을 따로 참으로 들고 있지 말 것. 예전에는 그 값을 포커스가 풀린 뒤 Task 가 포커스를 다시 읽어
+    ///    거짓으로 돌렸는데, 그 읽기가 어긋나면 포커스는 없는데 편집 중으로 남아 원과 시작 버튼이 돌아오지 않았다
+    ///    (QA-1, 2026-12-15: 세션 모드에서 이름을 적고 ✓). 붙잡기는 시간이 지나면 **무조건** 풀린다.
+    @State private var isHoldingSectionNaming = false
     @State private var editingHoldTask: Task<Void, Never>?
 
-    /// 원을 비키고 구간 목록이 화면을 다 쓰는 때 — 이름을 고치는 중이고, 그 목록이 실제로 서 있을 때만.
+    /// 원을 비키고 구간 목록이 화면을 다 쓰는 때 — 이름 칸에 포커스가 있거나 막 풀린 틈이고, 그 목록이 실제로 서 있을 때만.
     ///
-    /// ⚠️ `isEditingSectionName` 을 그대로 읽지 말 것. 그 값은 포커스 변화로만 풀리는데, 설정에 다녀오거나
-    ///    목록이 화면에서 빠지면(세션 모드 끄기·시작) 포커스 변화가 오지 않아 참으로 남는다. 그러면 원이 —
-    ///    그 안의 시작·정지 버튼까지 — 사라진 채 돌아오지 않았다(제보 2026-11-26, 앱을 강제 종료해야 했다).
-    ///    도는 동안 정지 버튼을 가리는 일은 어떤 경우에도 없어야 한다.
+    /// ⚠️ 설정에 다녀오거나 목록이 화면에서 빠지면(세션 모드 끄기·시작) 원이 — 그 안의 시작·정지 버튼까지 —
+    ///    사라진 채 돌아오지 않은 적이 있다(제보 2026-11-26). 도는 동안 정지 버튼을 가리는 일은 어떤 경우에도 없어야 한다.
     private var isNamingSections: Bool {
-        isEditingSectionName && isPresentationMode && isTimeEditable
+        Self.isNamingSections(focusedIndex: focusedSectionIndex,
+                              isHolding: isHoldingSectionNaming,
+                              isPresentationMode: isPresentationMode,
+                              isTimeEditable: isTimeEditable)
     }
 
-    /// 이름 고치기를 끝난 것으로 되돌린다(화면에 돌아올 때·시작할 때·세션 모드를 끌 때).
+    /// 원을 비킬지 정하는 규칙 (순수 함수 — 테스트가 지킨다). 포커스가 없고 붙잡는 틈도 아니면 언제나 원이 선다.
+    static func isNamingSections(focusedIndex: Int?, isHolding: Bool,
+                                 isPresentationMode: Bool, isTimeEditable: Bool) -> Bool {
+        (focusedIndex != nil || isHolding) && isPresentationMode && isTimeEditable
+    }
+
+    /// 이름 고치기를 끝난 것으로 되돌린다(화면에 돌아올 때·시작할 때·세션 모드를 끌 때·빈 곳을 누를 때).
     private func endSectionNaming() {
         editingHoldTask?.cancel()
         focusedSectionIndex = nil
-        isEditingSectionName = false
+        isHoldingSectionNaming = false
     }
 
     /// 구간 번호를 지금 보여도 되는지 — 움직임이 멎고 나서 켠다.
@@ -810,17 +820,19 @@ struct TimerMainView: View {
         .onChange(of: isPresentationMode) { _, on in
             if !on { endSectionNaming() }
         }
-        .onChange(of: focusedSectionIndex) { _, index in
+        .onChange(of: focusedSectionIndex) { old, index in
             editingHoldTask?.cancel()
-            guard index == nil else {
-                isEditingSectionName = true
+            // 포커스가 풀린 순간에만 잠깐 붙잡는다 — 곧 다른 구간이 잡히면 그 포커스가 대신 원을 비킨다.
+            // ⚠️ 이 Task 안에서 포커스를 다시 읽지 않는다(QA-1). 시간이 되면 무조건 풀린다.
+            guard old != nil, index == nil else {
+                isHoldingSectionNaming = false
                 return
             }
-            // 옮겨 가는 중인지(곧 다른 구간이 잡힌다) 정말 끝난 것인지 잠깐 기다렸다 판단한다
+            isHoldingSectionNaming = true
             editingHoldTask = Task {
                 try? await Task.sleep(for: .seconds(0.25))
-                guard !Task.isCancelled, focusedSectionIndex == nil else { return }
-                isEditingSectionName = false
+                guard !Task.isCancelled else { return }
+                isHoldingSectionNaming = false
             }
         }
         .onChange(of: draggingMarkerOffset) { _, _ in deferSectionNumbers() }
