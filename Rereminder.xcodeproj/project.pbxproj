@@ -279,6 +279,13 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		1EB5E7A4849ECC9CDF105D7C /* RereminderUITests/QA */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = RereminderUITests/QA;
+			sourceTree = "<group>";
+		};
 		260414CD2E1B9FA200CBA29B /* Rereminder */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -304,6 +311,8 @@
 		};
 		2B302B0B2E4375150089A14A /* RereminderWatch */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = RereminderWatch;
 			sourceTree = "<group>";
 		};
@@ -325,6 +334,8 @@
 		};
 		7E57AB022F30000000000002 /* RereminderTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = RereminderTests;
 			sourceTree = "<group>";
 		};
@@ -338,6 +349,8 @@
 		};
 		AA10AB022F20C00000000002 /* RereminderMenuBar */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = RereminderMenuBar;
 			sourceTree = "<group>";
 		};
@@ -430,6 +443,7 @@
 				717C82F4F68208C4105E4595 /* RereminderClip */,
 				9D0000022F40000000000002 /* RereminderWatchWidget */,
 				A476E161B6F6BE638C3A56C7 /* RereminderUITests */,
+				1EB5E7A4849ECC9CDF105D7C /* RereminderUITests/QA */,
 			);
 			sourceTree = "<group>";
 		};
@@ -576,6 +590,9 @@
 			);
 			dependencies = (
 				3B4F54F92B14B5DCD256AE19 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				1EB5E7A4849ECC9CDF105D7C /* RereminderUITests/QA */,
 			);
 			name = RereminderUITests;
 			productName = RereminderUITests;
@@ -1169,8 +1186,8 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.xa.toki.Clip;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -1408,8 +1425,8 @@
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.xa.toki.Clip;
 				PRODUCT_NAME = "$(TARGET_NAME)";
