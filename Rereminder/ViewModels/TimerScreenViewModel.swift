@@ -96,6 +96,8 @@ final class TimerScreenViewModel: ObservableObject {
 
         // iCloud KVS 기반 기기 간(iPhone ↔ Mac) 동기화 콜백
         setupCloudSync()
+
+        observeCurrentSetup()
     }
 
     // MARK: - Watch Connectivity (단일 진입점)
@@ -677,11 +679,60 @@ final class TimerScreenViewModel: ObservableObject {
         if let data = try? JSONEncoder().encode(cfg) {
             Self.lastUsedDefaults.set(data, forKey: Self.lastUsedConfigKey)
         }
+        // 시작한 설정이 곧 지금 화면의 설정이다 — 아래 "맞춰 둔 설정"도 같이 맞춘다(옛 값이 시작한 것을 덮지 않게).
+        persistCurrentSetup()
         // 손목 목록 맨 위의 "아이폰 다이얼"(`PhoneSetups`)
         QuickStartPublisher.updateCurrentDial(mainSeconds: mainSec, offsets: offsets, rounds: rounds)
     }
 
-    /// 앱 시작 시 마지막으로 사용한 타이머 설정을 다이얼에 복원한다 (타이머 시작은 하지 않음).
+    // MARK: - 맞춰 둔 설정 (시작하지 않아도 다시 켜면 돌아온다)
+
+    /// 화면에 맞춰 둔 설정(시간 · 알림 · 문구 · 반복 · 모드). 시작하지 않고 껐어도 다음에 그대로 연다(QA-S1).
+    /// ⚠️ "마지막으로 **시작한** 설정"(`lastUsedConfigKey`)과 따로 둔다 — 반복 감지 · "지난번엔 이랬어요"는
+    ///    실제로 쓴 설정만 봐야 한다. 맞추다 만 값까지 "썼다"고 세면 안 된다.
+    private static let currentSetupKey = "rereminder.currentSetup.v1"
+
+    private struct CurrentSetup: Codable {
+        let config: LastUsedConfig
+        let mode: String
+    }
+
+    /// 화면 값이 바뀌면 잠깐 멈춘 뒤 한 번만 적는다 — 다이얼을 끄는 동안 매 프레임 쓰지 않는다.
+    private func observeCurrentSetup() {
+        let changes: [AnyPublisher<Void, Never>] = [
+            $mainMinutes.map { _ in }.eraseToAnyPublisher(),
+            $mainSeconds.map { _ in }.eraseToAnyPublisher(),
+            $selectedOffsets.map { _ in }.eraseToAnyPublisher(),
+            $prealertMessages.map { _ in }.eraseToAnyPublisher(),
+            $finishMessage.map { _ in }.eraseToAnyPublisher(),
+            $rounds.map { _ in }.eraseToAnyPublisher(),
+            $currentMode.map { _ in }.eraseToAnyPublisher(),
+        ]
+        Publishers.MergeMany(changes)
+            .debounce(for: .milliseconds(500), scheduler: RunLoop.main)
+            .sink { [weak self] in
+                // 복원 전에는 적지 않는다 — 갓 만든 기본값이 저장해 둔 설정을 덮는다.
+                guard let self, self.didRestoreLastUsedConfig else { return }
+                self.persistCurrentSetup()
+            }
+            .store(in: &bag)
+    }
+
+    private func persistCurrentSetup() {
+        let cfg = normalizedCurrentConfig
+        let setup = CurrentSetup(
+            config: LastUsedConfig(mainSeconds: cfg.mainSec, offsets: cfg.offsets,
+                                   prealertMessages: prealertMessages, finishMessage: finishMessage,
+                                   rounds: rounds),
+            mode: currentMode.rawValue
+        )
+        if let data = try? JSONEncoder().encode(setup) {
+            Self.lastUsedDefaults.set(data, forKey: Self.currentSetupKey)
+        }
+    }
+
+    /// 앱 시작 시 맞춰 둔 설정을 다이얼에 복원한다 (타이머 시작은 하지 않음).
+    /// 맞춰 둔 것이 없으면(옛 버전에서 올라왔을 때) 마지막으로 시작한 설정을 쓴다.
     /// 실행 중 타이머 복원(restoreTimerIfNeeded)이 성공했으면 건드리지 않는다.
     ///
     /// ⚠️ **누구에게나 복원한다.** 어제 쓰던 설정이 사라지면 제한이 아니라 고장으로 읽힌다.
@@ -689,10 +740,15 @@ final class TimerScreenViewModel: ObservableObject {
     func restoreLastUsedConfigIfNeeded() {
         guard !didRestoreLastUsedConfig else { return }
         didRestoreLastUsedConfig = true
-        guard timerVM.state == .idle,
-              let data = Self.lastUsedDefaults.data(forKey: Self.lastUsedConfigKey),
-              let cfg = try? JSONDecoder().decode(LastUsedConfig.self, from: data),
-              cfg.mainSeconds > 0 else { return }
+        guard timerVM.state == .idle else { return }
+
+        let defaults = Self.lastUsedDefaults
+        let current = defaults.data(forKey: Self.currentSetupKey)
+            .flatMap { try? JSONDecoder().decode(CurrentSetup.self, from: $0) }
+            .flatMap { $0.config.mainSeconds > 0 ? $0 : nil }
+        let lastUsed = defaults.data(forKey: Self.lastUsedConfigKey)
+            .flatMap { try? JSONDecoder().decode(LastUsedConfig.self, from: $0) }
+        guard let cfg = current?.config ?? lastUsed, cfg.mainSeconds > 0 else { return }
 
         mainMinutes = cfg.mainSeconds / 60
         mainSeconds = cfg.mainSeconds % 60
@@ -700,6 +756,11 @@ final class TimerScreenViewModel: ObservableObject {
         prealertMessages = cfg.prealertMessages
         finishMessage = cfg.finishMessage
         rounds = max(1, cfg.rounds ?? 1)
+        // 세션 모드는 막힘 없이 열리는 사람에게만 되살린다 — 체험 횟수를 세지 않고 들어가면 안 된다.
+        if current?.mode == AppMode.presentation.rawValue,
+           case .allowed = ProGate.evaluate(.presentationMode) {
+            currentMode = .presentation
+        }
         initialConfiguration()
     }
 
