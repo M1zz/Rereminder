@@ -88,6 +88,10 @@ final class StoreManager: ObservableObject {
     nonisolated static let rememberGiftProductID = "com.xa.toki.gift.plus"
     /// 기억 선물의 오퍼 코드 묶음 열쇠. 허브(FeedbackHub `GiftCodePool.tierPools`)가 같은 열쇠로 채운다.
     nonisolated static let rememberGiftPoolKey = "com.xa.toki#com.xa.toki.remember"
+    /// 연 구독 선물 상품(소모성). 받은 사람에게 그 연 구독의 1년 무료가 오퍼 코드로 열린다. 값은 같은 연 구독보다 20% 싸다(2026-12-15 결정).
+    /// 묶음 열쇠는 LeeoKit 이 저절로 "<번들>#<구독 상품 ID>" 로 둔다. ⚠️ 이것도 `productIDs` · `entitlementIDs` 에 넣지 않는다.
+    nonisolated static let plusYearlyGiftProductID = "com.xa.toki.gift.plus.yearly"
+    nonisolated static let proYearlyGiftProductID = "com.xa.toki.gift.pro.yearly"
 
     /// 예전 선물 코드(LeeoKit 이 만든 코드)로 받은 Pro 의 기록. 그 길은 2.3.5 에서 뺐고(지침 3.1.1) 새로 생기지 않는다.
     nonisolated private static let legacyGiftRedeemedKey = "leeo.gift.redeemed.com.xa.toki.gift.pro"

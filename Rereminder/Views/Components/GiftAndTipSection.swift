@@ -67,9 +67,16 @@ struct SettingsGiftView: View {
     /// 선물이 안 될 때의 문의 창(결제 번호 · 코드가 붙는다).
     @State private var showSupport = false
 
-    /// 보낼 수 있는 선물, 싼 것(기억)부터. 상품이 App Store 에서 왔거나 이미 보낸 · 준비 중인 결제가 있으면 선다.
+    /// 보낼 수 있는 선물, 싼 것부터: 기억 1년 · 평생, Pro 1년 · 평생. 처음 골라 둔 줄은 맨 끝(Pro 평생)이다.
+    /// 상품이 App Store 에서 왔거나 이미 보낸 · 준비 중인 결제가 있으면 선다.
     private static func senders(_ store: StoreManager) -> [LeeoGiftStore] {
-        store.gifts.filter { $0.isAvailable || $0.pendingCount > 0 || !$0.sentGifts.isEmpty }.reversed()
+        let terms: [LeeoGiftTerm] = [.month, .year, .lifetime]
+        func rank(_ gift: LeeoGiftStore) -> Int {
+            (gift.config.tierName == "Pro" ? 10 : 0) + (terms.firstIndex(of: gift.config.term) ?? 0)
+        }
+        return store.gifts
+            .filter { $0.isAvailable || $0.pendingCount > 0 || !$0.sentGifts.isEmpty }
+            .sorted { rank($0) < rank($1) }
     }
 
     /// 받기 링크는 아직 Pro 가 아닌 사람에게만. 링크 없이 코드만 받은 사람을 위한 자리다.

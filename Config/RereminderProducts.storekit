@@ -155,6 +155,46 @@
       "productID" : "com.xa.toki.tip.large",
       "referenceName" : "Tip Large",
       "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "2.49",
+      "familyShareable" : false,
+      "internalID" : "gift_plus_year",
+      "localizations" : [
+        {
+          "description" : "A gift of 두번알림 Plus 1 year for someone else.",
+          "displayName" : "Gift Plus 1 Year",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "다른 사람에게 보내는 두번알림 Plus 1년 선물",
+          "displayName" : "Plus 1년 선물",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "com.xa.toki.gift.plus.yearly",
+      "referenceName" : "Gift plus.yearly",
+      "type" : "Consumable"
+    },
+    {
+      "displayPrice" : "4.99",
+      "familyShareable" : false,
+      "internalID" : "gift_pro_year",
+      "localizations" : [
+        {
+          "description" : "A gift of 두번알림 Pro 1 year for someone else.",
+          "displayName" : "Gift Pro 1 Year",
+          "locale" : "en_US"
+        },
+        {
+          "description" : "다른 사람에게 보내는 두번알림 Pro 1년 선물",
+          "displayName" : "Pro 1년 선물",
+          "locale" : "ko"
+        }
+      ],
+      "productID" : "com.xa.toki.gift.pro.yearly",
+      "referenceName" : "Gift pro.yearly",
+      "type" : "Consumable"
     }
   ],
   "settings" : {

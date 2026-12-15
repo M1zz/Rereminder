@@ -75,6 +75,20 @@ enum RereminderSpec: LeeoAppSpec {
         sellsGifts: true,
         tierName: String(localized: "Remember"),
         poolKey: StoreManager.rememberGiftPoolKey
+    ), LeeoGiftConfig(
+        // 연 구독 선물(기억 · Pro 1년). 받는 사람에게 그 연 구독의 1년 무료가 오퍼 코드로 열린다.
+        productID: StoreManager.plusYearlyGiftProductID,
+        grantsProductID: StoreManager.ProductID.plusYearly.rawValue,
+        containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
+        sellsGifts: true,
+        tierName: String(localized: "Remember"),
+        term: .year
+    ), LeeoGiftConfig(
+        productID: StoreManager.proYearlyGiftProductID,
+        grantsProductID: StoreManager.ProductID.proYearly.rawValue,
+        containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
+        sellsGifts: true,
+        term: .year
     )]
 
     /// 팁(응원). 이미 다 가진 사람이 더 내고 싶을 때. 아무것도 열지 않는 소모성 상품이다.

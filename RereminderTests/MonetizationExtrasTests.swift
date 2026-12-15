@@ -43,9 +43,12 @@ final class MonetizationExtrasTests: XCTestCase {
     /// (클립키보드 5.1.16 거절). 그래서 선물 상품 자체는 아무 권한도 열지 않고, 받는 사람이 여는 상품만 가리킨다.
     func test_선물은_오퍼_코드로_받는_상품만_가리킨다() {
         let gifts = config.gifts
-        XCTAssertEqual(gifts.map(\.productID), [StoreManager.giftProductID, StoreManager.rememberGiftProductID])
+        XCTAssertEqual(gifts.map(\.productID), [StoreManager.giftProductID, StoreManager.rememberGiftProductID,
+                                                StoreManager.plusYearlyGiftProductID, StoreManager.proYearlyGiftProductID])
         XCTAssertEqual(gifts.map(\.grantsProductID),
-                       [StoreManager.ProductID.pro.rawValue, StoreManager.ProductID.remember.rawValue])
+                       [StoreManager.ProductID.pro.rawValue, StoreManager.ProductID.remember.rawValue,
+                        StoreManager.ProductID.plusYearly.rawValue, StoreManager.ProductID.proYearly.rawValue])
+        XCTAssertEqual(gifts.map(\.term), [.lifetime, .lifetime, .year, .year])
         // 선물 상품을 판매 · 권한 목록에 넣으면 선물을 산 사람이 그 등급이 된다.
         let sold = Set(config.productIDs).union(config.entitlementIDs)
         XCTAssertTrue(sold.isDisjoint(with: gifts.map(\.productID)))
