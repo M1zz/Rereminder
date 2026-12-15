@@ -67,13 +67,13 @@ enum RereminderSpec: LeeoAppSpec {
         sellsGifts: true
     )
 
-    /// 기억(Plus)도 선물한다. 받는 사람에게 기억 평생(`remember`)이 오퍼 코드로 열린다. 묶음은 Pro 와 따로다(`poolKey`).
+    /// 기억(Plus)도 선물한다. 선물 화면에는 "Plus" 로 보인다(결제 화면의 Remember 이름은 아직 그대로). 받는 사람에게 기억 평생(`remember`)이 오퍼 코드로 열린다. 묶음은 Pro 와 따로다(`poolKey`).
     static let moreGiftConfigs = [LeeoGiftConfig(
         productID: StoreManager.rememberGiftProductID,
         grantsProductID: StoreManager.ProductID.remember.rawValue,
         containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
         sellsGifts: true,
-        tierName: String(localized: "Remember"),
+        tierName: "Plus",   // 선물 화면의 요금제 이름은 Plus · Pro 로만 (2026-12-15)
         poolKey: StoreManager.rememberGiftPoolKey
     ), LeeoGiftConfig(
         // 연 구독 선물(기억 · Pro 1년). 받는 사람에게 그 연 구독의 1년 무료가 오퍼 코드로 열린다.
@@ -81,7 +81,7 @@ enum RereminderSpec: LeeoAppSpec {
         grantsProductID: StoreManager.ProductID.plusYearly.rawValue,
         containerIdentifier: "iCloud.com.Ysoup.FeedbackHub",
         sellsGifts: true,
-        tierName: String(localized: "Remember"),
+        tierName: "Plus",   // 선물 화면의 요금제 이름은 Plus · Pro 로만 (2026-12-15)
         term: .year
     ), LeeoGiftConfig(
         productID: StoreManager.proYearlyGiftProductID,
