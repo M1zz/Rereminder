@@ -371,7 +371,7 @@ struct NoticeSettingView: View {
                 .disabled(store.purchaseState == .purchasing)
             }
         } header: {
-            Text("Plan & Support")
+            Text(LeeoTipText.planSection)
         }
     }
 
