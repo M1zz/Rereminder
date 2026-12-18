@@ -9,6 +9,216 @@ DeployBar 가 배포할 때 아래 버전 절의 언어별 문구를 읽어 스�
 사용자에게 무엇이 좋아졌는지만 쓴다. 내부 구조나 빌드 설정 이야기는 쓰지 않는다.
 언어마다 다시 쓴다. 기계번역하지 말고 항목 수와 순서만 맞춘다.
 
+## 2026.51.1
+
+### 앱스토어 (한국어)
+
+세션 모드에서 구간 이름을 적은 뒤 바로 시작할 수 있어요
+맞춰 둔 설정이 앱을 다시 켜도 그대로 남아요
+예전에 저장한 템플릿과 기록을 다시 찾아 드려요
+친구에게 QR 카드로 앱을 소개할 수 있어요
+글자 색이 더 또렷해지고 다크 모드에서도 잘 보여요
+
+### App Store (English)
+
+In Session mode you can start right after naming a section
+Your dial setup now stays put after you reopen the app
+Templates and history from older versions are brought back
+Introduce the app to friends with a QR invite card
+Text colors are crisper and easier to read in Dark Mode
+
+### App Store (en-GB)
+
+In Session mode you can start right after naming a section
+Your dial setup now stays put after you reopen the app
+Templates and history from older versions are brought back
+Introduce the app to friends with a QR invite card
+Text colours are crisper and easier to read in Dark Mode
+
+### App Store (Japanese, ja)
+
+分段モードで区間名を入れたあと、すぐに開始できます
+合わせた設定がアプリを開き直してもそのまま残ります
+以前のバージョンで保存したテンプレートと記録を復元します
+QRカードで友だちにアプリを紹介できます
+文字の色がくっきりし、ダークモードでも見やすくなりました
+
+### App Store (Chinese Simplified, zh-Hans)
+
+分段模式中写好分段名称后即可直接开始
+设好的计时在重新打开应用后依然保留
+找回旧版本中保存的模板和记录
+可以用二维码卡片向朋友介绍这款应用
+文字颜色更清晰，深色模式下也更易读
+
+### App Store (Chinese Traditional, zh-Hant)
+
+分段模式中寫好分段名稱後即可直接開始
+設好的計時在重新打開 App 後依然保留
+找回舊版本中儲存的範本和記錄
+可以用 QR 碼卡片向朋友介紹這款 App
+文字顏色更清晰，深色模式下也更易讀
+
+### App Store (German, de)
+
+Im Session-Modus startest du direkt nach dem Benennen eines Abschnitts
+Deine Einstellung bleibt nach dem erneuten Öffnen erhalten
+Vorlagen und Verlauf aus älteren Versionen sind wieder da
+Empfiehl die App Freunden mit einer QR-Einladungskarte
+Schriftfarben sind klarer und im Dunkelmodus gut lesbar
+
+### App Store (French, fr)
+
+En mode Séance, démarrez juste après avoir nommé une partie
+Vos réglages restent en place quand vous rouvrez l'app
+Les modèles et l'historique des anciennes versions sont récupérés
+Présentez l'app à vos amis avec une carte QR
+Les couleurs du texte sont plus nettes, même en mode sombre
+
+### App Store (Spanish, es)
+
+En Modo sesión puedes empezar justo después de nombrar una sección
+Tu configuración se mantiene al volver a abrir la app
+Recuperamos plantillas e historial de versiones anteriores
+Presenta la app a tus amigos con una tarjeta QR
+Los colores del texto son más nítidos, también en modo oscuro
+
+### App Store (Portuguese Brazil, pt-BR)
+
+No Modo Sessão você já pode começar logo após nomear uma etapa
+Sua configuração continua lá quando você reabre o app
+Modelos e histórico de versões antigas foram recuperados
+Apresente o app aos amigos com um cartão de convite QR
+As cores do texto estão mais nítidas, também no modo escuro
+
+### App Store (Portuguese Portugal, pt-PT)
+
+No Modo Sessão pode começar logo após dar nome a uma etapa
+A sua configuração mantém-se quando volta a abrir a app
+Modelos e histórico de versões antigas foram recuperados
+Apresente a app aos amigos com um cartão de convite QR
+As cores do texto estão mais nítidas, também no modo escuro
+
+### App Store (Italian, it)
+
+In Modalità Sessione puoi iniziare subito dopo aver nominato una sezione
+La tua impostazione resta com'era quando riapri l'app
+Modelli e cronologia delle versioni precedenti sono stati recuperati
+Presenta l'app agli amici con una carta invito QR
+I colori del testo sono più nitidi, anche in modalità scura
+
+### App Store (Russian, ru)
+
+В режиме сессии можно начать сразу после названия раздела
+Настройка таймера сохраняется после перезапуска приложения
+Шаблоны и история из старых версий восстановлены
+Расскажите друзьям о приложении с помощью QR-карточки
+Цвета текста стали чётче и лучше читаются в тёмной теме
+
+### App Store (Czech, cs)
+
+V režimu relace můžete začít hned po pojmenování části
+Nastavení zůstane i po opětovném otevření aplikace
+Šablony a historie ze starších verzí jsou zpět
+Doporučte aplikaci přátelům pomocí QR pozvánky
+Barvy textu jsou výraznější a dobře čitelné i v tmavém režimu
+
+### App Store (Danish, da)
+
+I sessionstilstand kan du starte lige efter at have navngivet en del
+Din indstilling bliver liggende, når du åbner appen igen
+Skabeloner og historik fra ældre versioner er hentet tilbage
+Anbefal appen til venner med et QR-invitationskort
+Tekstfarverne er skarpere og nemme at læse i mørk tilstand
+
+### App Store (Greek, el)
+
+Στη λειτουργία συνεδρίας ξεκινάτε αμέσως μόλις ονομάσετε ένα τμήμα
+Η ρύθμισή σας μένει ίδια όταν ξανανοίγετε την εφαρμογή
+Τα πρότυπα και το ιστορικό παλαιότερων εκδόσεων επανήλθαν
+Προτείνετε την εφαρμογή σε φίλους με κάρτα πρόσκλησης QR
+Τα χρώματα του κειμένου είναι πιο καθαρά και στη σκοτεινή λειτουργία
+
+### App Store (Finnish, fi)
+
+Istuntotilassa voit aloittaa heti, kun olet nimennyt osion
+Asetuksesi säilyy, kun avaat sovelluksen uudelleen
+Vanhempien versioiden mallit ja historia palautettiin
+Suosittele sovellusta ystäville QR-kutsukortilla
+Tekstin värit ovat selkeämpiä myös tummassa tilassa
+
+### App Store (Indonesian, id)
+
+Di mode sesi kamu bisa langsung mulai setelah memberi nama bagian
+Pengaturanmu tetap tersimpan saat aplikasi dibuka lagi
+Template dan riwayat dari versi lama dipulihkan
+Kenalkan aplikasi ke teman dengan kartu undangan QR
+Warna teks lebih tajam dan mudah dibaca di mode gelap
+
+### App Store (Norwegian, nb)
+
+I øktmodus kan du starte rett etter at du har navngitt en del
+Innstillingen din blir værende når du åpner appen igjen
+Maler og logg fra eldre versjoner er hentet tilbake
+Anbefal appen til venner med et QR-invitasjonskort
+Tekstfargene er skarpere og lette å lese i mørk modus
+
+### App Store (Dutch, nl)
+
+In sessiemodus start je direct nadat je een onderdeel een naam hebt gegeven
+Je instelling blijft staan als je de app opnieuw opent
+Sjablonen en geschiedenis uit oudere versies zijn teruggehaald
+Raad de app aan vrienden aan met een QR-uitnodigingskaart
+Tekstkleuren zijn scherper en goed leesbaar in donkere modus
+
+### App Store (Polish, pl)
+
+W trybie sesji możesz zacząć zaraz po nazwaniu części
+Twoje ustawienie zostaje po ponownym otwarciu aplikacji
+Szablony i historia ze starszych wersji zostały odzyskane
+Poleć aplikację znajomym za pomocą karty z kodem QR
+Kolory tekstu są wyraźniejsze, także w trybie ciemnym
+
+### App Store (Swedish, sv)
+
+I sessionsläge kan du starta direkt efter att du namngett en del
+Din inställning ligger kvar när du öppnar appen igen
+Mallar och historik från äldre versioner har hämtats tillbaka
+Tipsa vänner om appen med ett QR-inbjudningskort
+Textfärgerna är skarpare och lätta att läsa i mörkt läge
+
+### App Store (Thai, th)
+
+ในโหมดเซสชัน เริ่มได้ทันทีหลังตั้งชื่อช่วง
+การตั้งค่าที่ปรับไว้ยังอยู่แม้เปิดแอปใหม่
+กู้คืนเทมเพลตและประวัติจากเวอร์ชันเก่าให้แล้ว
+แนะนำแอปให้เพื่อนด้วยการ์ดเชิญ QR
+สีตัวอักษรคมชัดขึ้น อ่านง่ายในโหมดมืด
+
+### App Store (Turkish, tr)
+
+Oturum modunda bir bölüme ad verdikten hemen sonra başlayabilirsin
+Ayarın, uygulamayı yeniden açınca da yerinde kalır
+Eski sürümlerdeki şablonlar ve geçmiş geri getirildi
+Uygulamayı arkadaşlarına QR davet kartıyla tanıt
+Yazı renkleri daha net, karanlık modda da kolay okunuyor
+
+### App Store (Vietnamese, vi)
+
+Ở chế độ phiên, bạn có thể bắt đầu ngay sau khi đặt tên phần
+Thiết lập của bạn vẫn giữ nguyên khi mở lại ứng dụng
+Đã khôi phục mẫu và lịch sử từ các phiên bản cũ
+Giới thiệu ứng dụng cho bạn bè bằng thẻ mời QR
+Màu chữ rõ nét hơn và dễ đọc ở chế độ tối
+
+### App Store (Arabic, ar)
+
+في وضع الجلسة يمكنك البدء مباشرة بعد تسمية القسم
+يبقى إعدادك كما هو عند إعادة فتح التطبيق
+استعدنا القوالب والسجل من الإصدارات السابقة
+عرّف أصدقاءك بالتطبيق عبر بطاقة دعوة QR
+ألوان النص أوضح وأسهل قراءة في الوضع الداكن
+
 ## 2026.50.1
 
 ### 앱스토어 (한국어)
