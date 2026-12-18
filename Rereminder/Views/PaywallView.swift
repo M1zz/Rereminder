@@ -640,7 +640,7 @@ struct ProBadge: View {
             Text("PRO")
                 .font(small ? .caption2.weight(.bold) : .caption.weight(.bold))
         }
-        .foregroundStyle(.orange)
+        .foregroundStyle(DSColor.marker)
         .padding(.horizontal, small ? 6 : 8)
         .padding(.vertical, small ? 2 : 4)
         .background(
@@ -686,7 +686,7 @@ private struct SetupsArt: View {
                         ForEach(rows[i].1, id: \.self) { alert in
                             Label { Text(verbatim: alert) } icon: { Image(systemName: "bell.fill") }
                                 .font(.caption2.weight(.bold).monospacedDigit())
-                                .foregroundStyle(.orange)
+                                .foregroundStyle(DSColor.marker)
                                 .padding(.horizontal, 6).padding(.vertical, 3)
                                 .background(Color.orange.opacity(0.14), in: Capsule())
                         }

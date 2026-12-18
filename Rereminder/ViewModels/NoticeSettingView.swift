@@ -620,7 +620,7 @@ struct NoticeSettingView: View {
                                 appStateManager.requestNotificationPermission()
                             }) {
                                 Label("Request Permission", systemImage: "questionmark.circle.fill")
-                                    .foregroundStyle(.orange)
+                                    .foregroundStyle(DSColor.marker)
                             }
                         default:
                             Text("Unknown")
@@ -883,7 +883,7 @@ struct NoticeSettingView: View {
                             }
                         }
                         .font(.caption)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(DSColor.marker)
                         .padding(.top, 4)
                     }
                 }
@@ -904,7 +904,7 @@ struct NoticeSettingView: View {
                             .foregroundStyle(.secondary)
                         Text("Timer completions: \(ReviewRequestManager.shared.getCurrentCompletionCount())")
                             .font(.caption)
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(DSColor.marker)
                         Button("Reset Completion Count") {
                             ReviewRequestManager.shared.resetCompletionCount()
                         }
