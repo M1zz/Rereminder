@@ -68,7 +68,7 @@ struct WhatsNewView: View {
                                    detail: "All features are open while you try the app. What you already have stays yours, and every future Pro feature stays included for early supporters.")
                         featureRow(symbol: "checkmark.seal.fill",
                                    title: "See your benefits",
-                                   detail: "With Pro or Remember, tap it in Settings to see what is unlocked and how much you use it.")
+                                   detail: "With Pro or Plus, tap it in Settings to see what is unlocked and how much you use it.")
                         featureRow(symbol: "giftcard",
                                    title: "Redeem a code in the app",
                                    detail: "Got a code? Use it in Settings or on the upgrade screen.")

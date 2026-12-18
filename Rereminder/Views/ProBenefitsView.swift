@@ -125,7 +125,7 @@ struct ProBenefitsView: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 6) {
-                        Text(tier == .session ? AppName.pro : String(localized: "Remember"))
+                        Text(tier == .session ? AppName.pro : String(localized: "Plus"))
                             .font(.headline)
                         if FoundingSupporter.isFounder {
                             FounderBadge()
@@ -204,7 +204,7 @@ struct ProBenefitsView: View {
                          value: usage.scripts.formatted(.number))
             }
         } header: {
-            Text(tier == .session ? "Unlocked with Pro" : "Unlocked with Remember")
+            Text(tier == .session ? "Unlocked with Pro" : "Unlocked with Plus")
         }
     }
 
@@ -236,7 +236,7 @@ struct ProBenefitsView: View {
         } footer: {
             // 차액(올리기)은 기억 **평생**을 산 사람만이다. 기억 연 구독자는 Pro 연 구독으로 올린다.
             if store.ownsLifetimeRemember {
-                Text("You already have Remember, so you pay only the difference.")
+                Text("You already have Plus, so you pay only the difference.")
             }
         }
     }

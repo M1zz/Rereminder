@@ -268,7 +268,7 @@ struct NoticeSettingView: View {
                         .font(.title2)
                         .foregroundStyle(.orange)
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Remember")
+                        Text("Plus")
                             .font(.headline)
                         Text("Your setups are remembered")
                             .font(.caption)
@@ -281,7 +281,7 @@ struct NoticeSettingView: View {
                 }
                 .accessibilityElement(children: .combine)
                 }
-                .accessibilityHint(String(localized: "Shows what Remember unlocks and how much you use it"))
+                .accessibilityHint(String(localized: "Shows what Plus unlocks and how much you use it"))
                 // 설정의 다른 줄처럼 화면으로 넘어간다(클립키보드와 같다)
                 NavigationLink {
                     PaywallView(focus: .session, embedded: true)

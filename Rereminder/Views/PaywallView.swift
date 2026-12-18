@@ -204,7 +204,7 @@ struct PaywallView: View {
     private func planName(_ tier: ProTier) -> String {
         switch tier {
         case .free: return String(localized: "Free")
-        case .plus: return String(localized: "Remember")
+        case .plus: return String(localized: "Plus")
         case .session: return AppName.pro
         }
     }
@@ -253,7 +253,7 @@ struct PaywallView: View {
                                yearly: store.product(offer(tier, .yearly)),
                                lifetime: store.product(lifetime))
                 if tier == .session, term.wrappedValue == .lifetime, lifetime == .proUpgrade {
-                    Text("You already have Remember, so you pay only the difference.")
+                    Text("You already have Plus, so you pay only the difference.")
                         .font(.caption)
                         .foregroundStyle(Color.accentColor)
                         .fixedSize(horizontal: false, vertical: true)
@@ -292,7 +292,7 @@ struct PaywallView: View {
     }
 
     private func buyButton(_ tier: ProTier, product: StoreManager.ProductID) -> some View {
-        let title = tier == .plus ? String(localized: "Get Remember") : String(localized: "Upgrade to Pro")
+        let title = tier == .plus ? String(localized: "Get Plus") : String(localized: "Upgrade to Pro")
         let buying = store.purchaseState == .purchasing && lastPurchase == product
         return Button {
             lastPurchase = product
@@ -350,7 +350,7 @@ struct PaywallView: View {
                     Text("Free")
                         .font(.subheadline.weight(.semibold))
                         .frame(width: columnWidth)
-                    Text("Remember")
+                    Text("Plus")
                         .font(.subheadline.weight(.semibold))
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
@@ -413,7 +413,7 @@ struct PaywallView: View {
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(String(localized: String.LocalizationValue(feature))): \(String(localized: "Free")) \(accessibilityValue(free)), \(String(localized: "Remember")) \(accessibilityValue(remember)), \(String(localized: "Pro")) \(accessibilityValue(pro))")
+        .accessibilityLabel("\(String(localized: String.LocalizationValue(feature))): \(String(localized: "Free")) \(accessibilityValue(free)), \(String(localized: "Plus")) \(accessibilityValue(remember)), \(String(localized: "Pro")) \(accessibilityValue(pro))")
     }
 
     private func accessibilityValue(_ value: Any) -> String {

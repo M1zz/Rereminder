@@ -689,7 +689,7 @@ final class StoreManager: ObservableObject {
 // MARK: - 트림
 
 /// 이 설치가 어디까지 열려 있나. **값이 커질수록 위다** — 위 트림은 아래 트림을 전부 포함한다.
-/// 무료 · 플러스 · 프로 세 칸이다. 사람에게 보이는 플러스의 이름은 **"기억(Remember)"** 이다.
+/// 무료 · 플러스 · 프로 세 칸이다. 사람에게 보이는 이름은 **Plus · Pro** 다(2026-12-18, 옛 이름 "기억(Remember)" 은 쓰지 않는다).
 /// ⚠️ 플러스는 Pro 가 아니다 — `com.xa.toki.remember` 는 `entitlementIDs` 에 넣지 않는다(`RereminderSpec`).
 ///    `rawValue` 는 순서 비교에만 쓰고 어디에도 저장하지 않는다.
 enum ProTier: Int, Comparable, CaseIterable {

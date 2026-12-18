@@ -29430,156 +29430,156 @@
         }
       }
     },
-    "Get Remember" : {
+    "Get Plus" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "احصل على الذاكرة"
+            "value" : "احصل على Plus"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Koupit Paměť"
+            "value" : "Koupit Plus"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Køb Husk"
+            "value" : "Køb Plus"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Merken kaufen"
+            "value" : "Plus kaufen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αγορά Μνήμης"
+            "value" : "Αγορά Plus"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Get Remember"
+            "value" : "Get Plus"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comprar Memoria"
+            "value" : "Comprar Plus"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Osta Muisti"
+            "value" : "Osta Plus"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acheter Mémoire"
+            "value" : "Acheter Plus"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beli Ingat"
+            "value" : "Beli Plus"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Acquista Memoria"
+            "value" : "Acquista Plus"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "記憶を購入"
+            "value" : "Plusを購入"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기억 구매하기"
+            "value" : "Plus 구매하기"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kjøp Husk"
+            "value" : "Kjøp Plus"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Onthouden kopen"
+            "value" : "Plus kopen"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kup Pamięć"
+            "value" : "Kup Plus"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comprar Memória"
+            "value" : "Comprar Plus"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Comprar Memória"
+            "value" : "Comprar Plus"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Купить «Память»"
+            "value" : "Купить «Plus»"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Köp Minne"
+            "value" : "Köp Plus"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ซื้อจดจำ"
+            "value" : "ซื้อ Plus"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hafıza'yı al"
+            "value" : "Plus'ı al"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mua Ghi nhớ"
+            "value" : "Mua Plus"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "购买记忆"
+            "value" : "购买Plus"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "購買記憶"
+            "value" : "購買Plus"
           }
         }
       }
@@ -55033,156 +55033,156 @@
         }
       }
     },
-    "Older history is included in Remember" : {
+    "Older history is included in Plus" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "السجل الأقدم ضمن خطة الذاكرة"
+            "value" : "السجل الأقدم ضمن خطة Plus"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Starší historie je součástí plánu Paměť"
+            "value" : "Starší historie je součástí plánu Plus"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ældre historik er inkluderet i Husk"
+            "value" : "Ældre historik er inkluderet i Plus"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Älterer Verlauf ist in Merken enthalten"
+            "value" : "Älterer Verlauf ist in Plus enthalten"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το παλαιότερο ιστορικό περιλαμβάνεται στη Μνήμη"
+            "value" : "Το παλαιότερο ιστορικό περιλαμβάνεται στο Plus"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Older history is included in Remember"
+            "value" : "Older history is included in Plus"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El historial antiguo está incluido en Memoria"
+            "value" : "El historial antiguo está incluido en Plus"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vanhempi historia kuuluu Muisti-tilaukseen"
+            "value" : "Vanhempi historia kuuluu Plus-tilaukseen"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’historique ancien est inclus dans Mémoire"
+            "value" : "L’historique ancien est inclus dans Plus"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Riwayat lama termasuk dalam paket Ingat"
+            "value" : "Riwayat lama termasuk dalam paket Plus"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La cronologia passata è inclusa in Memoria"
+            "value" : "La cronologia passata è inclusa in Plus"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "過去の履歴は記憶プランに含まれます"
+            "value" : "過去の履歴はPlusプランに含まれます"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "지난 기록은 기억 요금제에 포함돼요"
+            "value" : "지난 기록은 Plus 요금제에 포함돼요"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eldre historikk er inkludert i Husk"
+            "value" : "Eldre historikk er inkludert i Plus"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oudere geschiedenis zit in Onthouden"
+            "value" : "Oudere geschiedenis zit in Plus"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Starsza historia jest w planie Pamięć"
+            "value" : "Starsza historia jest w planie Plus"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O histórico antigo está incluído no Memória"
+            "value" : "O histórico antigo está incluído no Plus"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O histórico antigo está incluído no Memória"
+            "value" : "O histórico antigo está incluído no Plus"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Старая история входит в план Память"
+            "value" : "Старая история входит в план Plus"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Äldre historik ingår i Minne"
+            "value" : "Äldre historik ingår i Plus"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ประวัติเก่ารวมอยู่ในแผนจดจำ"
+            "value" : "ประวัติเก่ารวมอยู่ในแผน Plus"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eski geçmiş Hafıza planına dahildir"
+            "value" : "Eski geçmiş Plus planına dahildir"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lịch sử cũ có trong gói Ghi nhớ"
+            "value" : "Lịch sử cũ có trong gói Plus"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "更早的记录包含在记忆方案中"
+            "value" : "更早的记录包含在Plus方案中"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "更早的記錄包含在記憶方案中"
+            "value" : "更早的記錄包含在Plus方案中"
           }
         }
       }
@@ -62430,156 +62430,156 @@
         }
       }
     },
-    "Remember" : {
+    "Plus" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الذاكرة"
+            "value" : "Plus"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paměť"
+            "value" : "Plus"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Husk"
+            "value" : "Plus"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Merken"
+            "value" : "Plus"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Μνήμη"
+            "value" : "Plus"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remember"
+            "value" : "Plus"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Memoria"
+            "value" : "Plus"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muisti"
+            "value" : "Plus"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mémoire"
+            "value" : "Plus"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingat"
+            "value" : "Plus"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Memoria"
+            "value" : "Plus"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "記憶"
+            "value" : "Plus"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기억"
+            "value" : "Plus"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Husk"
+            "value" : "Plus"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Onthouden"
+            "value" : "Plus"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pamięć"
+            "value" : "Plus"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Memória"
+            "value" : "Plus"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Memória"
+            "value" : "Plus"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Память"
+            "value" : "Plus"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Minne"
+            "value" : "Plus"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "จดจำ"
+            "value" : "Plus"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hafıza"
+            "value" : "Plus"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ghi nhớ"
+            "value" : "Plus"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "记忆"
+            "value" : "Plus"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "記憶"
+            "value" : "Plus"
           }
         }
       }
@@ -73843,156 +73843,156 @@
         }
       }
     },
-    "Shows what Remember unlocks and how much you use it" : {
+    "Shows what Plus unlocks and how much you use it" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يعرض ما تفتحه الذاكرة ومدى استخدامك لها"
+            "value" : "يعرض ما تفتحه Plus ومدى استخدامك لها"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ukáže, co Paměť odemyká a kolik toho využíváte"
+            "value" : "Ukáže, co Plus odemyká a kolik toho využíváte"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Viser, hvad Husk låser op, og hvor meget du bruger det"
+            "value" : "Viser, hvad Plus låser op, og hvor meget du bruger det"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeigt, was Merken freischaltet und wie viel du davon nutzt"
+            "value" : "Zeigt, was Plus freischaltet und wie viel du davon nutzt"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δείχνει τι ξεκλειδώνει η Μνήμη και πόσο τη χρησιμοποιείτε"
+            "value" : "Δείχνει τι ξεκλειδώνει το Plus και πόσο το χρησιμοποιείτε"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shows what Remember unlocks and how much you use it"
+            "value" : "Shows what Plus unlocks and how much you use it"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muestra lo que desbloquea Memoria y cuánto lo usas"
+            "value" : "Muestra lo que desbloquea Plus y cuánto lo usas"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Näyttää, mitä Muisti avaa ja kuinka paljon käytät sitä"
+            "value" : "Näyttää, mitä Plus avaa ja kuinka paljon käytät sitä"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Montre ce que Mémoire débloque et combien vous l’utilisez"
+            "value" : "Montre ce que Plus débloque et combien vous l’utilisez"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Menampilkan apa yang dibuka Ingat dan seberapa banyak Anda memakainya"
+            "value" : "Menampilkan apa yang dibuka Plus dan seberapa banyak Anda memakainya"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostra cosa sblocca Memoria e quanto lo usi"
+            "value" : "Mostra cosa sblocca Plus e quanto lo usi"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "記憶で使える機能と、今どれだけ使っているかを表示します"
+            "value" : "Plusで使える機能と、今どれだけ使っているかを表示します"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기억으로 열린 기능과 지금 얼마나 쓰는지 보여 줍니다"
+            "value" : "Plus로 열린 기능과 지금 얼마나 쓰는지 보여 줍니다"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Viser hva Husk låser opp og hvor mye du bruker det"
+            "value" : "Viser hva Plus låser opp og hvor mye du bruker det"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toont wat Onthouden ontgrendelt en hoeveel je het gebruikt"
+            "value" : "Toont wat Plus ontgrendelt en hoeveel je het gebruikt"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pokazuje, co odblokowuje Pamięć i ile z tego korzystasz"
+            "value" : "Pokazuje, co odblokowuje Plus i ile z tego korzystasz"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostra o que o Memória libera e quanto você usa"
+            "value" : "Mostra o que o Plus libera e quanto você usa"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mostra o que o Memória desbloqueia e quanto o utiliza"
+            "value" : "Mostra o que o Plus desbloqueia e quanto o utiliza"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Показывает, что открывает «Память» и насколько вы этим пользуетесь"
+            "value" : "Показывает, что открывает «Plus» и насколько вы этим пользуетесь"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Visar vad Minne låser upp och hur mycket du använder det"
+            "value" : "Visar vad Plus låser upp och hur mycket du använder det"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "แสดงสิ่งที่จดจำปลดล็อกและปริมาณที่คุณใช้"
+            "value" : "แสดงสิ่งที่ Plus ปลดล็อกและปริมาณที่คุณใช้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hafıza'nın neleri açtığını ve ne kadar kullandığını gösterir"
+            "value" : "Plus'ın neleri açtığını ve ne kadar kullandığını gösterir"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cho biết Ghi nhớ mở khóa những gì và bạn đang dùng bao nhiêu"
+            "value" : "Cho biết Plus mở khóa những gì và bạn đang dùng bao nhiêu"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "显示记忆解锁的功能以及你的使用量"
+            "value" : "显示Plus解锁的功能以及你的使用量"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "顯示記憶解鎖的功能以及你的使用量"
+            "value" : "顯示Plus解鎖的功能以及你的使用量"
           }
         }
       }
@@ -91030,156 +91030,156 @@
         }
       }
     },
-    "Unlocked with Remember" : {
+    "Unlocked with Plus" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "مفتوح مع الذاكرة"
+            "value" : "مفتوح مع Plus"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odemčeno s Pamětí"
+            "value" : "Odemčeno s Plus"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Låst op med Husk"
+            "value" : "Låst op med Plus"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mit Merken freigeschaltet"
+            "value" : "Mit Plus freigeschaltet"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ξεκλειδώθηκαν με τη Μνήμη"
+            "value" : "Ξεκλειδώθηκαν με το Plus"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unlocked with Remember"
+            "value" : "Unlocked with Plus"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desbloqueado con Memoria"
+            "value" : "Desbloqueado con Plus"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avattu Muistilla"
+            "value" : "Avattu Plus-tilauksella"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Débloqué avec Mémoire"
+            "value" : "Débloqué avec Plus"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dibuka dengan Ingat"
+            "value" : "Dibuka dengan Plus"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sbloccato con Memoria"
+            "value" : "Sbloccato con Plus"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "記憶で使える機能"
+            "value" : "Plusで使える機能"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기억으로 열린 기능"
+            "value" : "Plus로 열린 기능"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Låst opp med Husk"
+            "value" : "Låst opp med Plus"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ontgrendeld met Onthouden"
+            "value" : "Ontgrendeld met Plus"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odblokowane w Pamięci"
+            "value" : "Odblokowane w planie Plus"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Liberado com o Memória"
+            "value" : "Liberado com o Plus"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desbloqueado com o Memória"
+            "value" : "Desbloqueado com o Plus"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Открыто с «Памятью»"
+            "value" : "Открыто с «Plus»"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Upplåst med Minne"
+            "value" : "Upplåst med Plus"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ปลดล็อกด้วยจดจำ"
+            "value" : "ปลดล็อกด้วย Plus"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hafıza ile açılanlar"
+            "value" : "Plus ile açılanlar"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở khóa với Ghi nhớ"
+            "value" : "Mở khóa với Plus"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "记忆解锁的功能"
+            "value" : "Plus解锁的功能"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "記憶解鎖的功能"
+            "value" : "Plus解鎖的功能"
           }
         }
       }
@@ -95048,156 +95048,156 @@
         }
       }
     },
-    "With Pro or Remember, tap it in Settings to see what is unlocked and how much you use it." : {
+    "With Pro or Plus, tap it in Settings to see what is unlocked and how much you use it." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "إذا كان لديك Pro أو الذاكرة، فاضغطه في الإعدادات لترى ما فُتح ومدى استخدامك له."
+            "value" : "إذا كان لديك Pro أو Plus، فاضغطه في الإعدادات لترى ما فُتح ومدى استخدامك له."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Máte-li Pro nebo Paměť, klepněte na ně v Nastavení a uvidíte, co je odemčené a kolik toho využíváte."
+            "value" : "Máte-li Pro nebo Plus, klepněte na ně v Nastavení a uvidíte, co je odemčené a kolik toho využíváte."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Har du Pro eller Husk, så tryk på det i Indstillinger for at se, hvad der er låst op, og hvor meget du bruger det."
+            "value" : "Har du Pro eller Plus, så tryk på det i Indstillinger for at se, hvad der er låst op, og hvor meget du bruger det."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mit Pro oder Merken tippst du in den Einstellungen darauf und siehst, was freigeschaltet ist und wie viel du nutzt."
+            "value" : "Mit Pro oder Plus tippst du in den Einstellungen darauf und siehst, was freigeschaltet ist und wie viel du nutzt."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Με Pro ή Μνήμη, πατήστε το στις Ρυθμίσεις για να δείτε τι είναι ξεκλείδωτο και πόσο το χρησιμοποιείτε."
+            "value" : "Με Pro ή Plus, πατήστε το στις Ρυθμίσεις για να δείτε τι είναι ξεκλείδωτο και πόσο το χρησιμοποιείτε."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "With Pro or Remember, tap it in Settings to see what is unlocked and how much you use it."
+            "value" : "With Pro or Plus, tap it in Settings to see what is unlocked and how much you use it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con Pro o Memoria, tócalo en Ajustes para ver qué está desbloqueado y cuánto lo usas."
+            "value" : "Con Pro o Plus, tócalo en Ajustes para ver qué está desbloqueado y cuánto lo usas."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jos sinulla on Pro tai Muisti, napauta sitä asetuksissa ja näet, mitä on avattu ja kuinka paljon käytät sitä."
+            "value" : "Jos sinulla on Pro tai Plus, napauta sitä asetuksissa ja näet, mitä on avattu ja kuinka paljon käytät sitä."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avec Pro ou Mémoire, touchez-le dans Réglages pour voir ce qui est débloqué et combien vous l’utilisez."
+            "value" : "Avec Pro ou Plus, touchez-le dans Réglages pour voir ce qui est débloqué et combien vous l’utilisez."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jika punya Pro atau Ingat, ketuk di Pengaturan untuk melihat apa yang terbuka dan seberapa banyak Anda memakainya."
+            "value" : "Jika punya Pro atau Plus, ketuk di Pengaturan untuk melihat apa yang terbuka dan seberapa banyak Anda memakainya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Con Pro o Memoria, toccalo in Impostazioni per vedere cosa è sbloccato e quanto lo usi."
+            "value" : "Con Pro o Plus, toccalo in Impostazioni per vedere cosa è sbloccato e quanto lo usi."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Proまたは記憶をお使いなら、設定でタップしてください。使える機能と使用量がわかります。"
+            "value" : "ProまたはPlusをお使いなら、設定でタップしてください。使える機能と使用量がわかります。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro나 기억을 쓰고 있다면 설정에서 눌러 보세요. 무엇이 열려 있고 얼마나 쓰는지 보여 줘요."
+            "value" : "Pro나 Plus를 쓰고 있다면 설정에서 눌러 보세요. 무엇이 열려 있고 얼마나 쓰는지 보여 줘요."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Har du Pro eller Husk, trykker du på det i Innstillinger for å se hva som er låst opp og hvor mye du bruker det."
+            "value" : "Har du Pro eller Plus, trykker du på det i Innstillinger for å se hva som er låst opp og hvor mye du bruker det."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Met Pro of Onthouden tik je erop in Instellingen om te zien wat ontgrendeld is en hoeveel je het gebruikt."
+            "value" : "Met Pro of Plus tik je erop in Instellingen om te zien wat ontgrendeld is en hoeveel je het gebruikt."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jeśli masz Pro lub Pamięć, stuknij je w Ustawieniach, by zobaczyć, co jest odblokowane i ile z tego korzystasz."
+            "value" : "Jeśli masz Pro lub Plus, stuknij je w Ustawieniach, by zobaczyć, co jest odblokowane i ile z tego korzystasz."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Com o Pro ou o Memória, toque nele em Ajustes para ver o que está liberado e quanto você usa."
+            "value" : "Com o Pro ou o Plus, toque nele em Ajustes para ver o que está liberado e quanto você usa."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Com o Pro ou o Memória, toque nele em Definições para ver o que está desbloqueado e quanto o utiliza."
+            "value" : "Com o Pro ou o Plus, toque nele em Definições para ver o que está desbloqueado e quanto o utiliza."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Если у вас Pro или «Память», нажмите на них в настройках — увидите, что открыто и сколько вы этим пользуетесь."
+            "value" : "Если у вас Pro или «Plus», нажмите на них в настройках — увидите, что открыто и сколько вы этим пользуетесь."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Har du Pro eller Minne trycker du på det i Inställningar och ser vad som är upplåst och hur mycket du använder det."
+            "value" : "Har du Pro eller Plus trycker du på det i Inställningar och ser vad som är upplåst och hur mycket du använder det."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "หากคุณมี Pro หรือจดจำ แตะที่รายการนั้นในการตั้งค่าเพื่อดูว่าปลดล็อกอะไรบ้างและคุณใช้ไปเท่าไร"
+            "value" : "หากคุณมี Pro หรือ Plus แตะที่รายการนั้นในการตั้งค่าเพื่อดูว่าปลดล็อกอะไรบ้างและคุณใช้ไปเท่าไร"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro veya Hafıza'n varsa Ayarlar'da ona dokun; neyin açık olduğunu ve ne kadar kullandığını gör."
+            "value" : "Pro veya Plus'ın varsa Ayarlar'da ona dokun; neyin açık olduğunu ve ne kadar kullandığını gör."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nếu có Pro hoặc Ghi nhớ, hãy chạm vào mục đó trong Cài đặt để xem những gì đã mở khóa và bạn dùng bao nhiêu."
+            "value" : "Nếu có Pro hoặc Plus, hãy chạm vào mục đó trong Cài đặt để xem những gì đã mở khóa và bạn dùng bao nhiêu."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "如果你有 Pro 或记忆，在设置中点按它，即可看到解锁了什么以及用了多少。"
+            "value" : "如果你有 Pro 或Plus，在设置中点按它，即可看到解锁了什么以及用了多少。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "如果你有 Pro 或記憶，在設定中點一下它，就能看到解鎖了什麼以及用了多少。"
+            "value" : "如果你有 Pro 或Plus，在設定中點一下它，就能看到解鎖了什麼以及用了多少。"
           }
         }
       }
@@ -95972,156 +95972,156 @@
         }
       }
     },
-    "You already have Remember, so you pay only the difference." : {
+    "You already have Plus, so you pay only the difference." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لديك الذاكرة بالفعل، فلا تدفع إلا الفرق."
+            "value" : "لديك Plus بالفعل، فلا تدفع إلا الفرق."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Paměť už máte, zaplatíte jen rozdíl."
+            "value" : "Plus už máte, zaplatíte jen rozdíl."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du har allerede Husk, så du betaler kun forskellen."
+            "value" : "Du har allerede Plus, så du betaler kun forskellen."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du hast Merken schon, also zahlst du nur die Differenz."
+            "value" : "Du hast Plus schon, also zahlst du nur die Differenz."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Έχετε ήδη τη Μνήμη, πληρώνετε μόνο τη διαφορά."
+            "value" : "Έχετε ήδη το Plus, πληρώνετε μόνο τη διαφορά."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You already have Remember, so you pay only the difference."
+            "value" : "You already have Plus, so you pay only the difference."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ya tienes Memoria: solo pagas la diferencia."
+            "value" : "Ya tienes Plus: solo pagas la diferencia."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sinulla on jo Muisti, joten maksat vain erotuksen."
+            "value" : "Sinulla on jo Plus, joten maksat vain erotuksen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous avez déjà Mémoire : vous ne payez que la différence."
+            "value" : "Vous avez déjà Plus : vous ne payez que la différence."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anda sudah punya Ingat, cukup bayar selisihnya."
+            "value" : "Anda sudah punya Plus, cukup bayar selisihnya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hai già Memoria: paghi solo la differenza."
+            "value" : "Hai già Plus: paghi solo la differenza."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "記憶をお持ちなので、差額だけのお支払いです。"
+            "value" : "Plusをお持ちなので、差額だけのお支払いです。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기억을 이미 갖고 계셔서 차액만 내시면 됩니다."
+            "value" : "Plus를 이미 갖고 계셔서 차액만 내시면 됩니다."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du har allerede Husk, så du betaler bare mellomlegget."
+            "value" : "Du har allerede Plus, så du betaler bare mellomlegget."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je hebt Onthouden al, dus je betaalt alleen het verschil."
+            "value" : "Je hebt Plus al, dus je betaalt alleen het verschil."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Masz już Pamięć, więc płacisz tylko różnicę."
+            "value" : "Masz już Plus, więc płacisz tylko różnicę."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você já tem o Memória: pague só a diferença."
+            "value" : "Você já tem o Plus: pague só a diferença."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Já tem o Memória: pague só a diferença."
+            "value" : "Já tem o Plus: pague só a diferença."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«Память» у вас уже есть, доплатите только разницу."
+            "value" : "«Plus» у вас уже есть, доплатите только разницу."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du har redan Minne, så du betalar bara mellanskillnaden."
+            "value" : "Du har redan Plus, så du betalar bara mellanskillnaden."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "คุณมีจดจำอยู่แล้ว จ่ายเฉพาะส่วนต่าง"
+            "value" : "คุณมี Plus อยู่แล้ว จ่ายเฉพาะส่วนต่าง"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hafıza zaten sende, yalnızca farkı ödersin."
+            "value" : "Plus zaten sende, yalnızca farkı ödersin."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bạn đã có Ghi nhớ, chỉ cần trả phần chênh lệch."
+            "value" : "Bạn đã có Plus, chỉ cần trả phần chênh lệch."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你已拥有记忆，只需支付差价。"
+            "value" : "你已拥有Plus，只需支付差价。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你已擁有記憶，只需支付差價。"
+            "value" : "你已擁有Plus，只需支付差價。"
           }
         }
       }

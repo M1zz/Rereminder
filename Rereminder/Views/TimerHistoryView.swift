@@ -45,7 +45,7 @@ struct TimerHistoryView: View {
                                 Button {
                                     showPaywall = true
                                 } label: {
-                                    Text("Older history is included in Remember")
+                                    Text("Older history is included in Plus")
                                         .font(.body)
                                 }
                             }
