@@ -201,6 +201,7 @@ struct RereminderApp: App {
             )
         ) {
             usesCloud = true
+            StoreRecovery.run(into: synced, opened: StoreLocation.url, group: StoreLocation.groupURL)
             return synced
         }
 
@@ -211,7 +212,9 @@ struct RereminderApp: App {
             cloudKitDatabase: .none
         )
         do {
-            return try ModelContainer(for: schema, configurations: configuration)
+            let local = try ModelContainer(for: schema, configurations: configuration)
+            StoreRecovery.run(into: local, opened: StoreLocation.url, group: StoreLocation.groupURL)
+            return local
         } catch {
             RereminderApp.log.fault("SwiftData 컨테이너 로드 실패 — 이번 실행은 저장되지 않는다: \(String(describing: error), privacy: .public)")
             // 앱을 죽이지는 않는다. 타이머 자체는 SwiftData 없이도 돌아간다.

@@ -15,13 +15,13 @@ enum StoreLocation {
     static let fileName = "default.store"
     static let movedKey = "storeMovedOutOfAppGroup"
 
+    /// 옛 자리 — 앱 그룹 폴더의 저장 파일. 옮긴 뒤에도 지우지 않는다(`StoreRecovery` 가 읽는다).
+    static let groupURL: URL? = FileManager.default
+        .containerURL(forSecurityApplicationGroupIdentifier: appGroup)?
+        .appending(path: "Library/Application Support/\(fileName)")
+
     /// 이번 실행이 열 저장 파일. 필요하면 옛 파일을 먼저 옮겨 둔다.
-    static let url: URL = resolve(
-        old: FileManager.default
-            .containerURL(forSecurityApplicationGroupIdentifier: appGroup)?
-            .appending(path: "Library/Application Support/\(fileName)"),
-        new: URL.applicationSupportDirectory.appending(path: fileName)
-    )
+    static let url: URL = resolve(old: groupURL, new: URL.applicationSupportDirectory.appending(path: fileName))
 
     /// 옛 자리(`old`)의 파일을 새 자리(`new`)로 한 번만 복사하고, 열 자리를 돌려준다.
     static func resolve(old: URL?, new: URL, defaults: UserDefaults = .standard,
