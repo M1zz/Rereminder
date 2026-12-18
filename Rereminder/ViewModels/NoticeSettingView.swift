@@ -439,6 +439,9 @@ struct NoticeSettingView: View {
                 Label(LeeoVaultText.entry, systemImage: "externaldrive.badge.timemachine")
             }
 
+            // 내 데이터는 어디에 — 무엇이 어디에 있는지, 개발자에게 보내는 것을 끄는 스위치 (LeeoKit)
+            LeeoDataPromiseLink<RereminderSpec>()
+
             NavigationLink {
                 morePage
             } label: {
