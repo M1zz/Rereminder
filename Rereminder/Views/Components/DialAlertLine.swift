@@ -110,7 +110,8 @@ struct DialAlertLine: View {
                                        items: [Emphasis(label: label, time: AlertPresets.timePart($0), color: .primary)])
             } ?? endLine)
                 .font(.body)
-                .foregroundStyle(.secondary)
+                // `.secondary` 는 흰 바탕에서 3.4:1 이라 접근성 대비(4.5:1)에 못 미친다.
+                .foregroundStyle(Color.primary.opacity(0.7))
                 .multilineTextAlignment(.center)
                 // ⚠️ 줄 수를 막지 않는다. 알림이 많으면 문장이 두 줄로 넘어가고, 글자를 키우면 뒤의 알림이 잘렸다.
                 .fixedSize(horizontal: false, vertical: true)
@@ -129,7 +130,7 @@ struct DialAlertLine: View {
                 } else if let hint {
                     Text(hint)
                         .font(.body)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.primary.opacity(0.7))
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
                         .transition(.opacity)

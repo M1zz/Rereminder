@@ -1178,6 +1178,8 @@ struct TimerUnifiedView: View {
         // 혜택 변경 안내가 떠 있으면 양보한다 — 그 화면 뒤에서 질문이 쌓이면 둘 다 안 읽힌다.
         // 처음 한 번을 끝까지 마치기 전에는 묻지 않는다 — 지금은 타이머 하나만 볼 때다.
         guard !isShowingPlanChangeNotice, stage >= .everything else { return }
+        // 세션을 시작한 사람은 지금 대본을 읽고 있다 — 질문 창이 대본을 덮으면 안 된다. 다음 보통 타이머 때 묻는다.
+        guard screenVM.currentMode != .presentation else { return }
         #if DEBUG
         if ScreenshotScene.isActive { return }
         #endif

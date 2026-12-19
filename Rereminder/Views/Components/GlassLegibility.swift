@@ -7,19 +7,22 @@
 //  ② 불투명한 회색 카드(`systemGray6`) — 유리 위에 검은 판으로 뜨고 그 안의 회색 글자가 흐리다.
 //
 //  그래서 **글자에 쓰는 색**과 **카드 바탕**만 여기서 갈아 끼운다. 링·종·점처럼 채운 도형은 구간 색 그대로다.
-//  아이폰·아이패드·맥에서는 아무것도 바뀌지 않는다.
+//  아이폰·아이패드·맥에서는 밝은 화면의 글자만 같은 색조로 진해진다. 카드 바탕과 다크 모드는 그대로다.
 //
 
 import SwiftUI
 
 extension Color {
     /// 유리 위에 **글자·작은 심볼**로 쓸 때의 색. visionOS 에서는 흰색을 섞어 밝기를 올린다
-    /// (어느 구간인지는 색조로 남고, 읽히는 것은 밝기가 맡는다). 다른 기기에서는 그대로다.
+    /// (어느 구간인지는 색조로 남고, 읽히는 것은 밝기가 맡는다). 다른 기기에서는 밝은 화면에서만 진하게 한다.
     var onGlass: Color {
         #if os(visionOS)
         mix(with: .white, by: 0.6)
         #else
-        self
+        // 밝은 화면의 흰 바탕에서는 초록(2.2:1)이 흐려 접근성 검사에 걸린다. 검정을 섞어 4.5:1 을 넘긴다.
+        let tint = UIColor(self)
+        let deep = UIColor(mix(with: .black, by: 0.35, in: .device))
+        return Color(uiColor: UIColor { ($0.userInterfaceStyle == .dark ? tint : deep).resolvedColor(with: $0) })
         #endif
     }
 
