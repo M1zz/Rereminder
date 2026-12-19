@@ -777,18 +777,7 @@ struct NoticeSettingView: View {
                 // 같은 개발자가 만든 다른 앱 — 이 앱과 함께 쓰는 순간을 앱마다 한 줄로.
                 LeeoFamilySettingsRow<RereminderSpec>()
 
-                Button {
-                    shareApp()
-                } label: {
-                    HStack {
-                        Label("Share App", systemImage: "square.and.arrow.up")
-                        Spacer()
-                        Image(systemName: "chevron.forward")
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                    }
-                }
-                .foregroundStyle(.primary)
+                // 앱 소개는 위 '친구에게 소개하기'(ShareAppRow) 한 곳 — QR 카드와 App Clip 초대 주소가 함께 간다.
 
                 Button {
                     rateApp()
@@ -1116,35 +1105,6 @@ extension NoticeSettingView {
         components.path = RereminderSpec.developerEmail
         components.queryItems = [URLQueryItem(name: "subject", value: "\(AppName.display) \(version)")]
         return components.url
-    }
-
-    private func shareApp() {
-        guard let appURL = URL(string: "https://apps.apple.com/app/rereminder-smart-alarm/id6752551268") else { return }
-
-        let activityViewController = UIActivityViewController(
-            activityItems: [
-                String(localized: "share_app_message"),
-                appURL
-            ],
-            applicationActivities: nil
-        )
-
-        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-           let rootViewController = windowScene.windows.first?.rootViewController {
-            var topController = rootViewController
-            while let presentedViewController = topController.presentedViewController {
-                topController = presentedViewController
-            }
-
-            // iPad용 popover Settings
-            if let popoverController = activityViewController.popoverPresentationController {
-                popoverController.sourceView = topController.view
-                popoverController.sourceRect = CGRect(x: topController.view.bounds.midX, y: topController.view.bounds.midY, width: 0, height: 0)
-                popoverController.permittedArrowDirections = []
-            }
-
-            topController.present(activityViewController, animated: true)
-        }
     }
 
     private func rateApp() {
