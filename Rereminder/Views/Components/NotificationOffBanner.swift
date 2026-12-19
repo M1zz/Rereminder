@@ -59,6 +59,10 @@ struct NotificationOffBanner: View {
             RoundedRectangle(cornerRadius: 12, style: .continuous)
                 .fill(DSColor.negativeSoft.opacity(0.12))
         )
-        .onAppear { ActivityReporter.log("notification_off_banner_shown") }
+        .onAppear {
+            // 뒤에서 깨어난 실행도 화면을 만든다 — 사람이 본 것만 센다.
+            guard UIApplication.shared.applicationState != .background else { return }
+            ActivityReporter.log("notification_off_banner_shown")
+        }
     }
 }

@@ -23,14 +23,7 @@ struct ContentView: View {
                    let scene = UIApplication.shared.connectedScenes.first as? UIWindowScene {
                     scene.requestGeometryUpdate(.iOS(interfaceOrientations: .landscapeRight))
                 }
-                // 스크린샷 장면에서는 권한 창이 화면을 가린다.
-                if ScreenshotScene.isActive { return }
                 #endif
-                // 첫 실행의 그림 위에 시스템 창을 띄우지 않는다 — 그림이 끝난 뒤에 묻는다(`TimerUnifiedView`).
-                if !UserDefaults.standard.bool(forKey: "hasSeenOnboarding") { return }
-                // 맥에서 쓰는 법이 곧 뜨면 그 첫 장이 이유와 함께 묻는다(`MacWelcomeView`).
-                if MacWelcome.isDue { return }
-                Self.requestNotificationPermission()
             }
             #if targetEnvironment(macCatalyst)
             // macOS: 모니터는 한두 걸음 떨어져 있다 — 화면을 1.2배로 두고 보기 메뉴에서 고른다(`MacTextSize`).
@@ -40,6 +33,15 @@ struct ContentView: View {
             // 하한만 올린다 — 더 큰 글자를 고른 사람의 설정은 그대로 따른다.
             .dynamicTypeSize(DynamicTypeSize.xxLarge...)
             #endif
+    }
+
+    /// 앱을 열 때 묻는 알림 권한 — 물어도 되는 때에만. 사람이 화면을 볼 때 부른다(`TimerUnifiedView.greetPerson`).
+    static func requestNotificationPermissionIfReady() {
+        // 첫 실행의 그림 위에 시스템 창을 띄우지 않는다 — 그림이 끝난 뒤에 묻는다(`TimerUnifiedView`).
+        if !UserDefaults.standard.bool(forKey: "hasSeenOnboarding") { return }
+        // 맥에서 쓰는 법이 곧 뜨면 그 첫 장이 이유와 함께 묻는다(`MacWelcomeView`).
+        if MacWelcome.isDue { return }
+        requestNotificationPermission()
     }
 
     /// Sound/Vibration 알림 Request Permission

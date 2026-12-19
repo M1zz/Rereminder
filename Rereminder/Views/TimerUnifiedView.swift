@@ -128,6 +128,8 @@ struct TimerUnifiedView: View {
     // 창단 후원자에게 혜택 변경을 알리는 화면 — 최초 1회.
     // ⚠️ 그랜드파더링 안내보다 **우선한다** — 같은 말을 더 자세히 하므로, 둘 다 띄우면 겹친다.
     @State private var showFounderWelcome = false
+    /// 뒤에서 깨어나 화면만 만들어졌다 — 사람을 맞는 일(`greetPerson`)이 아직 남았다.
+    @State private var isGreetingPending = false
     /// 무료 기간의 문턱에 닿았다는 안내 (`FreeUse`). 한 번만 뜬다.
     @State private var showFreeUseReached = false
     /// 무료 기간에 저절로 저장된 설정을 지운다는 안내 (`AutoSavedSetups`). 문턱 뒤 한 번.
@@ -656,13 +658,6 @@ struct TimerUnifiedView: View {
             return finishSetupOnAppear()
         }
         #endif
-        // 콜드 런치에서는 scenePhase onChange 가 오지 않는다 — 여기서도 표시를 남긴다.
-        DevicePresence.beginHeartbeat()
-
-        // 사람이 실제로 화면을 본 순간 = 실행 1회 + 오늘의 활동(app_open).
-        // 콜드 런치는 scenePhase onChange가 안 오므로 여기서 남긴다(내부 쓰로틀로 중복 없음).
-        ActivityReporter.reportForegroundOpen()
-
         // 지난 예약은 치운다 — 남겨 두면 "예약이 있다"고 판단해 영영 다시 묻지 않는다.
         NextOccasionReminder.clearIfPassed()
 
@@ -672,6 +667,56 @@ struct TimerUnifiedView: View {
         FoundingSupporter.refreshFromCurrentState(isFreshInstall: BlankStart.isNewInstall)
         Task { await FoundingSupporter.refreshFromStoreKit() }
 
+        // 개편 전부터 무료로 쓰던 사람 — 흔적은 창이 닫히기 **전** 상태까지 봐야 한다.
+        // ⚠️ 이 판정과 창 닫기는 `seedTemplatesIfNeeded` 보다 **앞에** 있어야 한다. 시드가 먼저 심기면
+        //    새로 설치한 사람의 시드가 "창보다 먼저 만든 템플릿"이 되어 신규 사용자 전원이 이 안내를 본다.
+        LegacyFreeNotice.refresh(context: context, windowJustClosed: windowWasOpen)
+
+        screenVM.attachContext(context)
+        screenVM.seedTemplatesIfNeeded()
+        screenVM.timerVM.showToast = { toast.show(Toast($0)) }
+        screenVM.showToast = { toast.show(Toast($0)) }
+        screenVM.onTemplateSaved = { templatesLessonPending = true }
+        screenVM.timerVM.appStateManager = appStateManager
+        // ⚠️ 콜드 런치에서는 scenePhase onChange 가 오지 않아 권한 상태가 `.notDetermined` 로
+        //    남는다 — 그러면 시작 전 알림 권한 경고가 영영 뜨지 않는다. 여기서도 읽어 둔다.
+        appStateManager.checkNotificationPermission()
+        screenVM.timerVM.modelContext = context
+        screenVM.initialConfiguration()
+        // 세이프 모드(직전 실행이 연달아 죽었다): 저장된 상태를 되살리지 않고 빈 다이얼로 연다.
+        // 원인이 그 상태일 수 있다 — 또 읽으면 영영 못 연다. 무슨 일인지는 한 줄로 알린다.
+        if RereminderApp.isSafeLaunch {
+            toast.show(Toast(String(localized: "The app closed unexpectedly last time, so it opened with a fresh dial.")))
+        } else {
+            screenVM.restoreTimerIfNeeded()
+            // 다이나믹 아일랜드에서 눌러 둔 명령을 먼저 적용하고, 남은 활동이 있으면 치운다
+            screenVM.applyPendingLiveActivityCommand()
+            // 실행 중 타이머가 없으면 마지막 사용 설정을 다이얼에 복원
+            screenVM.restoreLastUsedConfigIfNeeded()
+        }
+
+        // 여기까지는 기기가 하는 일이라 화면이 없어도 한다(알림 예약 · 잠금화면 정지가 이 상태를 쓴다).
+        // 여기부터는 **사람이 보는 일**이다. 맥에서 건 타이머 · iCloud 변경 · 업데이트가 앱을 뒤에서 깨워도 SwiftUI 는
+        // 화면을 만들고 이 함수를 부른다. 2026.50.1 에서 그 실행까지 세어, 하루 10곳이던 "연 설치"가 229곳이 됐다.
+        if UIApplication.shared.applicationState == .background {
+            isGreetingPending = true
+        } else {
+            greetPerson()
+        }
+        finishSetupOnAppear()
+    }
+
+    /// 사람이 화면을 보는 순간에만 하는 일 — 연 것으로 세고, 안내를 고른다. 실행당 한 번.
+    /// 뒤에서 깨어난 실행이면 앞으로 나올 때 부른다(`handleScenePhase`).
+    private func greetPerson() {
+        isGreetingPending = false
+        // 콜드 런치에서는 scenePhase onChange 가 오지 않는다 — 여기서도 표시를 남긴다.
+        DevicePresence.beginHeartbeat()
+
+        // 사람이 실제로 화면을 본 순간 = 실행 1회 + 오늘의 활동(app_open).
+        // 콜드 런치는 scenePhase onChange가 안 오므로 여기서 남긴다(내부 쓰로틀로 중복 없음).
+        ActivityReporter.reportForegroundOpen()
+
         // 혜택 변경 안내 (최초 1회). 그랜드파더링 안내와 **같은 말을 더 자세히** 하므로,
         // 이게 뜨는 차례면 그쪽은 본 것으로 처리해 두 번 뜨지 않게 한다.
         if FoundingSupporter.shouldAnnounce {
@@ -680,10 +725,6 @@ struct TimerUnifiedView: View {
             AnalyticsManager.log(.founderWelcomeShown)
         }
 
-        // 개편 전부터 무료로 쓰던 사람 — 흔적은 창이 닫히기 **전** 상태까지 봐야 한다.
-        // ⚠️ 이 판정과 창 닫기는 `seedTemplatesIfNeeded` 보다 **앞에** 있어야 한다. 시드가 먼저 심기면
-        //    새로 설치한 사람의 시드가 "창보다 먼저 만든 템플릿"이 되어 신규 사용자 전원이 이 안내를 본다.
-        LegacyFreeNotice.refresh(context: context, windowJustClosed: windowWasOpen)
         if !showFounderWelcome, FreeUse.shouldAnnounce(isPaid: StoreManager.canRememberSetup) {
             FreeUse.markAnnounced()
             showFreeUseReached = true
@@ -722,34 +763,15 @@ struct TimerUnifiedView: View {
             showGrandfatherThanks = true
         }
 
-        screenVM.attachContext(context)
-        screenVM.seedTemplatesIfNeeded()
         // 템플릿을 읽어야 하므로 저장소를 붙인 뒤에 판정한다. 다른 안내가 뜨는 차례면 다음 실행에 온다.
         if !isShowingPlanChangeNotice, !showWhatsNew, !showMacWelcome, !showFeedbackNudge, !showGrandfatherThanks {
             offerAutoSavedCleanupIfDue()
         }
-        screenVM.timerVM.showToast = { toast.show(Toast($0)) }
-        screenVM.showToast = { toast.show(Toast($0)) }
-        screenVM.onTemplateSaved = { templatesLessonPending = true }
-        screenVM.timerVM.appStateManager = appStateManager
-        // ⚠️ 콜드 런치에서는 scenePhase onChange 가 오지 않아 권한 상태가 `.notDetermined` 로
-        //    남는다 — 그러면 시작 전 알림 권한 경고가 영영 뜨지 않는다. 여기서도 읽어 둔다.
-        appStateManager.checkNotificationPermission()
-        screenVM.timerVM.modelContext = context
-        screenVM.initialConfiguration()
-        // 세이프 모드(직전 실행이 연달아 죽었다): 저장된 상태를 되살리지 않고 빈 다이얼로 연다.
-        // 원인이 그 상태일 수 있다 — 또 읽으면 영영 못 연다. 무슨 일인지는 한 줄로 알린다.
-        if RereminderApp.isSafeLaunch {
-            toast.show(Toast(String(localized: "The app closed unexpectedly last time, so it opened with a fresh dial.")))
-            return finishSetupOnAppear()
-        }
-        screenVM.restoreTimerIfNeeded()
-        // 다이나믹 아일랜드에서 눌러 둔 명령을 먼저 적용하고, 남은 활동이 있으면 치운다
-        screenVM.applyPendingLiveActivityCommand()
-        // 실행 중 타이머가 없으면 마지막 사용 설정을 다이얼에 복원
-        screenVM.restoreLastUsedConfigIfNeeded()
+        ContentView.requestNotificationPermissionIfReady()
+        // 세이프 모드에서는 저장된 상태를 되살리지 않았으니 그 상태로 하는 제안도 없다.
+        guard !RereminderApp.isSafeLaunch else { return }
         // 예약해 둔 자리의 전날이면 그 설정이 오늘의 주인공이다 — 다른 제안은 모두 건너뛴다.
-        guard !prepareOccasionEveIfDue() else { return finishSetupOnAppear() }
+        guard !prepareOccasionEveIfDue() else { return }
         // 복원된 그 설정이 여러 날 반복된 것이면 저장을 먼저 제안한다(복원 **뒤에** 판단해야 한다).
         // ⚠️ 셋 중 **하나만** 띄운다 — 앱을 열자마자 두 번 물으면 둘 다 안 읽힌다.
         //    (시간대 제안 → 저장 제안 → 무료 사용자의 "지난번엔 이랬어요" 한 줄)
@@ -757,7 +779,6 @@ struct TimerUnifiedView: View {
             showRememberRecallIfDue()
         }
         armReentryWatch()
-        finishSetupOnAppear()
     }
 
     /// 첫 실행을 끝냈다. 해 보기에서 고른 자리를 진짜 다이얼에 올리고, 알림 권한은 여기서 묻는다.
@@ -885,6 +906,7 @@ struct TimerUnifiedView: View {
 
     private func handleScenePhase(_: ScenePhase, _ newPhase: ScenePhase) {
         appStateManager.updateState(newPhase)
+        if newPhase == .active, isGreetingPending { greetPerson() }
         // 다른 기기(맥)에서 "이 기기 켜져 있어요"를 볼 수 있게 표시를 남긴다.
         // 앞에 있는 동안만 — 뒤로 가면 멈춰야 "연결됨"이 거짓말이 되지 않는다.
         if newPhase == .active {

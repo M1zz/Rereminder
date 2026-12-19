@@ -20,6 +20,7 @@
 import Foundation
 import CloudKit
 import LeeoKit
+import UIKit
 
 enum ActivityReporter {
     private static var reporter: LeeoUsageReporter { LeeoUsageReporter(spec: RereminderSpec.self) }
@@ -60,6 +61,8 @@ enum ActivityReporter {
     /// 사람이 앱을 실제로 앞으로 가져온 순간 — 콜드 런치와 백그라운드 복귀 양쪽에서 불린다.
     @MainActor
     static func reportForegroundOpen() {
+        // 부르는 쪽이 놓쳐도 뒤에서 깨어난 실행은 세지 않는다.
+        guard UIApplication.shared.applicationState != .background else { return }
         // 실행 횟수는 프로세스당 1회만 — 복귀할 때마다 세면 만족도 게이트가 앞당겨진다.
         if !didRegisterLaunch {
             didRegisterLaunch = true
