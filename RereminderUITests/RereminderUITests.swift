@@ -270,4 +270,35 @@ final class RereminderUITests: XCTestCase {
         // 말풍선이 떠 있는 동안 뒤의 버튼은 계층에서 빠질 수 있어, 아래 막대 높이를 화면 끝에서 잰다.
         XCTAssertLessThanOrEqual(title.frame.maxY, app.frame.maxY - 76, "말풍선이 아래 막대 밑으로 내려갔다")
     }
+
+    /// 타이머를 돌리는 동안에는 안내 말풍선이 뜨지 않는다.
+    /// 세 번째로 시작하는 순간 "이 설정을 저장하세요"가 떠서, 끝났을 때의 확인 버튼을 덮고 첫 탭을 삼켰다.
+    func testNoTipWhileTimerRuns() throws {
+        app.terminate()
+        app.launchArguments = ["-dev.showTip", "none",   // 말풍선 기록만 비운다
+                               "-hasSeenOnboarding", "YES",
+                               "-blankStart.isNewInstall", "<false/>",
+                               "-blankStart.completions", "99",
+                               "-blankStart.complexityAsked", "YES",
+                               "-AppleLanguages", "(en)",
+                               "-AppleLocale", "en_US"]
+        app.launch()
+        let start = app.buttons["Start Timer"], stop = app.buttons["Cancel Timer"]
+        let tip = app.staticTexts["Save this setup"]
+        for round in 1...3 {
+            XCTAssertTrue(start.waitForExistence(timeout: 10), "\(round)번째 시작 버튼이 없다")
+            start.tap()
+            XCTAssertTrue(app.buttons["Pause Timer"].waitForExistence(timeout: 5), "\(round)번째 타이머가 돌지 않는다")
+            let question = app.alerts.firstMatch
+            if question.waitForExistence(timeout: 1.5) { question.buttons.element(boundBy: 0).tap() }
+            if round == 3 { XCTAssertFalse(tip.waitForExistence(timeout: 6), "도는 중에 말풍선이 화면을 덮는다") }
+            // 버튼은 4초 뒤 물러난다 — 화면을 눌러 꺼낸 뒤 멈춘다.
+            for _ in 0..<4 where !start.exists {
+                if stop.exists && stop.isHittable { stop.tap() }
+                else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap() }
+                _ = start.waitForExistence(timeout: 2)
+            }
+        }
+        XCTAssertFalse(tip.waitForExistence(timeout: 3), "멈추자마자 말풍선이 첫 탭을 가로막는다")
+    }
 }

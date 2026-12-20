@@ -108,7 +108,12 @@ struct TimerUnifiedView: View {
     #endif
     @State private var activeLesson: FeatureLesson?
     /// 다 드러나기 전이나 수업 중에는 말풍선을 띄우지 않는다.
-    private var tipsAllowed: Bool { hasSettledLaunch && activeLesson == nil && stage >= .everything }
+    /// ⚠️ 타이머를 한 번이라도 돌린 뒤에도 띄우지 않는다(다음에 앱을 열 때 뜬다). 도는 중에 뜨면
+    ///    끝났을 때의 확인 버튼을 덮고 첫 탭을 삼킨다(실제로 그랬다).
+    private var tipsAllowed: Bool {
+        hasSettledLaunch && screenVM.state == .idle && !hasRunTimer && activeLesson == nil && stage >= .everything
+    }
+    @State private var hasRunTimer = false
     /// 첫 화면이 그려졌는가. 팁은 그 뒤에 붙인다 — 붙이는 순간 TipKit 이 규칙을 평가하는데(24ms),
     /// 그게 첫 프레임 앞에 있으면 앱이 그만큼 늦게 뜬다. 켜자마자 말풍선이 화면을 덮지도 않는다.
     @State private var hasSettledLaunch = false
@@ -482,6 +487,7 @@ struct TimerUnifiedView: View {
             }
             #endif
             .onChange(of: screenVM.state) { oldState, newState in
+                if newState != .idle { hasRunTimer = true }
                 handleStateChange(oldState, newState)
             }
             .onChange(of: dialFingerprint) { _, _ in
