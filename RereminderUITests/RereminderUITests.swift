@@ -253,4 +253,21 @@ final class RereminderUITests: XCTestCase {
     private func pause(_ seconds: TimeInterval) {
         Thread.sleep(forTimeInterval: seconds)
     }
+
+    /// 설정 버튼의 안내 말풍선은 **위로** 떠야 한다. 아래로 띄우면 화면 밖에 걸려 읽을 수 없고 첫 탭만 삼킨다.
+    func testSettingsTipStaysOnScreen() throws {
+        app.terminate()
+        app.launchArguments = ["-dev.showTip", "multiDevice",
+                               "-hasSeenOnboarding", "YES",
+                               "-blankStart.completions", "99",
+                               "-blankStart.complexityAsked", "YES",
+                               "-AppleLanguages", "(en)",
+                               "-AppleLocale", "en_US"]
+        app.launch()
+        let title = app.staticTexts["Use it everywhere"].firstMatch
+        XCTAssertTrue(title.waitForExistence(timeout: 15), "말풍선이 뜨지 않는다")
+        Thread.sleep(forTimeInterval: 1)   // 올라오는 움직임이 끝난 자리를 본다
+        // 말풍선이 떠 있는 동안 뒤의 버튼은 계층에서 빠질 수 있어, 아래 막대 높이를 화면 끝에서 잰다.
+        XCTAssertLessThanOrEqual(title.frame.maxY, app.frame.maxY - 76, "말풍선이 아래 막대 밑으로 내려갔다")
+    }
 }

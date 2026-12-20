@@ -34,6 +34,7 @@ struct MultiDeviceTip: Tip {
 
 /// popoverTip은 iOS 17+ 전용이라 가용성 가드를 한 곳에 모은 모디파이어.
 /// 하위 버전에서는 아무 것도 붙이지 않는다.
+/// ⚠️ 셋 다 화면 맨 아래 막대에 붙는다 — `arrowEdge: .bottom`(위로 뜸)이어야 한다. `.top` 이면 화면 밖에 걸려 첫 탭만 삼킨다.
 private struct SaveTemplateTipAnchor: ViewModifier {
     var isAllowed = true
 
@@ -53,7 +54,7 @@ private struct PresentationModeTipAnchor: ViewModifier {
 
     func body(content: Content) -> some View {
         if #available(iOS 17.0, *) {
-            content.popoverTip(isAllowed ? PresentationModeTip() : nil, arrowEdge: .top)
+            content.popoverTip(isAllowed ? PresentationModeTip() : nil, arrowEdge: .bottom)
         } else {
             content
         }
@@ -65,7 +66,7 @@ private struct MultiDeviceTipAnchor: ViewModifier {
 
     func body(content: Content) -> some View {
         if #available(iOS 17.0, *) {
-            content.popoverTip(isAllowed ? MultiDeviceTip() : nil, arrowEdge: .top)
+            content.popoverTip(isAllowed ? MultiDeviceTip() : nil, arrowEdge: .bottom)
         } else {
             content
         }

@@ -101,10 +101,18 @@ struct RereminderApp: App {
 
         // TipKit (iOS 17+)
         if #available(iOS 17.0, *) {
+            #if DEBUG
+            // 시험에서 하나만 띄울 때는 예전에 ✕ 로 닫은 기록을 비운다(configure 앞에서만 된다).
+            if UserDefaults.standard.string(forKey: "dev.showTip") != nil { try? Tips.resetDatastore() }
+            #endif
             try? Tips.configure()
             #if DEBUG
             // 스크린샷 장면에 팁 풍선이 끼지 않게.
             if ScreenshotScene.isActive { Tips.hideAllTipsForTesting() }
+            // 말풍선이 화면 안에 뜨는지 보는 시험용. 조건(타이머 두 번 완주 등)을 건너뛰고 하나만 띄운다.
+            if UserDefaults.standard.string(forKey: "dev.showTip") == "multiDevice" {
+                Tips.showTipsForTesting([MultiDeviceTip.self])
+            }
             #endif
         }
 
