@@ -11,6 +11,7 @@ final class QAButtonsTests: QABase {
         try super.setUpWithError()
         launch()
         stopIfRunning()
+        ensureSessionOff()
     }
 
     private var atSettings: Bool { app.navigationBars["Settings"].exists && app.buttons["Notification Settings"].exists || app.navigationBars["Settings"].exists && app.buttons["More"].exists || app.navigationBars["Settings"].exists }
@@ -22,11 +23,17 @@ final class QAButtonsTests: QABase {
     /// 들어간 화면에서 설정으로 돌아온다. 돌아온 길을 돌려준다(없으면 nil = 막다른 화면).
     private func comeBack(from key: String) -> String? {
         let settingsRow = row(key)
-        func back() -> Bool { app.navigationBars["Settings"].exists && settingsRow.exists }
+        // 시트는 설정 위에 떠서 뒤의 줄이 계층에는 남는다 — 눌릴 수 있어야 돌아온 것이다
+        func back() -> Bool { app.navigationBars["Settings"].exists && settingsRow.exists && settingsRow.isHittable }
         if back() { return "제자리" }
         for label in ["Close", "Done", "Cancel", "xmark", "Not now", "Later", "Skip"] {
-            let b = app.buttons[label].firstMatch
-            if b.exists && b.isHittable { b.tap(); sleep(1); if back() { return label } }
+            // 첫 안내 다시 보기는 그림 → 해 보기 두 장이라 건너뛰기를 두 번 눌러야 닫힌다
+            for _ in 0..<3 {
+                let b = app.buttons[label].firstMatch
+                guard b.exists && b.isHittable else { break }
+                b.tap(); sleep(1.2)
+                if back() { return label }
+            }
         }
         let navBack = app.navigationBars.buttons.element(boundBy: 0)
         if navBack.exists && navBack.isHittable { navBack.tap(); sleep(1); if back() { return "뒤로" } }
@@ -42,7 +49,7 @@ final class QAButtonsTests: QABase {
         let rows = ["Rereminder Pro", "Support the Developer", "Send a Gift", "inviteFriend",
                     "Notification Settings", "Theme", "Timer History", "My Devices",
                     "How to Use This App", "Having a problem?", "Send Feedback", "Siri & Shortcuts",
-                    "Backup & Restore", "More", "Watch the intro again"]
+                    "Backup & Restore", "Where My Data Lives", "More", "Watch the intro again"]
         let list = app.collectionViews.firstMatch
         for key in rows {
             let r = row(key)

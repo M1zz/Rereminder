@@ -57,19 +57,33 @@ final class QALocaleTests: QABase {
         launch(lang: lang, locale: locale)
         let stop = app.buttons["stop.fill"]
         if stop.exists { stop.tap(); sleep(1) }
+        ensureSessionOff()   // 앞 시험이 세션 모드를 켜 둔 채로 끝났어도 같은 화면에서 시작한다
         XCTAssertTrue(startButton.waitForExistence(timeout: 10), "[\(lang)] 첫 화면에 시작 버튼이 없다")
         check("main")
 
         timeButtonAnyLang.tap(); sleep(1.5)
         check("time-sheet")
-        let tabs = app.navigationBars.firstMatch.buttons
-        if tabs.count >= 2 { tabs.element(boundBy: 1).tap(); sleep(1); check("intervals") }
+        // 시트 머리의 두 칸 고르기(총 시간 | 구간 목록)에서 둘째 칸
+        let second = app.segmentedControls.firstMatch.buttons.element(boundBy: 1)
+        if second.waitForExistence(timeout: 3) {
+            second.tap(); sleep(1.2)
+            if !second.isSelected { second.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap(); sleep(1.2) }
+            XCTAssertTrue(second.isSelected, "[\(lang)] 시간 시트의 둘째 칸(구간 목록)이 골라지지 않는다")
+            check("intervals")
+        } else {
+            XCTFail("[\(lang)] 시간 시트가 열리지 않았다")
+        }
         let navButtons = app.navigationBars.firstMatch.buttons
-        navButtons.element(boundBy: navButtons.count - 1).tap(); sleep(1)   // 취소
+        if navButtons.count > 0 { navButtons.element(boundBy: navButtons.count - 1).tap() }   // 취소
+        sleep(2)
 
-        savedButton.tap(); sleep(1.5)
+        // 첫 화면에는 내비게이션 막대가 없고 저장한 설정 시트에는 있다(시트 손잡이 이름은 언어마다 달라 쓰지 않는다)
+        let savedBar = app.navigationBars.firstMatch
+        if !savedBar.exists { savedButton.tap() }
+        XCTAssertTrue(savedBar.waitForExistence(timeout: 5), "[\(lang)] 저장한 설정 시트가 열리지 않는다")
         check("saved")
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1)).tap(); sleep(1)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1)).tap(); sleep(1.5)
+        if savedBar.exists { app.swipeDown(velocity: .fast); sleep(1) }
 
         sessionToggle.tap(); sleep(1.5)
         check("session")
@@ -77,49 +91,66 @@ final class QALocaleTests: QABase {
 
         startButton.tap(); sleep(2)
         check("running")
-        for _ in 0..<3 where !startButton.exists {
+        answerDeviceQuestion()
+        // 도는 동안 버튼은 4초 뒤 물러나고, 물러난 동안에는 정지 버튼의 식별자가 없다 — 화면을 눌러 꺼낸 뒤 누른다
+        for _ in 0..<5 where !startButton.exists {
             let s = app.buttons["stop.fill"]
-            if s.exists { s.tap() }
-            sleep(1.5)
+            if s.waitForExistence(timeout: 1.5), s.isHittable { s.tap() }
+            else { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap() }
+            sleep(1.2)
         }
         XCTAssertTrue(startButton.waitForExistence(timeout: 5), "[\(lang)] 정지한 뒤 시작 버튼이 돌아오지 않는다")
 
         settingsButton.tap(); sleep(1.5)
         check("settings-1")
-        // 알림 설정 줄 = 소리|진동 두 칸(같은 높이의 버튼 한 쌍) 바로 다음 버튼
-        let buttons = app.collectionViews.firstMatch.buttons.allElementsBoundByIndex
+        // 설정 첫 화면의 표식(언어와 무관): 친구에게 소개하기 줄
+        let marker = app.buttons["inviteFriend"]
+        XCTAssertTrue(marker.waitForExistence(timeout: 5), "[\(lang)] 설정 화면이 열리지 않는다")
+        func backToSettings() {
+            for _ in 0..<3 where !(marker.exists && marker.isHittable) {
+                let back = app.navigationBars.buttons["BackButton"]
+                if back.exists && back.isHittable { back.tap() } else { app.swipeDown(velocity: .fast) }
+                sleep(1)
+            }
+        }
+        let list = app.collectionViews.firstMatch
+        // 알림 설정 줄 = 첫 번째 두 칸 고르기(소리|진동) 바로 아래의 넓은 줄
+        let seg = app.segmentedControls.firstMatch
         var target: XCUIElement?
-        if buttons.count > 2 {
-            for i in 0..<(buttons.count - 2) where buttons[i].frame.height < 40
-                && abs(buttons[i].frame.minY - buttons[i + 1].frame.minY) < 1 {
-                target = buttons[i + 2]; break
+        if seg.exists {
+            let floor = seg.frame.maxY
+            for b in list.buttons.allElementsBoundByIndex where b.frame.width > 300 && b.frame.minY >= floor - 1 {
+                if target == nil || b.frame.minY < target!.frame.minY { target = b }
             }
         }
         if let t = target, t.isHittable {
             t.tap(); sleep(1.5)
-            check("alerts-page-1")
-            app.swipeUp(); check("alerts-page-2")
-            app.swipeUp(); check("alerts-page-3")
-            app.navigationBars.buttons.element(boundBy: 0).tap(); sleep(1)
+            if marker.exists && marker.isHittable {
+                shot("l10n-\(lang)-alerts-row-no-move")
+                XCTFail("[\(lang)] 알림 설정 줄을 눌렀는데 화면이 넘어가지 않는다")
+            } else {
+                check("alerts-page-1")
+                app.swipeUp(); check("alerts-page-2")
+                app.swipeUp(); check("alerts-page-3")
+                backToSettings()
+            }
         } else {
             XCTFail("[\(lang)] 알림 설정 줄을 자리로 찾지 못했다(시험 쪽 한계)")
         }
         // 요금제 줄 = 목록의 첫 버튼
-        let first = app.collectionViews.firstMatch.buttons.element(boundBy: 0)
-        if first.isHittable {
+        let first = list.buttons.element(boundBy: 0)
+        if first.exists && first.isHittable {
             first.tap(); sleep(2)
             check("plan-1")
             app.swipeUp(); check("plan-2")
-            let back = app.navigationBars.buttons.element(boundBy: 0)
-            if back.exists && back.isHittable { back.tap() } else { app.swipeDown(velocity: .fast) }
-            sleep(1)
+            backToSettings()
         }
-        let list = app.collectionViews.firstMatch
-        guard list.waitForExistence(timeout: 3) else {
+        if !(marker.exists && marker.isHittable) {
             shot("l10n-\(lang)-after-plan"); dump("after-plan-\(lang)")
             XCTFail("[\(lang)] 요금제 화면에서 설정으로 돌아오지 못했다"); return
         }
         list.swipeUp(); check("settings-2")
         list.swipeUp(); check("settings-3")
+        // 맨 아래 쪽의 '더 보기'(마지막에서 가까운 넓은 줄)는 문구 없이 가릴 수 없어 여기서 멈춘다
     }
 }

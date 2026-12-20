@@ -10,6 +10,7 @@ final class QAPersistenceTests: QABase {
         try super.setUpWithError()
         launch()
         stopIfRunning()
+        resetToDefault()
     }
 
     private func relaunch() {
@@ -46,48 +47,51 @@ final class QAPersistenceTests: QABase {
         app.buttons.matching(NSPredicate(format: "label MATCHES %@", ".*\(minutes).min.*")).firstMatch
     }
 
+    /// 저장한 줄을 길게 눌러 지운다(목록에서 찾은 뒤에 부른다).
+    private func deleteRow(_ row: XCUIElement) {
+        row.press(forDuration: 1.2); sleep(1)
+        let delete = app.buttons["Delete"]
+        if !delete.waitForExistence(timeout: 3) { shot("persist-template-delete-way"); dump("template-delete-way") }
+        XCTAssertTrue(delete.exists, "저장한 설정을 길게 눌렀는데 지우기가 없다")
+        delete.tap(); sleep(1)
+        let confirm = app.buttons["Delete"]
+        if confirm.exists && confirm.isHittable { confirm.tap(); sleep(1) }
+    }
+
     /// 지금 설정을 저장하면 목록에 생기고, 껐다 켜도 남고, 누르면 다이얼에 올라오고, 지우면 다시 켜도 없다.
     func testTemplateSaveLoadDeleteSurvivesRelaunch() {
+        // 앞 실행이 남긴 13분 줄이 있으면 먼저 지운다(같은 설정이 이미 있으면 저장 줄이 서지 않는다)
+        for _ in 0..<4 {
+            guard findInSaved(templateRow(13)) else { break }
+            deleteRow(templateRow(13))
+            closeSaved()
+        }
+        closeSaved()
         setTotal(minutes: 13)
         savedButton.tap()
         let save = app.buttons["Save the current settings as a template"]
-        if save.waitForExistence(timeout: 3) {
-            save.tap(); sleep(2)
-            if !app.navigationBars["Saved setups"].exists { savedButton.tap() }
-        }
-        if !templateRow(13).waitForExistence(timeout: 5) { shot("persist-template-missing"); dump("template-list") }
+        if !save.waitForExistence(timeout: 5) { shot("persist-no-save-row"); dump("no-save-row") }
+        XCTAssertTrue(save.exists, "13분으로 바꿨는데 저장한 설정 시트에 지금 설정을 저장하는 줄이 없다")
+        save.tap(); sleep(2)
+        if !findInSaved(templateRow(13)) { shot("persist-template-missing"); dump("template-list") }
         XCTAssertTrue(templateRow(13).exists, "13분 설정을 저장했는데 목록에 없다")
         shot("persist-template-saved")
         relaunch()
         setTotal(minutes: 10)
-        savedButton.tap()
-        XCTAssertTrue(templateRow(13).waitForExistence(timeout: 5), "저장한 설정이 껐다 켠 목록에 없다")
+        XCTAssertTrue(findInSaved(templateRow(13)), "저장한 설정이 껐다 켠 목록에 없다")
         templateRow(13).tap()
         sleep(2)
-        if app.navigationBars["Saved setups"].exists { app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1)).tap(); sleep(1) }
+        closeSaved()
         stopIfRunning()
         XCTAssertEqual(mainSeconds(), 13 * 60, "저장한 설정을 눌렀는데 다이얼에 올라오지 않는다")
 
-        // 지우기 — 길을 모른다: 왼쪽으로 밀기, 안 되면 길게 누르기
-        savedButton.tap()
-        XCTAssertTrue(templateRow(13).waitForExistence(timeout: 5))
-        templateRow(13).swipeLeft(); sleep(1)
-        var delete = app.buttons["Delete"]
-        if !delete.exists {
-            templateRow(13).press(forDuration: 1.2); sleep(1)
-            delete = app.buttons["Delete"]
-        }
-        shot("persist-template-delete-way")
-        if !delete.exists { dump("template-delete-way") }
-        XCTAssertTrue(delete.exists, "저장한 설정을 지우는 길을 찾지 못했다(밀기 · 길게 누르기)")
-        delete.tap(); sleep(1)
-        let confirm = app.buttons["Delete"]
-        if confirm.exists && confirm.isHittable { confirm.tap(); sleep(1) }
-        XCTAssertFalse(templateRow(13).exists, "지웠는데 목록에 남아 있다")
+        XCTAssertTrue(findInSaved(templateRow(13)))
+        deleteRow(templateRow(13))
+        closeSaved()
+        XCTAssertFalse(findInSaved(templateRow(13)), "지웠는데 목록에 남아 있다")
         relaunch()
-        savedButton.tap(); sleep(1.5)
-        XCTAssertFalse(templateRow(13).exists, "지운 설정이 껐다 켜니 되살아났다")
-        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1)).tap()
+        XCTAssertFalse(findInSaved(templateRow(13)), "지운 설정이 껐다 켜니 되살아났다")
+        closeSaved()
         setTotal(minutes: 10)
     }
 
@@ -106,21 +110,7 @@ final class QAPersistenceTests: QABase {
         let again = app.textFields.firstMatch
         XCTAssertTrue(again.waitForExistence(timeout: 5))
         let kept = again.value as? String
-        // 뒷정리: 이름과 대본을 비운다
-        again.tap(); sleep(0.5)
-        app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 24))
-        endNameEditing()
-        let script = app.buttons["Edit script"].exists ? app.buttons["Edit script"] : app.buttons["Script"]
-        if script.exists {
-            script.firstMatch.tap()
-            let editor = app.textViews.firstMatch
-            if editor.waitForExistence(timeout: 3) {
-                editor.tap()
-                app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 40))
-                app.buttons["Done"].firstMatch.tap(); sleep(1)
-            }
-        }
-        endNameEditing()
+        clearSessionTexts()   // 뒷정리: 이름과 대본을 비운다
         if sessionToggle.isSelected { sessionToggle.tap() }
         XCTAssertEqual(kept, "QAKeep", "구간 이름을 적고 껐다 켰는데 남지 않았다")
     }

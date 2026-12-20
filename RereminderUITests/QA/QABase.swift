@@ -46,6 +46,24 @@ class QABase: XCTestCase {
             }
             if startButton.exists { break }
         }
+        closeTip()
+    }
+
+    /// 안내 말풍선(팁)은 화면이 뜨고 조금 뒤에 나온다. 떠 있으면 다음 탭 하나가 말풍선을 닫는 데 쓰이므로 먼저 닫는다.
+    func closeTip() {
+        let tip = app.buttons["xmark.circle.fill"]
+        guard tip.waitForExistence(timeout: 3) else { return }
+        tip.tap(); sleep(0.8)
+        // 말풍선이 화면 아래로 밀려 ✕ 가 눌리지 않을 때가 있다 — 그러면 빈 곳을 눌러 닫는다
+        for _ in 0..<2 where tip.exists {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.08)).tap(); sleep(0.8)
+        }
+    }
+
+    /// 타이머가 돌기 시작할 때 뜨는 기기 질문(워치 · 맥 있으세요?)에 첫 버튼(없어요)으로 답한다. 언어와 무관.
+    func answerDeviceQuestion() {
+        let alert = app.alerts.firstMatch
+        if alert.waitForExistence(timeout: 1.5) { alert.buttons.element(boundBy: 0).tap(); sleep(0.8) }
     }
 
     // MARK: 화면 요소 (언어와 무관한 것은 식별자로)
@@ -134,4 +152,88 @@ class QABase: XCTestCase {
     }
 
     func sleep(_ s: TimeInterval) { Thread.sleep(forTimeInterval: s) }
+
+    // MARK: 격리 — 앞 시험(또는 지난 실행)이 남긴 상태에 기대지 않는다
+
+    /// 세션 모드가 켜진 채로 남아 있으면 끈다(언어와 무관).
+    func ensureSessionOff() {
+        guard sessionToggle.waitForExistence(timeout: 5) else { return }
+        if sessionToggle.isSelected { sessionToggle.tap(); sleep(1.5) }
+    }
+
+    private var savedBar: XCUIElement { app.navigationBars["Saved setups"] }
+
+    /// 저장한 설정 시트를 열고 끝까지 편다(영어).
+    func openSaved() {
+        if !savedBar.exists { savedButton.tap() }
+        XCTAssertTrue(savedBar.waitForExistence(timeout: 5), "저장한 설정 시트가 열리지 않는다")
+        let grabber = app.buttons["Sheet Grabber"]
+        if grabber.exists, (grabber.value as? String) != "Expanded" {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+                .press(forDuration: 0.3, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15)))
+            sleep(1)
+        }
+    }
+
+    func scrollSaved() {
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75))
+            .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.40)))
+        sleep(0.8)
+    }
+
+    func closeSaved() {
+        for _ in 0..<3 where savedBar.exists {
+            savedBar.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                .press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.99)))
+            sleep(1.2)
+        }
+    }
+
+    /// 목록은 화면에 보이는 줄만 만든다 — 아래로 넘기며 찾는다. 찾으면 눌릴 수 있는 자리에 있다.
+    func findInSaved(_ element: XCUIElement, swipes: Int = 8) -> Bool {
+        openSaved()
+        for _ in 0..<swipes {
+            if element.exists && element.isHittable { return true }
+            scrollSaved()
+        }
+        return element.exists && element.isHittable
+    }
+
+    /// 다이얼을 처음 설정(10분, 3분 · 1분 전)으로 돌린다(영어). 저장한 설정 시트 맨 아래의 초기화 줄을 쓴다.
+    func resetToDefault() {
+        ensureSessionOff()
+        if mainSeconds() == 600, alertLine.exists, plain(alertLine.label) == "Alerts you 3 min, 1 min before the end" { return }
+        let reset = app.buttons["Reset the timer to the default setup"]
+        if findInSaved(reset) { reset.tap(); sleep(1) }
+        closeSaved()
+    }
+
+    /// 세션 모드에서 시험이 적은 1구간 이름 · 대본을 비운다(영어, 세션 모드가 켜진 채로 부른다).
+    func clearSessionTexts() {
+        let name = app.textFields.firstMatch
+        guard name.waitForExistence(timeout: 3) else { return }
+        name.tap(); sleep(0.5)
+        app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 24))
+        endNameEditing()
+        let script = app.buttons["Script"].firstMatch
+        if script.exists {
+            script.tap()
+            let editor = app.textViews.firstMatch
+            if editor.waitForExistence(timeout: 3) {
+                editor.tap()
+                app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 40))
+                app.buttons["Done"].firstMatch.tap(); sleep(1)
+            }
+        }
+        endNameEditing()
+    }
+
+    /// 구간 칸의 N번째 구간 − / + (같은 식별자의 버튼이 반복 횟수 줄에도 있어 구간 안에서 찾고, 자리로 누른다).
+    func intervalButton(_ n: Int, _ id: String) -> XCUIElement {
+        app.otherElements["Interval \(n)"].buttons[id]
+    }
+    func tapCenter(_ e: XCUIElement) {
+        e.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
+        sleep(0.4)
+    }
 }

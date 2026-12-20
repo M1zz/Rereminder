@@ -10,6 +10,7 @@ final class QACoreTests: QABase {
         try super.setUpWithError()
         launch()
         stopIfRunning()
+        resetToDefault()
     }
 
     /// 시간 시트에서 정한 총 시간이 다이얼에 선다.
@@ -28,7 +29,7 @@ final class QACoreTests: QABase {
         let total = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Total:")).firstMatch
         XCTAssertTrue(total.waitForExistence(timeout: 5), "구간 칸에 총 시간이 없다")
         XCTAssertEqual(total.label, "Total: 10:00")
-        app.buttons.matching(identifier: "plus").firstMatch.tap()   // 1구간 +1분
+        tapCenter(intervalButton(1, "plus"))   // 1구간 +1분
         XCTAssertEqual(total.label, "Total: 11:00", "구간을 1분 늘렸는데 총 시간이 따라오지 않는다")
         app.buttons["Apply"].firstMatch.tap()
         sleep(1.5)
@@ -84,10 +85,11 @@ final class QACoreTests: QABase {
         let total = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "Total:")).firstMatch
         XCTAssertTrue(total.waitForExistence(timeout: 5))
         // − 는 1분씩, 1분 아래로는 10초씩 준다 → 눌리지 않을 때까지 눌러 모든 구간을 0:10 으로
-        let minus = app.buttons.matching(identifier: "minus")
-        let n = minus.count - 1   // 마지막 − 는 반복 횟수
-        for i in 0..<n {
-            for _ in 0..<70 where minus.element(boundBy: i).isEnabled { minus.element(boundBy: i).tap() }
+        let n = app.otherElements.matching(NSPredicate(format: "label MATCHES %@", "^Interval [0-9]+$")).count
+        XCTAssertTrue(n >= 2, "기본 설정(알림 둘)인데 구간이 \(n)개다")
+        for i in 1...max(n, 1) {
+            let minus = intervalButton(i, "minus")
+            for _ in 0..<70 where minus.isEnabled { tapCenter(minus) }
         }
         let expected = n * 10
         if total.label != "Total: 0:\(expected)" { shot("core-intervals-unexpected"); dump("intervals") }
@@ -98,7 +100,8 @@ final class QACoreTests: QABase {
         shot("core-30s-ready")
         startButton.tap()
         XCTAssertTrue(app.buttons["Pause Timer"].waitForExistence(timeout: 5))
-        sleep(9.2)
+        answerDeviceQuestion()
+        sleep(7.0)
         shot("core-prealert-moment")
         dump("prealert")
         let done = app.buttons["Dismiss timer alert"]
@@ -140,11 +143,15 @@ final class QACoreTests: QABase {
         XCTAssertTrue(app.buttons["Pause Timer"].waitForExistence(timeout: 5), "세션을 시작했는데 돌지 않는다")
         sleep(1.5)
         shot("core-session-running")
-        let script = app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "QA says hello")).firstMatch
-        let shown = script.exists
+        // 대본은 읽는 글 칸이라 화면 계층에서 이름이 아니라 값으로 나온다 — 둘 다 본다
+        let script = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@ OR value CONTAINS %@", "QA says hello", "QA says hello")).firstMatch
+        let shown = script.exists && script.frame.height > 0 && script.frame.minY < app.frame.height
         if !shown { dump("session-running") }
         tapRunningButton("Cancel Timer") { self.app.buttons["Start Session"].exists }
         sleep(1)
+        clearSessionTexts()   // 뒷정리: 다음 시험에 이름 · 대본을 남기지 않는다
+        if sessionToggle.isSelected { sessionToggle.tap() }
         XCTAssertTrue(shown, "세션이 도는 동안 1구간 대본이 화면에 보이지 않는다")
     }
 }
