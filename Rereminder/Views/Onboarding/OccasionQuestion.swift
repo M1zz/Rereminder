@@ -180,6 +180,7 @@ extension BlankStart.Occasion {
 /// 설정 ▸ 쓰임새. 고르면 키 컬러와 아래 막대 토글이 그 자리의 것으로 바뀐다.
 struct OccasionModeSection: View {
     @AppStorage(BlankStart.occasionKey) private var occasionRaw = ""
+    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         Section(header: Text("What do you need a timer for?")) {
@@ -193,7 +194,10 @@ struct OccasionModeSection: View {
         let themeID = occasion?.themeID ?? BlankStart.Occasion.generalThemeID
         let color = ThemeManager.Theme.presets.first { $0.id == themeID }?.color ?? .accentColor
         return Button {
+            guard !isOn else { return }
             BlankStart.Occasion.select(occasion)
+            // 바뀐 것은 다이얼에서 보인다(색 · 토글). 체크가 옮겨 간 것을 잠깐 보여 준 뒤 메인으로 돌아간다.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { dismiss() }
         } label: {
             HStack(spacing: DSSpacing.lg) {
                 Image(systemName: occasion?.symbol ?? "timer")

@@ -154,8 +154,8 @@ final class RereminderUITests: XCTestCase {
         let workout = app.buttons["occasion.workout"]
         for _ in 0..<4 where !workout.isHittable { app.collectionViews.firstMatch.swipeUp(velocity: .slow) }
         workout.tap()
-        snap("mode-settings")
-        app.navigationBars.buttons.firstMatch.tap()
+        // 고르면 스스로 메인으로 돌아간다 — 뒤로 가기를 누르지 않는다.
+        XCTAssertTrue(app.buttons["Start Timer"].waitForExistence(timeout: 5))
         let toggle = app.descendants(matching: .any)["roundsToggle"].firstMatch
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
         toggle.tap()
@@ -168,6 +168,7 @@ final class RereminderUITests: XCTestCase {
         let general = app.buttons["occasion.general"]
         for _ in 0..<4 where !general.isHittable { app.collectionViews.firstMatch.swipeUp(velocity: .slow) }
         general.tap()
+        XCTAssertTrue(app.buttons["Start Timer"].waitForExistence(timeout: 5))
     }
 
     /// 눈으로 볼 화면들을 찍는다(도는 다이얼의 종료 종 · 저장한 설정 · 설정 · 기기 안내). `SHOTS_DIR` 을 줄 때만.
