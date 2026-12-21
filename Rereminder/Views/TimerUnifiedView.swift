@@ -108,6 +108,8 @@ struct TimerUnifiedView: View {
     @State private var practicedAlerts: [Int]?
     #endif
     @AppStorage(BlankStart.occasionKey) private var occasionRaw = ""
+    /// 안건 나누기를 켜기 전의 종. 끄면 여기로 돌아간다.
+    @State private var offsetsBeforeAgenda: Set<Int>?
     #if DEBUG
     /// 화면 확인용: `-introPractice YES` 로 그림을 건너뛰고 해 보기부터 연다.
     @State private var showIntroPractice = UserDefaults.standard.bool(forKey: "introPractice")
@@ -206,7 +208,7 @@ struct TimerUnifiedView: View {
         screenVM.state == .idle || screenVM.state == .finished
     }
 
-    /// 반복 토글(운동·공부). 켜면 그 쓰임새의 반복을 다이얼에 올리고, 끄면 한 회만 남긴다. 도는 중에는 바꾸지 않는다.
+    /// 반복 토글(수업·운동·공부). 켜면 그 쓰임새의 반복을 다이얼에 올리고, 끄면 기본 설정으로 돌아간다. 도는 중에는 바꾸지 않는다.
     private func roundsBinding(for occasion: BlankStart.Occasion) -> Binding<Bool> {
         Binding(
             get: { screenVM.rounds > 1 },
@@ -219,9 +221,37 @@ struct TimerUnifiedView: View {
                     screenVM.loadRounds(lengths: setup.lengths, rounds: setup.rounds)
                     toast.show(Toast(occasion.opens))
                 } else {
-                    screenVM.rounds = 1
-                    screenVM.initialConfiguration()
+                    // 한 회짜리 조각(1:00 + 0:30)을 남기지 않는다 — 기본 설정으로 돌아간다.
+                    screenVM.resetToDefaultSetup()
                 }
+            }
+        )
+    }
+
+    /// 안건 나누기 토글(회의). 켜면 지금 시간을 안건 수로 똑같이 나눠 경계마다 종을 세우고, 끄면 그 전의 종으로 돌아간다.
+    private var agendaBinding: Binding<Bool> {
+        Binding(
+            get: {
+                let even = BlankStart.Occasion.agendaOffsets(totalSeconds: screenVM.configuredMainSeconds)
+                return !even.isEmpty && screenVM.rounds == 1 && screenVM.selectedOffsets == even
+            },
+            set: { isOn in
+                guard isIdle else {
+                    toast.show(Toast(String(localized: "Stop the timer to switch modes")))
+                    return
+                }
+                let even = BlankStart.Occasion.agendaOffsets(totalSeconds: screenVM.configuredMainSeconds)
+                if isOn, !even.isEmpty {
+                    offsetsBeforeAgenda = screenVM.selectedOffsets
+                    screenVM.rounds = 1
+                    screenVM.selectedOffsets = even
+                    toast.show(Toast(BlankStart.Occasion.meeting.opens))
+                } else {
+                    let total = screenVM.configuredMainSeconds
+                    screenVM.selectedOffsets = (offsetsBeforeAgenda ?? TimerScreenViewModel.DefaultSetup.offsets)
+                        .filter { $0 > 0 && $0 < total }
+                }
+                screenVM.initialConfiguration()
             }
         )
     }
@@ -624,11 +654,11 @@ struct TimerUnifiedView: View {
             // 백지로 시작한 사람에게는 단계마다 하나씩 열린다(`BlankStart`).
             // ⚠️ 세션 모드에 들어가 있으면 단계와 상관없이 둔다. 없으면 나올 길이 없다.
             // 말하는 자리(발표·수업·회의)에 쓴다고 답한 사람에게는 처음부터 있다.
-            // 운동·공부로 쓰는 사람의 토글은 세션 모드가 아니라 반복(뽀모도로)이다 — 쓰임새가 토글의 일을 정한다.
-            if let occasion = BlankStart.Occasion(rawValue: occasionRaw), occasion.barToggle == .rounds,
+            // 쓰임새가 토글의 일을 정한다: 수업 = 교시 반복, 회의 = 안건 나누기, 운동 = 인터벌, 공부 = 뽀모도로. 발표와 그냥 타이머는 세션 모드.
+            if let occasion = BlankStart.Occasion(rawValue: occasionRaw), occasion.barToggle != .session,
                screenVM.currentMode != .presentation {
-                Toggle(isOn: roundsBinding(for: occasion)) {
-                    Label(occasion.roundsLabel, systemImage: occasion.roundsSymbol)
+                Toggle(isOn: occasion.barToggle == .agenda ? agendaBinding : roundsBinding(for: occasion)) {
+                    Label(occasion.toggleLabel, systemImage: occasion.toggleSymbol)
                         .labelStyle(.iconOnly)
                 }
                 .toggleStyle(.button)

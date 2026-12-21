@@ -99,9 +99,17 @@ final class OnboardingDemoTests: XCTestCase {
 
     /// 어디에 쓰는지 답하면 그 자리에 맞는 기능이 **하나** 열린다: 세션 모드이거나, 다이얼에 올라가는 반복이거나.
     func test_답한_자리마다_기능이_하나씩_열린다() {
+        // 쓰임새마다 토글이 하는 일은 하나다: 대본(발표) · 반복(수업 · 운동 · 공부) · 안건 나누기(회의)
         for occasion in BlankStart.Occasion.allCases {
-            XCTAssertNotEqual(occasion.opensSession, occasion.setup != nil, "\(occasion)")
+            XCTAssertEqual(occasion.barToggle == .session, occasion.opensSession, "\(occasion)")
+            XCTAssertEqual(occasion.barToggle == .rounds, occasion.setup != nil, "\(occasion)")
+            XCTAssertFalse(occasion.opens.isEmpty, "\(occasion)")
         }
+        // 토글의 그림은 쓰임새마다 다르다
+        XCTAssertEqual(Set(BlankStart.Occasion.allCases.map(\.toggleSymbol)).count, BlankStart.Occasion.allCases.count)
+        // 안건 나누기: 30분을 셋으로
+        XCTAssertEqual(BlankStart.Occasion.agendaOffsets(totalSeconds: 1800), [1200, 600])
+        XCTAssertTrue(BlankStart.Occasion.agendaOffsets(totalSeconds: 20).isEmpty)
         XCTAssertTrue(BlankStart.opensSessionEarly(occasionRaw: BlankStart.Occasion.presentation.rawValue))
         XCTAssertFalse(BlankStart.opensSessionEarly(occasionRaw: BlankStart.Occasion.workout.rawValue))
         // 답하지 않은 사람(건너뜀 · 기존 사용자)은 완주 횟수를 따른다

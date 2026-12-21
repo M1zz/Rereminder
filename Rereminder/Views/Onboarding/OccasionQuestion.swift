@@ -129,12 +129,16 @@ extension BlankStart.Occasion {
         }
     }
 
-    /// 이 자리를 고르면 열리는 것. 줄 아래와, 닫힌 뒤의 토스트가 같은 말을 쓴다.
+    /// 이 자리를 고르면 아래 막대 토글이 하는 일. 줄 아래와, 토글을 켰을 때의 토스트가 같은 말을 쓴다.
     var opens: String {
-        guard let setup else { return String(localized: "Session Mode") }
-        let name = self == .study ? String(localized: "Pomodoro") : String(localized: "Repeat")
-        let shape = setup.lengths.map(TimeMapper.clockText).joined(separator: " + ")
-        return "\(name) · \(shape) × \(setup.rounds)"
+        switch barToggle {
+        case .session: return String(localized: "Session Mode")
+        case .agenda: return "\(String(localized: "Intervals")) × \(Self.agendaParts)"
+        case .rounds:
+            guard let setup else { return "" }
+            let shape = setup.lengths.map(TimeMapper.clockText).joined(separator: " + ")
+            return "\(toggleLabel) · \(shape) × \(setup.rounds)"
+        }
     }
 }
 
@@ -157,14 +161,38 @@ extension BlankStart.Occasion {
     /// 쓰임새를 고르지 않은 앱(그냥 타이머)의 색.
     static let generalThemeID = "blue"
 
-    /// 아래 막대의 토글이 하는 일. 말하는 자리는 세션 모드, 운동은 반복, 공부는 뽀모도로다.
-    enum BarToggle: Equatable { case session, rounds }
+    /// 아래 막대의 토글이 하는 일 — **쓰임새마다 다르다.**
+    /// 발표 = 대본(세션 모드) · 수업 = 교시 반복 · 회의 = 안건 나누기 · 운동 = 인터벌 반복 · 공부 = 뽀모도로.
+    enum BarToggle: Equatable { case session, rounds, agenda }
 
-    var barToggle: BarToggle { opensSession ? .session : .rounds }
+    var barToggle: BarToggle {
+        switch self {
+        case .presentation: return .session
+        case .meeting: return .agenda
+        case .lesson, .workout, .study: return .rounds
+        }
+    }
 
-    /// 반복 토글의 이름과 그림.
-    var roundsLabel: String { self == .study ? String(localized: "Pomodoro") : String(localized: "Repeat") }
-    var roundsSymbol: String { self == .study ? "brain.head.profile" : "repeat" }
+    /// 토글의 이름(읽어 주는 말)과 그림. 그림은 쓰임새마다 달라야 한다 — 같은 그림이면 같은 기능으로 읽힌다.
+    var toggleLabel: String {
+        switch self {
+        case .presentation: return String(localized: "Session Mode")
+        case .lesson: return String(localized: "Class")
+        case .meeting: return String(localized: "Intervals")
+        case .workout: return String(localized: "Repeat")
+        case .study: return String(localized: "Pomodoro")
+        }
+    }
+
+    var toggleSymbol: String {
+        switch self {
+        case .presentation: return "scroll"
+        case .lesson: return "studentdesk"
+        case .meeting: return "list.number"
+        case .workout: return "repeat"
+        case .study: return "brain.head.profile"
+        }
+    }
 
     /// 쓰임새를 고른다(nil = 그냥 타이머). 답을 적고 키 컬러를 바꾼다. 다이얼은 건드리지 않는다.
     @MainActor static func select(_ occasion: BlankStart.Occasion?) {

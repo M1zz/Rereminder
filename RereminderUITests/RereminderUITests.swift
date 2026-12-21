@@ -162,8 +162,19 @@ final class RereminderUITests: XCTestCase {
         sleep(1); snap("mode-workout-on")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "8")).firstMatch.exists)
 
-        // 되돌려 둔다(다른 시험이 그냥 타이머를 전제한다)
         toggle.tap()
+
+        // 회의로 바꾸면 같은 자리의 토글이 안건 나누기가 된다(종이 둘 선다).
+        app.buttons["Settings"].firstMatch.tap()
+        let meeting = app.buttons["occasion.meeting"]
+        for _ in 0..<4 where !meeting.isHittable { app.collectionViews.firstMatch.swipeUp(velocity: .slow) }
+        meeting.tap()
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        toggle.tap()
+        sleep(1); snap("mode-meeting-on")
+        toggle.tap()
+
+        // 되돌려 둔다(다른 시험이 그냥 타이머를 전제한다)
         app.buttons["Settings"].firstMatch.tap()
         let general = app.buttons["occasion.general"]
         for _ in 0..<4 where !general.isHittable { app.collectionViews.firstMatch.swipeUp(velocity: .slow) }
