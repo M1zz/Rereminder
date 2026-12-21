@@ -48,6 +48,9 @@ struct TimerDialRings: View {
         var showsSectionNumbers: Bool
         /// 타이머가 걸려 있는가. 걸기 전(절대 각도)과 뒤(남은 비율)는 좌표가 다르다.
         var isProgress: Bool = false
+        /// 구간 팔레트를 어디서부터 쓰나(`SectionPalette.start`). 그림에는 쓰지 않는다 —
+        /// ⚠️ 이 값이 계획에 없으면 키 컬러가 바뀌어도 계획이 같다고 보고 링을 다시 그리지 않는다(모드를 바꾼 직후 이전 색이 남았다).
+        var paletteStart: Int = SectionPalette.start
     }
 
     let plan: Plan

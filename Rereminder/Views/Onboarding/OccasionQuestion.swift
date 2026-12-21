@@ -133,7 +133,8 @@ extension BlankStart.Occasion {
     var opens: String {
         switch barToggle {
         case .session: return String(localized: "Session Mode")
-        case .agenda: return "\(String(localized: "Intervals")) × \(Self.agendaParts)"
+        case .agenda: return "\(String(localized: "Agenda")) × \(OccasionExtras.agendaParts)"
+        case .bigClock: return String(localized: "Big Clock")
         case .rounds:
             guard let setup else { return "" }
             let shape = setup.lengths.map(TimeMapper.clockText).joined(separator: " + ")
@@ -162,14 +163,15 @@ extension BlankStart.Occasion {
     static let generalThemeID = "blue"
 
     /// 아래 막대의 토글이 하는 일 — **쓰임새마다 다르다.**
-    /// 발표 = 대본(세션 모드) · 수업 = 교시 반복 · 회의 = 안건 나누기 · 운동 = 인터벌 반복 · 공부 = 뽀모도로.
-    enum BarToggle: Equatable { case session, rounds, agenda }
+    /// 발표 = 대본(세션 모드) · 수업 = 큰 시계(+ 세션 모드) · 회의 = 안건 나누기 · 운동 = 인터벌 반복 · 공부 = 뽀모도로.
+    enum BarToggle: Equatable { case session, bigClock, rounds, agenda }
 
     var barToggle: BarToggle {
         switch self {
         case .presentation: return .session
+        case .lesson: return .bigClock
         case .meeting: return .agenda
-        case .lesson, .workout, .study: return .rounds
+        case .workout, .study: return .rounds
         }
     }
 
@@ -177,8 +179,8 @@ extension BlankStart.Occasion {
     var toggleLabel: String {
         switch self {
         case .presentation: return String(localized: "Session Mode")
-        case .lesson: return String(localized: "Class")
-        case .meeting: return String(localized: "Intervals")
+        case .lesson: return String(localized: "Big Clock")
+        case .meeting: return String(localized: "Agenda")
         case .workout: return String(localized: "Repeat")
         case .study: return String(localized: "Pomodoro")
         }
@@ -187,7 +189,7 @@ extension BlankStart.Occasion {
     var toggleSymbol: String {
         switch self {
         case .presentation: return "scroll"
-        case .lesson: return "studentdesk"
+        case .lesson: return "tv"
         case .meeting: return "list.number"
         case .workout: return "repeat"
         case .study: return "brain.head.profile"
@@ -209,11 +211,21 @@ extension BlankStart.Occasion {
 struct OccasionModeSection: View {
     @AppStorage(BlankStart.occasionKey) private var occasionRaw = ""
     @Environment(\.dismiss) private var dismiss
+    @AppStorage(OccasionExtras.agendaPartsKey) private var agendaParts = BlankStart.Occasion.agendaParts
 
     var body: some View {
         Section(header: Text("What do you need a timer for?")) {
             row(nil)
-            ForEach(BlankStart.Occasion.allCases) { row($0) }
+            ForEach(BlankStart.Occasion.allCases) { occasion in
+                row(occasion)
+                // 회의를 쓰는 동안에만: 안건 수. 아래 막대의 토글이 이 수로 나눈다.
+                if occasion == .meeting, occasionRaw == occasion.rawValue {
+                    Stepper(value: $agendaParts, in: OccasionExtras.agendaChoices) {
+                        Text(verbatim: "\(String(localized: "Agenda")) × \(agendaParts)")
+                    }
+                    .accessibilityIdentifier("agendaParts")
+                }
+            }
         }
     }
 

@@ -126,6 +126,8 @@ struct TimerMainView: View {
     @ObservedObject private var tipAsk = TipAskCenter.shared
     /// 알림 권한 — 꺼져 있으면 원 아래에 "화면을 끄면 안 울린다" 한 줄이 선다(`NotificationOffNotice`).
     @EnvironmentObject var appStateManager: AppStateManager
+    /// 관찰이 목적 — 키 컬러가 바뀌면 구간 색(`SectionPalette.start`)도 바뀐다. 안 보면 모드를 바꾼 직후 링이 이전 색으로 남는다.
+    @ObservedObject private var paletteTheme = ThemeManager.shared
     /// 관찰이 목적 — 설정에서 원을 넓히는 기준을 바꾸면 다이얼을 다시 그린다(`TimeMapper.shortLapSeconds`).
     @AppStorage(TimeMapper.shortLapKey) private var shortLapSetting = TimeMapper.defaultShortLapSeconds
     @AppStorage(BlankStart.completionsKey) private var blankStartCompletions = 0

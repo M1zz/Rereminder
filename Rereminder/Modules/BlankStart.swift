@@ -103,17 +103,16 @@ enum BlankStart {
 
         var id: String { rawValue }
 
-        /// 세션 모드(구간 이름·대본)를 완주 횟수를 기다리지 않고 바로 연다. 대본을 읽는 자리는 발표 하나다.
-        var opensSession: Bool { self == .presentation }
+        /// 세션 모드(구간 이름·대본)를 완주 횟수를 기다리지 않고 바로 연다. 발표와 수업이다(강사는 구간 이름을 쓴다).
+        var opensSession: Bool { self == .presentation || self == .lesson }
 
-        /// 다이얼에 올려 줄 한 회의 구간 길이와 반복 횟수(수업 = 교시, 운동 = 인터벌, 공부 = 뽀모도로).
-        /// 발표(세션 모드)와 회의(안건 나누기, `agendaOffsets`)는 nil 이다.
+        /// 다이얼에 올려 줄 한 회의 구간 길이와 반복 횟수(운동 = 인터벌, 공부 = 뽀모도로).
+        /// 발표(세션 모드) · 수업(큰 시계) · 회의(안건 나누기, `agendaOffsets`)는 nil 이다.
         var setup: (lengths: [Int], rounds: Int)? {
             switch self {
-            case .lesson: return ([45 * 60, 10 * 60], 2)   // 수업 45분 + 쉬는 시간 10분, 두 교시
             case .workout: return ([60, 30], 8)            // 운동 1분 + 휴식 30초, 12분
             case .study: return (Pomodoro.lengths, Pomodoro.rounds)
-            case .presentation, .meeting: return nil
+            case .presentation, .lesson, .meeting: return nil
             }
         }
 

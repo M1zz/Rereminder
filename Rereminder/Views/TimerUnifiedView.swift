@@ -108,6 +108,12 @@ struct TimerUnifiedView: View {
     @State private var practicedAlerts: [Int]?
     #endif
     @AppStorage(BlankStart.occasionKey) private var occasionRaw = ""
+    /// 회의의 안건 수(설정 ▸ 쓰임새의 회의 줄 아래에서 고른다).
+    @AppStorage(OccasionExtras.agendaPartsKey) private var agendaParts = BlankStart.Occasion.agendaParts
+    /// 수업의 큰 시계.
+    @State private var showBigClock = false
+    /// 공부: 오늘 마친 뽀모도로 수(완주할 때 다시 읽는다).
+    @State private var studyCount = StudyTally.today()
     /// 안건 나누기를 켜기 전의 종. 끄면 여기로 돌아간다.
     @State private var offsetsBeforeAgenda: Set<Int>?
     #if DEBUG
@@ -232,7 +238,7 @@ struct TimerUnifiedView: View {
     private var agendaBinding: Binding<Bool> {
         Binding(
             get: {
-                let even = BlankStart.Occasion.agendaOffsets(totalSeconds: screenVM.configuredMainSeconds)
+                let even = BlankStart.Occasion.agendaOffsets(totalSeconds: screenVM.configuredMainSeconds, parts: agendaParts)
                 return !even.isEmpty && screenVM.rounds == 1 && screenVM.selectedOffsets == even
             },
             set: { isOn in
@@ -240,7 +246,7 @@ struct TimerUnifiedView: View {
                     toast.show(Toast(String(localized: "Stop the timer to switch modes")))
                     return
                 }
-                let even = BlankStart.Occasion.agendaOffsets(totalSeconds: screenVM.configuredMainSeconds)
+                let even = BlankStart.Occasion.agendaOffsets(totalSeconds: screenVM.configuredMainSeconds, parts: agendaParts)
                 if isOn, !even.isEmpty {
                     offsetsBeforeAgenda = screenVM.selectedOffsets
                     screenVM.rounds = 1
@@ -620,6 +626,21 @@ struct TimerUnifiedView: View {
                         .onGeometryChange(for: CGFloat.self, of: { $0.safeAreaInsets.bottom }) { bottomBarInset = $0 }
                 }
                 .toolbar { bottomToolbar }
+                // 공부: 오늘 마친 뽀모도로 수가 원 위에 쌓인다.
+                .overlay(alignment: .top) {
+                    if occasionRaw == BlankStart.Occasion.study.rawValue, studyCount > 0,
+                       screenVM.currentMode != .presentation {
+                        StudyTallyBadge(count: studyCount, color: ThemeManager.shared.accentColor)
+                            .padding(.top, DSSpacing.lg)
+                    }
+                }
+                // 운동: 도는 동안 화면이 지금 구간의 색이고, 구간이 바뀌면 진동이 온다.
+                .modifier(WorkoutPulse(isOn: occasionRaw == BlankStart.Occasion.workout.rawValue,
+                                       sectionIndex: screenVM.runningSectionIndex))
+                // 수업: 큰 시계
+                .fullScreenCover(isPresented: $showBigClock) {
+                    BigClockView().environmentObject(screenVM)
+                }
                 // 타이머 화면 어디를 탭해도 키보드 내림 (버튼·드래그 등 기존 조작은 그대로)
                 // NavigationStack 전체에 붙이면 push된 설정 Form의 행 탭과 경합해 터치가 씹힘
                 .simultaneousGesture(TapGesture().onEnded {
@@ -650,12 +671,25 @@ struct TimerUnifiedView: View {
     private var bottomToolbar: some ToolbarContent {
         // 세션 모드는 **켜고 끄는 토글 하나**다. 예전의 두 칸 세그먼트(타이머 | 세션)는 탭 막대처럼 보여
         // 화면이 둘인 앱으로 읽혔다. 실제로는 같은 다이얼에 구간 이름과 대본이 얹히는 것이라 켜고 끄는 쪽이 맞다.
+        // 수업: 큰 시계. 켜면 시간만 화면 가득 뜬다. 세션 모드 토글은 그 옆 칸에 그대로 선다 — 강사는 구간 이름을 쓴다.
+        if BlankStart.Occasion(rawValue: occasionRaw)?.barToggle == .bigClock {
+            ToolbarItem(placement: .bottomBar) {
+                Toggle(isOn: $showBigClock) {
+                    Label(BlankStart.Occasion.lesson.toggleLabel, systemImage: BlankStart.Occasion.lesson.toggleSymbol)
+                        .labelStyle(.iconOnly)
+                }
+                .toggleStyle(.button)
+                .accessibilityIdentifier("roundsToggle")
+            }
+        }
+
         ToolbarItem(placement: .bottomBar) {
             // 백지로 시작한 사람에게는 단계마다 하나씩 열린다(`BlankStart`).
             // ⚠️ 세션 모드에 들어가 있으면 단계와 상관없이 둔다. 없으면 나올 길이 없다.
             // 말하는 자리(발표·수업·회의)에 쓴다고 답한 사람에게는 처음부터 있다.
             // 쓰임새가 토글의 일을 정한다: 수업 = 교시 반복, 회의 = 안건 나누기, 운동 = 인터벌, 공부 = 뽀모도로. 발표와 그냥 타이머는 세션 모드.
-            if let occasion = BlankStart.Occasion(rawValue: occasionRaw), occasion.barToggle != .session,
+            let occasion = BlankStart.Occasion(rawValue: occasionRaw)
+            if let occasion, occasion.barToggle != .session, occasion.barToggle != .bigClock,
                screenVM.currentMode != .presentation {
                 Toggle(isOn: occasion.barToggle == .agenda ? agendaBinding : roundsBinding(for: occasion)) {
                     Label(occasion.toggleLabel, systemImage: occasion.toggleSymbol)
@@ -1050,6 +1084,11 @@ struct TimerUnifiedView: View {
         // 무료 기간은 끝까지 마친 날로 센다(`FreeUse`). 끝난 뒤 시간을 넘기는 중이면 상태는 overtime 이다.
         if newState == .finished || newState == .overtime, oldState != .finished, oldState != .overtime {
             FreeUse.recordCompletion(isSession: screenVM.currentMode == .presentation)
+            // 공부: 끝까지 마친 뽀모도로를 오늘 몫에 더한다(회 수만큼).
+            if occasionRaw == BlankStart.Occasion.study.rawValue, screenVM.rounds > 1 {
+                StudyTally.add(screenVM.rounds)
+                studyCount = StudyTally.today()
+            }
             BlankStart.recordCompletion()
         }
 

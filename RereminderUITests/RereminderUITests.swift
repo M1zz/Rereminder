@@ -149,11 +149,12 @@ final class RereminderUITests: XCTestCase {
 
     /// 설정에서 쓰임새를 운동으로 바꾸면 아래 막대의 토글이 반복이 되고, 켜면 반복이 다이얼에 올라간다.
     func testOccasionModeChangesTheBarToggle() throws {
+        // 앞선 실행이 도는 타이머를 남겼으면 멈추고 시작한다.
+        let leftover = app.buttons["Cancel Timer"].firstMatch
+        if leftover.waitForExistence(timeout: 3) { leftover.tap() }
         XCTAssertTrue(app.buttons["Start Timer"].waitForExistence(timeout: 10))
-        app.buttons["Settings"].firstMatch.tap()
-        let workout = app.buttons["occasion.workout"]
-        for _ in 0..<4 where !workout.isHittable { app.collectionViews.firstMatch.swipeUp(velocity: .slow) }
-        workout.tap()
+        pickOccasion("general")   // 앞선 실행이 남긴 쓰임새를 지우고 시작한다
+        pickOccasion("workout")
         // 고르면 스스로 메인으로 돌아간다 — 뒤로 가기를 누르지 않는다.
         XCTAssertTrue(app.buttons["Start Timer"].waitForExistence(timeout: 5))
         let toggle = app.descendants(matching: .any)["roundsToggle"].firstMatch
@@ -161,24 +162,34 @@ final class RereminderUITests: XCTestCase {
         toggle.tap()
         sleep(1); snap("mode-workout-on")
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "8")).firstMatch.exists)
+        // 운동은 도는 동안 화면이 지금 구간의 색으로 물든다(눈으로 볼 그림).
+        app.buttons["Start Timer"].tap()
+        dismissPermissionWarningIfShown()
+        sleep(2); snap("mode-workout-running")
+        let stop = app.buttons["Cancel Timer"].firstMatch
+        if stop.waitForExistence(timeout: 3) { stop.tap() }
+        XCTAssertTrue(app.buttons["Start Timer"].waitForExistence(timeout: 5))
 
         toggle.tap()
 
         // 회의로 바꾸면 같은 자리의 토글이 안건 나누기가 된다(종이 둘 선다).
-        app.buttons["Settings"].firstMatch.tap()
-        let meeting = app.buttons["occasion.meeting"]
-        for _ in 0..<4 where !meeting.isHittable { app.collectionViews.firstMatch.swipeUp(velocity: .slow) }
-        meeting.tap()
+        pickOccasion("meeting")
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
         toggle.tap()
         sleep(1); snap("mode-meeting-on")
         toggle.tap()
 
+        // 수업으로 바꾸면 토글이 큰 시계를 연다.
+        pickOccasion("lesson")
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        snap("mode-lesson")
+        toggle.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["bigClockTime"].waitForExistence(timeout: 5))
+        snap("mode-lesson-bigclock")
+        app.buttons["bigClockClose"].tap()
+
         // 되돌려 둔다(다른 시험이 그냥 타이머를 전제한다)
-        app.buttons["Settings"].firstMatch.tap()
-        let general = app.buttons["occasion.general"]
-        for _ in 0..<4 where !general.isHittable { app.collectionViews.firstMatch.swipeUp(velocity: .slow) }
-        general.tap()
+        pickOccasion("general")
         XCTAssertTrue(app.buttons["Start Timer"].waitForExistence(timeout: 5))
     }
 
@@ -204,6 +215,18 @@ final class RereminderUITests: XCTestCase {
         sleep(2); snap("running-finish-bell")
         let bell = app.buttons["End with a full alarm"]
         if bell.waitForExistence(timeout: 3) { bell.tap(); sleep(1); snap("finish-bell-option") }
+    }
+
+    /// 설정에서 쓰임새를 고르고 메인으로 돌아온다. 이미 그 쓰임새면 설정에 머무는 게 맞으므로 뒤로 간다.
+    private func pickOccasion(_ id: String) {
+        app.buttons["Settings"].firstMatch.tap()
+        let row = app.buttons["occasion.\(id)"]
+        for _ in 0..<4 where !row.isHittable { app.collectionViews.firstMatch.swipeUp(velocity: .slow) }
+        row.tap()
+        if !app.buttons["Start Timer"].waitForExistence(timeout: 3) {
+            app.navigationBars.buttons.firstMatch.tap()
+        }
+        XCTAssertTrue(app.buttons["Start Timer"].waitForExistence(timeout: 5))
     }
 
     /// 화면을 찍어 붙이고, `SHOTS_DIR` 이 있으면 그 폴더에도 남긴다.

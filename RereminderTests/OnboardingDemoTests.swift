@@ -101,7 +101,7 @@ final class OnboardingDemoTests: XCTestCase {
     func test_답한_자리마다_기능이_하나씩_열린다() {
         // 쓰임새마다 토글이 하는 일은 하나다: 대본(발표) · 반복(수업 · 운동 · 공부) · 안건 나누기(회의)
         for occasion in BlankStart.Occasion.allCases {
-            XCTAssertEqual(occasion.barToggle == .session, occasion.opensSession, "\(occasion)")
+            if occasion.barToggle == .session { XCTAssertTrue(occasion.opensSession, "\(occasion)") }
             XCTAssertEqual(occasion.barToggle == .rounds, occasion.setup != nil, "\(occasion)")
             XCTAssertFalse(occasion.opens.isEmpty, "\(occasion)")
         }
@@ -114,6 +114,24 @@ final class OnboardingDemoTests: XCTestCase {
         XCTAssertFalse(BlankStart.opensSessionEarly(occasionRaw: BlankStart.Occasion.workout.rawValue))
         // 답하지 않은 사람(건너뜀 · 기존 사용자)은 완주 횟수를 따른다
         XCTAssertFalse(BlankStart.opensSessionEarly(occasionRaw: ""))
+    }
+
+    /// 공부: 오늘 마친 수는 그날에만 쌓이고 날이 바뀌면 0 이다.
+    func test_오늘_마친_수는_날이_바뀌면_다시_센다() {
+        let defaults = UserDefaults(suiteName: "StudyTallyTests")!
+        defaults.removePersistentDomain(forName: "StudyTallyTests")
+        let today = Date(timeIntervalSince1970: 1_800_000_000)
+        XCTAssertEqual(StudyTally.today(now: today, defaults: defaults), 0)
+        StudyTally.add(4, now: today, defaults: defaults)
+        StudyTally.add(4, now: today.addingTimeInterval(3600), defaults: defaults)
+        XCTAssertEqual(StudyTally.today(now: today.addingTimeInterval(3600), defaults: defaults), 8)
+        XCTAssertEqual(StudyTally.today(now: today.addingTimeInterval(2 * 86_400), defaults: defaults), 0)
+    }
+
+    /// 회의: 안건 수를 바꾸면 그 수로 나뉜다.
+    func test_안건_수만큼_나눈다() {
+        XCTAssertEqual(BlankStart.Occasion.agendaOffsets(totalSeconds: 2400, parts: 4), [1800, 1200, 600])
+        XCTAssertEqual(BlankStart.Occasion.agendaOffsets(totalSeconds: 600, parts: 2), [300])
     }
 
     /// 올려 주는 설정은 다이얼이 받을 수 있는 모양이어야 한다(구간 둘, 종 하나, 여러 회).
