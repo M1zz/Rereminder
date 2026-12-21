@@ -97,6 +97,9 @@ struct NoticeSettingView: View {
                 }
             }
 
+            // 쓰임새 — 고르면 키 컬러와 아래 막대 토글이 그 자리의 것이 된다(`BlankStart.Occasion`).
+            OccasionModeSection()
+
             Section {
                 HStack(spacing: 16){
                     Text("Notification Style")

@@ -96,7 +96,7 @@ enum HomeLightPlan {
     static let flashHold: TimeInterval = 4
 
     static func shade(forSection index: Int) -> Shade {
-        sectionShades[abs(index) % sectionShades.count]
+        sectionShades[(abs(index) + SectionPalette.start) % sectionShades.count]
     }
 
     /// 이 종이 울리면 시작되는 구간 — 종이 끝내는 구간(`bellSectionIndex`)의 다음.

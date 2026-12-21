@@ -19,6 +19,22 @@ enum SectionPalette {
     static var count: Int { colors.count }
 
     static func color(_ index: Int) -> Color {
-        colors[abs(index) % colors.count]
+        colors[(abs(index) + start) % colors.count]
+    }
+
+    // MARK: - 첫 구간은 키 컬러다
+
+    /// 팔레트 순서와 같은 테마 색(`ThemeManager.Theme.presets` 의 hex). 순서를 바꾸면 `colors` 와 함께 바꿀 것.
+    private static let themeHexes = ["007AFF", "34C759", "AF52DE", "5AC8FA", "FF2D55", "5856D6"]
+    private static let store = UserDefaults(suiteName: "group.leeo.toki")
+
+    /// 팔레트를 어디서부터 쓰나. 고른 키 컬러가 팔레트에 있으면 **그 색이 첫 구간**이고 나머지가 뒤따른다 —
+    /// 쓰임새 모드로 키 컬러가 바뀌면 링·종·목록·위젯·조명이 함께 따라간다.
+    /// 팔레트에 없는 색(빨강·주황·노랑·모노)이면 예전 그대로 파랑부터다.
+    /// 값은 앱이 앱 그룹에 적는 강조색(`SharedAccent`, 키 `theme.accentHex`)에서 읽는다.
+    /// 워치의 앱 그룹은 아이폰과 달라 값이 없고, 그래서 손목은 파랑부터다.
+    static var start: Int {
+        guard let hex = store?.string(forKey: "theme.accentHex") else { return 0 }
+        return themeHexes.firstIndex(of: hex.uppercased()) ?? 0
     }
 }

@@ -89,7 +89,7 @@ struct OccasionQuestion: View {
                         .font(.footnote)
                         .opacity(0.75)
                 }
-                Spacer()
+                Spacer(minLength: 0)
                 if isOn {
                     Image(systemName: "checkmark")
                         .font(.body.weight(.bold))
@@ -135,5 +135,92 @@ extension BlankStart.Occasion {
         let name = self == .study ? String(localized: "Pomodoro") : String(localized: "Repeat")
         let shape = setup.lengths.map(TimeMapper.clockText).joined(separator: " + ")
         return "\(name) · \(shape) × \(setup.rounds)"
+    }
+}
+
+// MARK: - 쓰임새 모드 (설정에서 바꾼다)
+
+extension BlankStart.Occasion {
+    /// 이 쓰임새의 키 컬러(`ThemeManager.Theme.presets` 의 id). 모드를 고르면 앱 전체의 강조색이 이것이 된다.
+    /// 그 뒤에 설정 ▸ 테마에서 다른 색을 고르면 그 색이 이긴다(다음에 모드를 바꿀 때까지).
+    var themeID: String {
+        switch self {
+        // ⚠️ 구간 팔레트(`SectionPalette`)에 있는 색만 쓴다 — 그래야 링의 첫 구간이 키 컬러가 된다.
+        case .presentation: return "indigo"
+        case .lesson: return "purple"
+        case .meeting: return "teal"
+        case .workout: return "pink"
+        case .study: return "green"
+        }
+    }
+
+    /// 쓰임새를 고르지 않은 앱(그냥 타이머)의 색.
+    static let generalThemeID = "blue"
+
+    /// 아래 막대의 토글이 하는 일. 말하는 자리는 세션 모드, 운동은 반복, 공부는 뽀모도로다.
+    enum BarToggle: Equatable { case session, rounds }
+
+    var barToggle: BarToggle { opensSession ? .session : .rounds }
+
+    /// 반복 토글의 이름과 그림.
+    var roundsLabel: String { self == .study ? String(localized: "Pomodoro") : String(localized: "Repeat") }
+    var roundsSymbol: String { self == .study ? "brain.head.profile" : "repeat" }
+
+    /// 쓰임새를 고른다(nil = 그냥 타이머). 답을 적고 키 컬러를 바꾼다. 다이얼은 건드리지 않는다.
+    @MainActor static func select(_ occasion: BlankStart.Occasion?) {
+        UserDefaults.standard.set(occasion?.rawValue ?? "", forKey: BlankStart.occasionKey)
+        let id = occasion?.themeID ?? generalThemeID
+        if let theme = ThemeManager.Theme.presets.first(where: { $0.id == id }) {
+            ThemeManager.shared.select(theme)
+        }
+        ActivityReporter.log("occasion_picked:\(occasion?.rawValue ?? "general")")
+    }
+}
+
+/// 설정 ▸ 쓰임새. 고르면 키 컬러와 아래 막대 토글이 그 자리의 것으로 바뀐다.
+struct OccasionModeSection: View {
+    @AppStorage(BlankStart.occasionKey) private var occasionRaw = ""
+
+    var body: some View {
+        Section(header: Text("What do you need a timer for?")) {
+            row(nil)
+            ForEach(BlankStart.Occasion.allCases) { row($0) }
+        }
+    }
+
+    private func row(_ occasion: BlankStart.Occasion?) -> some View {
+        let isOn = (occasion?.rawValue ?? "") == occasionRaw
+        let themeID = occasion?.themeID ?? BlankStart.Occasion.generalThemeID
+        let color = ThemeManager.Theme.presets.first { $0.id == themeID }?.color ?? .accentColor
+        return Button {
+            BlankStart.Occasion.select(occasion)
+        } label: {
+            HStack(spacing: DSSpacing.lg) {
+                Image(systemName: occasion?.symbol ?? "timer")
+                    .font(.subheadline)
+                    .foregroundStyle(.white)
+                    .frame(width: 32, height: 32)
+                    .background(color, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(occasion?.title ?? String(localized: "Timer"))
+                        .foregroundStyle(.primary)
+                    if let occasion {
+                        Text(occasion.opens)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                Spacer(minLength: 0)
+                if isOn {
+                    Image(systemName: "checkmark")
+                        .fontWeight(.semibold)
+                        .foregroundStyle(color)
+                }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+        .accessibilityIdentifier("occasion.\(occasion?.rawValue ?? "general")")
     }
 }

@@ -206,6 +206,26 @@ struct TimerUnifiedView: View {
         screenVM.state == .idle || screenVM.state == .finished
     }
 
+    /// 반복 토글(운동·공부). 켜면 그 쓰임새의 반복을 다이얼에 올리고, 끄면 한 회만 남긴다. 도는 중에는 바꾸지 않는다.
+    private func roundsBinding(for occasion: BlankStart.Occasion) -> Binding<Bool> {
+        Binding(
+            get: { screenVM.rounds > 1 },
+            set: { isOn in
+                guard isIdle else {
+                    toast.show(Toast(String(localized: "Stop the timer to switch modes")))
+                    return
+                }
+                if isOn, let setup = occasion.setup {
+                    screenVM.loadRounds(lengths: setup.lengths, rounds: setup.rounds)
+                    toast.show(Toast(occasion.opens))
+                } else {
+                    screenVM.rounds = 1
+                    screenVM.initialConfiguration()
+                }
+            }
+        )
+    }
+
     /// 모드 세그먼트 바인딩 — 발표는 5+5 trial 평가, 실행 중에는 전환 차단
     private var modeBinding: Binding<AppMode> {
         Binding(
@@ -604,7 +624,16 @@ struct TimerUnifiedView: View {
             // 백지로 시작한 사람에게는 단계마다 하나씩 열린다(`BlankStart`).
             // ⚠️ 세션 모드에 들어가 있으면 단계와 상관없이 둔다. 없으면 나올 길이 없다.
             // 말하는 자리(발표·수업·회의)에 쓴다고 답한 사람에게는 처음부터 있다.
-            if stage >= .session || BlankStart.opensSessionEarly(occasionRaw: occasionRaw)
+            // 운동·공부로 쓰는 사람의 토글은 세션 모드가 아니라 반복(뽀모도로)이다 — 쓰임새가 토글의 일을 정한다.
+            if let occasion = BlankStart.Occasion(rawValue: occasionRaw), occasion.barToggle == .rounds,
+               screenVM.currentMode != .presentation {
+                Toggle(isOn: roundsBinding(for: occasion)) {
+                    Label(occasion.roundsLabel, systemImage: occasion.roundsSymbol)
+                        .labelStyle(.iconOnly)
+                }
+                .toggleStyle(.button)
+                .accessibilityIdentifier("roundsToggle")
+            } else if stage >= .session || BlankStart.opensSessionEarly(occasionRaw: occasionRaw)
                 || screenVM.currentMode == .presentation {
                 // 판정(실행 중 차단·무료 횟수·페이월)은 예전 그대로 `modeBinding` 한 곳이 한다.
                 Toggle(isOn: Binding(
@@ -819,11 +848,10 @@ struct TimerUnifiedView: View {
         }
         if let occasion {
             // 세션 모드는 아래 막대에 바로 서고(`occasionRaw`), 반복·뽀모도로는 다이얼에 올라간다.
-            occasionRaw = occasion.rawValue
+            BlankStart.Occasion.select(occasion)   // 답을 적고 키 컬러를 그 자리의 색으로
             if let setup = occasion.setup {
                 screenVM.loadRounds(lengths: setup.lengths, rounds: setup.rounds)
             }
-            ActivityReporter.log("occasion_picked:\(occasion.rawValue)")
             // 덮개가 걷힌 뒤에 말한다. 무엇이 열렸는지는 질문의 그 줄과 같은 말이다.
             let message = occasion.opensSession
                 ? String(localized: "Session Mode is now in the bottom bar")

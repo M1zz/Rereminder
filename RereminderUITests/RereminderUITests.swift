@@ -147,6 +147,29 @@ final class RereminderUITests: XCTestCase {
         snap("after-presentation")
     }
 
+    /// 설정에서 쓰임새를 운동으로 바꾸면 아래 막대의 토글이 반복이 되고, 켜면 반복이 다이얼에 올라간다.
+    func testOccasionModeChangesTheBarToggle() throws {
+        XCTAssertTrue(app.buttons["Start Timer"].waitForExistence(timeout: 10))
+        app.buttons["Settings"].firstMatch.tap()
+        let workout = app.buttons["occasion.workout"]
+        for _ in 0..<4 where !workout.isHittable { app.collectionViews.firstMatch.swipeUp(velocity: .slow) }
+        workout.tap()
+        snap("mode-settings")
+        app.navigationBars.buttons.firstMatch.tap()
+        let toggle = app.descendants(matching: .any)["roundsToggle"].firstMatch
+        XCTAssertTrue(toggle.waitForExistence(timeout: 5))
+        toggle.tap()
+        sleep(1); snap("mode-workout-on")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "8")).firstMatch.exists)
+
+        // 되돌려 둔다(다른 시험이 그냥 타이머를 전제한다)
+        toggle.tap()
+        app.buttons["Settings"].firstMatch.tap()
+        let general = app.buttons["occasion.general"]
+        for _ in 0..<4 where !general.isHittable { app.collectionViews.firstMatch.swipeUp(velocity: .slow) }
+        general.tap()
+    }
+
     /// 눈으로 볼 화면들을 찍는다(도는 다이얼의 종료 종 · 저장한 설정 · 설정 · 기기 안내). `SHOTS_DIR` 을 줄 때만.
     func testScreensForEyes() throws {
         try XCTSkipUnless(ProcessInfo.processInfo.environment["SHOTS_DIR"] != nil, "눈 확인 때만")
