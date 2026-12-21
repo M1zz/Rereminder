@@ -106,7 +106,8 @@ struct BlankStartPractice: View {
     }
 
     private var summary: String {
-        let list = bells.sorted(by: >)
+        // 끄는 동안의 1초 단위 값은 놓으면 맞춰질 10초 단위로 읽는다. 그대로 읽으면 숫자가 쉴 새 없이 바뀐다.
+        let list = bells.map(Self.snapped).sorted(by: >)
         guard !list.isEmpty else { return String(localized: "No alerts") }
         let joined = ListFormatter.localizedString(byJoining: list.map { TimeMapper.durationText($0) })
         return String(localized: "You'll get a heads-up with \(joined) left")
@@ -227,9 +228,11 @@ struct BlankStartPractice: View {
                 }
                 guard let dragIndex else { return }
                 let angle = tracker.update(to: value.location, center: center, maxAngle: 360)
-                move(dragIndex, to: Int((angle / 360 * Double(Self.total) / 60).rounded()) * 60)
+                // 끄는 동안은 손끝을 그대로 따라간다(1초 = 0.6°). 분 단위로 끊으면 10분 원에서 36°씩 뚝뚝 건너뛰었다.
+                move(dragIndex, to: Int((angle / 360 * Double(Self.total)).rounded()))
             }
             .onEnded { _ in
+                if let dragIndex { settle(dragIndex) }
                 tracker.end()
                 dragIndex = nil
                 dragMissed = false
@@ -254,19 +257,37 @@ struct BlankStartPractice: View {
         }
     }
 
+    /// 끄는 동안의 자리(1초 단위). 놓으면 `settle` 이 본 다이얼과 같은 10초 단위로 맞춘다.
     private func move(_ index: Int, to seconds: Int) {
         guard bells.indices.contains(index) else { return }
-        let snapped = max(60, min(Self.total - 60, seconds))
-        // 다른 종이 선 자리로는 가지 않는다(겹치면 둘 다 집을 수 없다)
-        guard snapped != bells[index], !bells.contains(snapped) else { return }
-        // 종의 id 가 초라서, 그냥 바꾸면 옛 종이 녹고 새 종이 피어난다. 끄는 동안은 바로 따라와야 한다.
-        var transaction = Transaction()
-        transaction.disablesAnimations = true
-        withTransaction(transaction) { bells[index] = snapped }
+        let target = max(60, min(Self.total - 60, seconds))
+        // 다른 종 바로 옆으로는 가지 않는다(겹치면 둘 다 집을 수 없다)
+        guard target != bells[index],
+              !bells.indices.contains(where: { $0 != index && abs(bells[$0] - target) < 30 }) else { return }
+        let tickChanged = Self.snapped(target) != Self.snapped(bells[index])
+        setBell(index, to: target)
         didMove = true
         #if os(iOS)
-        UISelectionFeedbackGenerator().selectionChanged()
+        // 딸깍은 값이 바뀔 때만이다. 움직일 때마다 울리면 손이 저리다.
+        if tickChanged { UISelectionFeedbackGenerator().selectionChanged() }
         #endif
+    }
+
+    private static func snapped(_ seconds: Int) -> Int { Int((Double(seconds) / 10).rounded()) * 10 }
+
+    /// 손을 뗐다. 10초 단위로 맞춘다(많아야 3° 라 튀어 보이지 않는다).
+    private func settle(_ index: Int) {
+        guard bells.indices.contains(index) else { return }
+        let target = Self.snapped(bells[index])
+        guard target != bells[index], !bells.contains(target) else { return }
+        setBell(index, to: target)
+    }
+
+    /// 종의 id 가 초라서, 그냥 바꾸면 옛 종이 녹고 새 종이 피어난다. 끄는 동안은 바로 따라와야 한다.
+    private func setBell(_ index: Int, to seconds: Int) {
+        var transaction = Transaction()
+        transaction.disablesAnimations = true
+        withTransaction(transaction) { bells[index] = seconds }
     }
 
     private func run() {

@@ -97,6 +97,29 @@ final class OnboardingDemoTests: XCTestCase {
         XCTAssertEqual(stage(new: false, pref: .all), .everything)
     }
 
+    /// 어디에 쓰는지 답하면 그 자리에 맞는 기능이 **하나** 열린다: 세션 모드이거나, 다이얼에 올라가는 반복이거나.
+    func test_답한_자리마다_기능이_하나씩_열린다() {
+        for occasion in BlankStart.Occasion.allCases {
+            XCTAssertNotEqual(occasion.opensSession, occasion.setup != nil, "\(occasion)")
+        }
+        XCTAssertTrue(BlankStart.opensSessionEarly(occasionRaw: BlankStart.Occasion.presentation.rawValue))
+        XCTAssertFalse(BlankStart.opensSessionEarly(occasionRaw: BlankStart.Occasion.workout.rawValue))
+        // 답하지 않은 사람(건너뜀 · 기존 사용자)은 완주 횟수를 따른다
+        XCTAssertFalse(BlankStart.opensSessionEarly(occasionRaw: ""))
+    }
+
+    /// 올려 주는 설정은 다이얼이 받을 수 있는 모양이어야 한다(구간 둘, 종 하나, 여러 회).
+    func test_올려_주는_반복은_다이얼에_올라간다() {
+        for occasion in BlankStart.Occasion.allCases {
+            guard let setup = occasion.setup else { continue }
+            let dial = IntervalList.setup(from: setup.lengths)
+            XCTAssertNotNil(dial, "\(occasion)")
+            XCTAssertEqual(dial?.offsets.count, 1, "\(occasion)")
+            XCTAssertGreaterThan(setup.rounds, 1, "\(occasion)")
+        }
+        XCTAssertEqual(BlankStart.Occasion.study.setup?.rounds, Pomodoro.rounds)
+    }
+
     func test_복잡한지는_기존_사용자에게_한_번만_묻는다() {
         XCTAssertTrue(BlankStart.shouldAskComplexity(isNewInstall: false, preference: .automatic, alreadyAsked: false))
         XCTAssertFalse(BlankStart.shouldAskComplexity(isNewInstall: false, preference: .automatic, alreadyAsked: true))

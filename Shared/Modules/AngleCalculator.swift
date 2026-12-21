@@ -63,18 +63,26 @@ enum TimeMapper {
     //
     // 원 한 바퀴가 늘 60분이면 5분·10분짜리 타이머는 12시 근처 좁은 호에 종까지 몰려 잡기 어렵다
     // (10분 + 3분·1분 전 알림 = 60° 안에 노브 셋). 그래서 총 시간이 10분 이하면 **한 바퀴가 10분**이 된다.
-    // 8분 → 10분 원, 45분 → 60분 원. 60분을 넘으면 예전처럼 60분 원의 두 번째 바퀴(안쪽 줄)다.
+    // (기본값에서) 12분 → 15분 원, 45분 → 60분 원. 60분을 넘으면 예전처럼 60분 원의 두 번째 바퀴(안쪽 줄)다.
     //
     // ⚠️ 한 바퀴 길이를 받는 아래 변형들을 쓸 것. 받지 않는 위 함수들은 60분 원 고정이다(App Clip 이 쓴다).
     // ⚠️ 끄는 동안에는 바퀴 길이를 바꾸지 않는다 — 손가락 밑에서 좌표가 바뀌면 핸들이 튄다.
     //    손을 뗀 뒤에 맞춘다(`TimerScreenViewModel.dialLapSeconds`).
 
-    /// 짧은 타이머의 한 바퀴(10분)
-    static let shortLapSeconds = 600
+    /// 짧은 타이머의 한 바퀴. 총 시간이 이 아래면 원이 이 길이로 넓어진다.
+    /// 기본은 15분이고 설정 ▸ 화면에서 고른다(제보 2026-12-21: 10분은 너무 낮아 12분·15분 타이머가 60분 원에 몰렸다).
+    static let shortLapKey = "dial.shortLapSeconds"
+    static let defaultShortLapSeconds = 900
+    static let shortLapChoices = [300, 600, 900, 1200, 1800]
+
+    static var shortLapSeconds: Int {
+        let saved = UserDefaults.standard.integer(forKey: shortLapKey)
+        return shortLapChoices.contains(saved) ? saved : defaultShortLapSeconds
+    }
 
     /// 이 총 시간을 그릴 원의 한 바퀴 길이(초).
-    static func lapSeconds(fitting totalSeconds: Int) -> Int {
-        totalSeconds <= shortLapSeconds ? shortLapSeconds : secondsPerLap
+    static func lapSeconds(fitting totalSeconds: Int, shortLap: Int = shortLapSeconds) -> Int {
+        totalSeconds <= shortLap ? shortLap : secondsPerLap
     }
 
     /// 한 바퀴가 `lapSeconds` 인 원에서 초 → 각도. 두 바퀴까지.

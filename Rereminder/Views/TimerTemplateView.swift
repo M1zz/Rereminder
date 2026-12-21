@@ -8,6 +8,7 @@
 import Foundation
 import SwiftData
 import SwiftUI
+import LeeoKit
 
 struct TimerTemplateView: View {
     @Environment(\.dismiss) private var dismiss
@@ -54,7 +55,8 @@ struct TimerTemplateView: View {
 
     var body: some View {
         NavigationStack {
-            Group {
+            // ⚠️ `Group` 으로 묶지 말 것 — 아래 수식어가 가지마다 따로 붙어 도구 막대 버튼이 둘이 된다.
+            VStack(spacing: 0) {
                 if templates.isEmpty {
                     ContentUnavailableView(
                         "No saved templates",
@@ -84,6 +86,15 @@ struct TimerTemplateView: View {
             }
             .navigationTitle("Saved setups")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                // 지금 다이얼의 타이머를 링크로 보낸다. 받은 사람은 설치 없이 App Clip 으로 그대로 건다.
+                ToolbarItem(placement: .topBarTrailing) {
+                    if let link = TimerShareLink.url(mainSeconds: screenVM.normalizedCurrentConfig.mainSec,
+                                                     offsets: screenVM.normalizedCurrentConfig.offsets) {
+                        ShareLink(item: link, message: Text(shareMessage))
+                    }
+                }
+            }
             .safeAreaInset(edge: .bottom) {
                 if !canRememberSetup {
                     Button {
@@ -184,6 +195,9 @@ struct TimerTemplateView: View {
         }
     }
 
+    /// 링크와 함께 가는 한 줄 — 친구에게 소개하기와 같은 말이다.
+    private var shareMessage: String { LeeoShareText.message(appName: RereminderSpec.displayName) }
+
     private func detailText(mainSeconds: Int, offsets: [Int]) -> String {
         ([TimeMapper.durationText(mainSeconds)] + offsets.sorted().map(AlertPresets.label)).joined(separator: " · ")
     }
@@ -195,49 +209,22 @@ struct TimerTemplateView: View {
             onSelect(timer)
             dismiss()
         } label: {
-            HStack(spacing: DSSpacing.md) {
+            HStack(alignment: .top, spacing: DSSpacing.lg) {
                 // 어떤 타이머인지 이름보다 먼저 모양으로 보인다
                 OnboardingDemoRing(totalSeconds: max(1, timer.mainSeconds),
-                                   alerts: timer.prealertOffsetsSec.filter { $0 < timer.mainSeconds },
-                                   elapsed: 0, size: 52, showsTime: false)
-                    .padding(DSSpacing.xxs)
+                                   alerts: alerts(of: timer),
+                                   elapsed: 0, size: 68, showsTime: false)
+                    .padding(DSSpacing.xs)
                     .accessibilityHidden(true)
 
-                VStack(alignment: .leading, spacing: DSSpacing.xs) {
-                    // 1행: 템플릿 이름이 주인공, 라벨은 색 칩으로 보조
-                    HStack(spacing: DSSpacing.sm) {
-                        Text(timer.displayName)
-                            .font(DSFont.body.weight(.semibold))
-                            .foregroundStyle(.primary)
-                            .lineLimit(1)
-                            // 직접 붙인 긴 이름은 끝을 줄이고, 살짝 넘치면 간격을 좁혀 끝까지 보인다.
-                            .truncationMode(.tail)
-                            .allowsTightening(true)
-
-                        if !timer.label.isEmpty {
-                            Text(timer.displayLabel)
-                                .font(DSFont.caption)
-                                .fontWeight(.semibold)
-                                .padding(.horizontal, DSSpacing.sm)
-                                .padding(.vertical, DSSpacing.xxs + 1)
-                                .background(Color(hex: timer.colorHex).opacity(0.2))
-                                .foregroundStyle(Color(hex: timer.colorHex))
-                                .cornerRadius(DSRadius.sm)
-                        }
-                    }
-
-                    // 2행: 시간과 알림을 다이얼 줄과 같은 말로.
-                    // 앱이 지은 이름은 그 자체가 시간과 알림이라 같은 말을 한 번 더 적지 않는다.
-                    if !Timer.isGeneratedName(timer.name) {
-                        Text(detailText(mainSeconds: timer.mainSeconds, offsets: timer.prealertOffsetsSec))
-                            .font(.body)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(1)
-                    }
+                VStack(alignment: .leading, spacing: DSSpacing.sm) {
+                    rowTitle(for: timer)
+                    alertChips(for: timer)
+                    rowExtras(for: timer)
                 }
                 .accessibilityElement(children: .combine)
 
-                Spacer()
+                Spacer(minLength: 0)
 
                 // 즐겨찾기 아이콘
                 Button {
@@ -263,6 +250,9 @@ struct TimerTemplateView: View {
             } label: {
                 Label("Edit", systemImage: "pencil")
             }
+            if let link = TimerShareLink.url(mainSeconds: timer.mainSeconds, offsets: timer.prealertOffsetsSec) {
+                ShareLink(item: link, message: Text(shareMessage))
+            }
             Button(role: .destructive) {
                 delete(timer)
             } label: {
@@ -284,6 +274,103 @@ struct TimerTemplateView: View {
                 Image(systemName: "trash")
             }
         }
+    }
+
+    // MARK: - 줄의 내용
+    //
+    // 예전 줄은 "Main 10 min / Pre-alert 3 min, 1 min" 한 줄에 전부 몰려 있어 읽히지 않았다(제보 2026-12-21).
+    // 지금은 한 줄에 한 가지다: 얼마짜리인가 → 언제 울리나(링과 같은 색) → 반복·구간 → 얼마나 써 왔나.
+
+    private func alerts(of timer: Timer) -> [Int] {
+        timer.prealertOffsetsSec.filter { $0 > 0 && $0 < timer.mainSeconds }.sorted(by: >)
+    }
+
+    /// 얼마짜리 타이머인가. 직접 붙인 이름이 있으면 이름이 먼저고 시간이 그 옆에 선다.
+    @ViewBuilder
+    private func rowTitle(for timer: Timer) -> some View {
+        let duration = TimeMapper.durationText(timer.mainSeconds)
+        let isNamed = !Timer.isGeneratedName(timer.name)
+        VStack(alignment: .leading, spacing: DSSpacing.xxs) {
+            HStack(spacing: DSSpacing.sm) {
+                Text(isNamed ? timer.displayName : duration)
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(1)
+                    .allowsTightening(true)
+                if !timer.label.isEmpty {
+                    Text(timer.displayLabel)
+                        .font(DSFont.caption)
+                        .fontWeight(.semibold)
+                        .padding(.horizontal, DSSpacing.sm)
+                        .padding(.vertical, DSSpacing.xxs + 1)
+                        .background(Color(hex: timer.colorHex).opacity(0.2))
+                        .foregroundStyle(Color(hex: timer.colorHex))
+                        .cornerRadius(DSRadius.sm)
+                }
+            }
+            if isNamed {
+                Text(duration)
+                    .font(.body)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    /// 언제 울리나. 종마다 한 칩, 색은 링의 그 종과 같다. 많으면 다음 줄로 넘어간다.
+    @ViewBuilder
+    private func alertChips(for timer: Timer) -> some View {
+        let list = alerts(of: timer)
+        if list.isEmpty {
+            Text("No alerts")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        } else {
+            ChipFlow(spacing: DSSpacing.xs) {
+                ForEach(list, id: \.self) { offset in
+                    let color = SectionPalette.color(AlertPresets.bellSectionIndex(of: offset, among: Set(list)))
+                    Label(AlertPresets.label(offset), systemImage: "bell.fill")
+                        .labelStyle(.titleAndIcon)
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(color.onGlass)
+                        .padding(.horizontal, DSSpacing.sm)
+                        .padding(.vertical, DSSpacing.xxs + 1)
+                        .background(Capsule().fill(color.opacity(0.14)))
+                }
+            }
+        }
+    }
+
+    /// 있을 때만 서는 줄들: 반복, 구간 이름(세션), 써 온 만큼.
+    @ViewBuilder
+    private func rowExtras(for timer: Timer) -> some View {
+        let names = timer.sections.map(\.name).filter { !$0.isEmpty }
+        VStack(alignment: .leading, spacing: DSSpacing.xxs) {
+            if timer.rounds > 1 {
+                Label(String(localized: "Repeats \(timer.rounds) times"), systemImage: "repeat")
+            }
+            if !names.isEmpty {
+                Label(names.joined(separator: " · "), systemImage: FeatureLesson.session.symbol)
+                    .lineLimit(1)
+            }
+            if let usage = usageText(for: timer) {
+                Label(usage, systemImage: "clock.arrow.circlepath")
+            }
+        }
+        .font(.footnote)
+        .foregroundStyle(.secondary)
+    }
+
+    /// "12번 · 마지막 사용 3일 전". 써 본 적 없으면 줄이 없다.
+    private func usageText(for timer: Timer) -> String? {
+        var parts: [String] = []
+        if timer.usageCount > 0 { parts.append(String(localized: "\(timer.usageCount) times")) }
+        if let last = timer.lastUsedAt {
+            let formatter = RelativeDateTimeFormatter()
+            formatter.unitsStyle = .full
+            parts.append(String(format: String(localized: "Last active %@"),
+                                formatter.localizedString(for: last, relativeTo: Date())))
+        }
+        return parts.isEmpty ? nil : parts.joined(separator: " · ")
     }
 
     private func startEdit(_ timer: Timer) {
@@ -394,4 +481,41 @@ struct TimerTemplateView: View {
         }
     }
 
+}
+
+/// 칩을 왼쪽부터 놓고, 폭이 모자라면 다음 줄로 넘긴다.
+private struct ChipFlow: Layout {
+    var spacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let rows = arrange(subviews, width: proposal.width ?? .infinity)
+        return CGSize(width: rows.map(\.width).max() ?? 0,
+                      height: rows.map(\.height).reduce(0, +) + spacing * CGFloat(max(0, rows.count - 1)))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        var y = bounds.minY
+        for row in arrange(subviews, width: bounds.width) {
+            var x = bounds.minX
+            for index in row.indices {
+                let size = subviews[index].sizeThatFits(.unspecified)
+                subviews[index].place(at: CGPoint(x: x, y: y), proposal: ProposedViewSize(size))
+                x += size.width + spacing
+            }
+            y += row.height + spacing
+        }
+    }
+
+    private func arrange(_ subviews: Subviews, width: CGFloat) -> [(indices: [Int], width: CGFloat, height: CGFloat)] {
+        var rows: [(indices: [Int], width: CGFloat, height: CGFloat)] = []
+        for index in subviews.indices {
+            let size = subviews[index].sizeThatFits(.unspecified)
+            if let last = rows.last, last.width + spacing + size.width <= width {
+                rows[rows.count - 1] = (last.indices + [index], last.width + spacing + size.width, max(last.height, size.height))
+            } else {
+                rows.append(([index], size.width, size.height))
+            }
+        }
+        return rows
+    }
 }

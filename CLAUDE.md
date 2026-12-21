@@ -1325,6 +1325,21 @@ false 를 적었다. 그런데 `Transaction.currentEntitlements` 는 **App Store
 - ⚠️ 알림 권한은 그림이 끝난 뒤에 묻는다(`finishIntro`). 그림 위에 시스템 창을 띄우지 말 것.
 - 체험 타이머(`OnboardingDemoTimer`)는 진짜 타이머가 아니다. 시뮬레이터를 다시 깔아도 iCloud 동기화로 돌던 타이머가 되살아날 수 있으니 확인할 때 헷갈리지 말 것.
 
+### 2026-12-21 에 바뀐 것 (위 절들보다 이쪽이 맞다)
+- **"어디에 쓰나요"는 해 보기 뒤에 묻는다**(`Views/Onboarding/OccasionQuestion.swift`, `BlankStart.Occasion`). 그림 앞에서 묻지 말 것 — 아직 아무것도 못 본 사람이다.
+  답에 따라 하나가 열린다: 발표·수업·회의 → 세션 모드가 아래 막대에 바로(`opensSessionEarly`), 운동 → 1:00 + 0:30 × 8, 공부 → 뽀모도로가 다이얼에 올라간다(`loadRounds`, 해 보기에서 고른 종을 덮는다).
+  건너뛸 수 있고, 다시 보기(`IntroReplayView`)에는 없다. 지표 `occasion_picked:<답>`. 확인: DEBUG `-introQuestion YES`. 시험 `testOccasionQuestionComesAfterIntro`.
+- **해 보기의 종은 끄는 동안 1초 단위로 따라오고 놓을 때 10초에 붙는다.** 60초 단위로 옮기면 10분 원에서 36° 씩 뛰어 뚝딱거렸다.
+- **종료 종**(`Views/Components/FinishBell.swift`): 도는 동안 12시에 마지막 구간 색 종이 선다(끝에 울린다는 표시, 옮길 수 없다). 누르면 그 자리에서 "끝나면 알람으로 울리기"(AlarmKit, 설정과 같은 키)를 켠다.
+  도는 중에 바꾸면 `TimerEngine.refreshFinishDelivery()` 가 알림을 다시 깐다. 맥·visionOS 는 표시만.
+- **원의 짧은 한 바퀴는 15분이 기본이고 설정 ▸ 화면에서 고른다**(5·10·15·20·30분, `TimeMapper.shortLapSeconds`, 키 `dial.shortLapSeconds`). 위 "원의 한 바퀴 길이" 절의 10분은 이 값으로 읽을 것.
+- **저장한 설정 줄**(`TimerTemplateView.templateRow`): 큰 링 + 시간 + 종마다 구간 색 칩 + 반복·구간 이름·쓴 횟수. ⚠️ 시트 본문을 `Group` 으로 묶지 말 것(도구 막대 버튼이 둘이 됐다).
+- **타이머를 링크로 보내기**(`Modules/TimerShareLink.swift`): 🔖 시트 오른쪽 위(지금 다이얼) · 줄을 길게 눌러(저장한 설정). 주소는 초대 페이지 + `?minutes=&seconds=&alerts=`, 읽는 쪽은 `ClipTimerViewModel.handle`.
+  ⚠️ `minutes` 는 이미 나간 클립이 읽는 이름이라 빼지 말 것. 새 클립이 나가기 전에는 받은 쪽이 시간(분)만 맞고 알림 자리는 자동 배분이다. 클립은 120분까지, 반복·구간 이름은 못 싣는다.
+  ⚠️ 본 앱이 깔린 사람이 링크를 열면 클립이 아니라 초대 페이지다(본 앱은 이 주소를 받지 않는다). 시험 `TimerShareLinkTests`.
+- **기기 안내 화면에 앱 링크**(`DeviceConnectionHelpView.linkSection`): 복사 · 공유. 맥·워치 앱은 같은 App Store 페이지다.
+- **설정 첫 화면 순서**: 요금제 → 모든 기능 보기 → 알림 → 화면(모드·테마·원 기준) → 기록·내 기기 → 단축어·백업·데이터 → 도움말(안내·활용법·문제) → 의견 보내기·보낸 의견·친구에게 소개 → 더 보기 → 버전. 한 칸에는 한 가지만.
+
 ### 화면 모드 — 기본값은 기기 설정을 따른다
 `ThemeManager.appearanceMode` 의 기본값은 `system` 이다(고른 적 없는 설치). 예전에는 `"dark"` 고정이라 기기를 라이트로 쓰는 사람에게도 배경이 언제나 검정이었다.
 설정 ▸ 화면 모드에서 고른 값은 그대로다. ⚠️ 새 화면은 `Color(.systemBackground)` 같은 시스템 색을 쓸 것. 검정·흰색을 박으면 한쪽 모드에서 깨진다.

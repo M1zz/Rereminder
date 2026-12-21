@@ -100,6 +100,14 @@ struct TimerUnifiedView: View {
 
     @State private var showHistory = false
     @State private var templatesLessonPending = false
+    /// 해 보기에서 고른 종들. 값이 있는 동안 "어디에 쓰나요"를 묻는다.
+    #if DEBUG
+    /// 화면 확인용: `-introQuestion YES` 로 그림과 해 보기를 건너뛰고 질문부터 연다.
+    @State private var practicedAlerts: [Int]? = UserDefaults.standard.bool(forKey: "introQuestion") ? [180, 60] : nil
+    #else
+    @State private var practicedAlerts: [Int]?
+    #endif
+    @AppStorage(BlankStart.occasionKey) private var occasionRaw = ""
     #if DEBUG
     /// 화면 확인용: `-introPractice YES` 로 그림을 건너뛰고 해 보기부터 연다.
     @State private var showIntroPractice = UserDefaults.standard.bool(forKey: "introPractice")
@@ -281,8 +289,16 @@ struct TimerUnifiedView: View {
             .overlay {
                 if showOnboarding {
                     Group {
-                        if showIntroPractice {
-                            BlankStartPractice(onFinish: finishIntro)
+                        if let practiced = practicedAlerts {
+                            // 그림도 해 보기도 마쳤다. 이제 어디에 쓸지 묻고, 그 자리에 맞는 기능을 연다.
+                            OccasionQuestion { finishIntro(alerts: practiced, occasion: $0) }
+                                .transition(.opacity)
+                        } else if showIntroPractice {
+                            BlankStartPractice(onFinish: { alerts in
+                                // 건너뛴 사람에게는 묻지 않는다. 나가려는 사람을 한 번 더 붙잡는 일이다.
+                                guard let alerts else { return finishIntro(alerts: nil, occasion: nil) }
+                                withAnimation(.easeInOut(duration: 0.35)) { practicedAlerts = alerts }
+                            })
                                 .transition(.opacity)
                         } else {
                             BlankStartIntro(onFinish: {
@@ -587,7 +603,9 @@ struct TimerUnifiedView: View {
         ToolbarItem(placement: .bottomBar) {
             // 백지로 시작한 사람에게는 단계마다 하나씩 열린다(`BlankStart`).
             // ⚠️ 세션 모드에 들어가 있으면 단계와 상관없이 둔다. 없으면 나올 길이 없다.
-            if stage >= .session || screenVM.currentMode == .presentation {
+            // 말하는 자리(발표·수업·회의)에 쓴다고 답한 사람에게는 처음부터 있다.
+            if stage >= .session || BlankStart.opensSessionEarly(occasionRaw: occasionRaw)
+                || screenVM.currentMode == .presentation {
                 // 판정(실행 중 차단·무료 횟수·페이월)은 예전 그대로 `modeBinding` 한 곳이 한다.
                 Toggle(isOn: Binding(
                     get: { modeBinding.wrappedValue == .presentation },
@@ -789,7 +807,8 @@ struct TimerUnifiedView: View {
     }
 
     /// 첫 실행을 끝냈다. 해 보기에서 고른 자리를 진짜 다이얼에 올리고, 알림 권한은 여기서 묻는다.
-    private func finishIntro(alerts: [Int]?) {
+    /// - Parameter occasion: 마친 뒤 답한 "어디에 쓰나요". 그 자리에 맞는 기능 하나를 연다(`BlankStart.Occasion`).
+    private func finishIntro(alerts: [Int]?, occasion: BlankStart.Occasion?) {
         if let alerts {
             // 해 보기에서 전부 지웠으면 빈 다이얼이다 — 그것도 그 사람이 고른 것이다
             screenVM.selectedOffsets = Set(alerts)
@@ -798,6 +817,22 @@ struct TimerUnifiedView: View {
         } else {
             AnalyticsManager.log(.onboardingSkipped(page: 0))
         }
+        if let occasion {
+            // 세션 모드는 아래 막대에 바로 서고(`occasionRaw`), 반복·뽀모도로는 다이얼에 올라간다.
+            occasionRaw = occasion.rawValue
+            if let setup = occasion.setup {
+                screenVM.loadRounds(lengths: setup.lengths, rounds: setup.rounds)
+            }
+            ActivityReporter.log("occasion_picked:\(occasion.rawValue)")
+            // 덮개가 걷힌 뒤에 말한다. 무엇이 열렸는지는 질문의 그 줄과 같은 말이다.
+            let message = occasion.opensSession
+                ? String(localized: "Session Mode is now in the bottom bar")
+                : occasion.opens
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) {
+                toast.show(Toast(message, duration: 4.0))
+            }
+        }
+        practicedAlerts = nil
         UserDefaults.standard.set(true, forKey: "hasSeenOnboarding")
         withAnimation(.easeOut(duration: 0.35)) { showOnboarding = false }
         // 맥은 알림 권한을 안내의 첫 장에서 이유와 함께 묻는다 — 시스템 창만 덩그러니 띄우면 거절하기 쉽다.
@@ -830,7 +865,7 @@ struct TimerUnifiedView: View {
             let learned = Set(FeatureLesson.allCases.filter(\.isLearned))
             if let lesson = BlankStart.dueLesson(completions: completions, learned: learned) {
                 presentLessonIfDue(lesson)
-            } else if completions == 3, stage == .session {
+            } else if completions == 3, stage == .session, !BlankStart.opensSessionEarly(occasionRaw: occasionRaw) {
                 // 세션 모드는 필요한 사람만 쓴다. 온 화면 수업 대신 생긴 자리만 알린다.
                 toast.show(Toast(String(localized: "Session Mode is now in the bottom bar"), duration: 3.0))
             }

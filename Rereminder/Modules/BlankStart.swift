@@ -89,6 +89,43 @@ enum BlankStart {
 
     static var completions: Int { UserDefaults.standard.integer(forKey: completionsKey) }
 
+    // MARK: - 어디에 쓰나요
+
+    static let occasionKey = "blankStart.occasion"
+
+    /// 첫 실행의 그림과 해 보기를 **마친 뒤에** 묻는 "어디에 쓰나요"의 답.
+    /// 답한 자리에 맞는 기능 하나를 먼저 열어 준다: 말하는 자리는 세션 모드, 몸과 머리를 쓰는 자리는 반복.
+    ///
+    /// ⚠️ 그림보다 먼저 묻지 않는다(제보 2026-12-21). 무슨 앱인지 보기도 전에 받은 질문에는 답할 근거가 없다.
+    /// ⚠️ 여는 것은 답마다 하나다. 여러 개를 한꺼번에 열면 백지로 시작한 뜻이 없어진다.
+    enum Occasion: String, CaseIterable, Identifiable {
+        case presentation, lesson, meeting, workout, study
+
+        var id: String { rawValue }
+
+        /// 세션 모드(구간 이름·대본)를 완주 횟수를 기다리지 않고 바로 연다.
+        var opensSession: Bool {
+            switch self {
+            case .presentation, .lesson, .meeting: return true
+            case .workout, .study: return false
+            }
+        }
+
+        /// 다이얼에 올려 줄 한 회의 구간 길이와 반복 횟수. 세션 모드를 여는 자리는 nil 이다(해 보기에서 고른 종이 그대로 선다).
+        var setup: (lengths: [Int], rounds: Int)? {
+            switch self {
+            case .workout: return ([60, 30], 8)            // 운동 1분 + 휴식 30초, 12분
+            case .study: return (Pomodoro.lengths, Pomodoro.rounds)
+            case .presentation, .lesson, .meeting: return nil
+            }
+        }
+    }
+
+    /// 답한 자리 때문에 세션 모드가 이미 열려 있는가. 뷰는 `occasionKey` 를 `@AppStorage` 로 들고 이걸 부른다.
+    static func opensSessionEarly(occasionRaw: String) -> Bool {
+        Occasion(rawValue: occasionRaw)?.opensSession == true
+    }
+
     // MARK: - 다음에 배울 것
 
     /// 지금 배울 수업. 양보해서 놓친 수업은 다음 완주에 온다. 세션 모드는 들어갈 때 배운다. **순수 함수.**

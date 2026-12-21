@@ -281,8 +281,6 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		1EB5E7A4849ECC9CDF105D7C /* RereminderUITests/QA */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
 			path = RereminderUITests/QA;
 			sourceTree = "<group>";
 		};
@@ -311,8 +309,6 @@
 		};
 		2B302B0B2E4375150089A14A /* RereminderWatch */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
 			path = RereminderWatch;
 			sourceTree = "<group>";
 		};
@@ -334,8 +330,6 @@
 		};
 		7E57AB022F30000000000002 /* RereminderTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
 			path = RereminderTests;
 			sourceTree = "<group>";
 		};
@@ -349,8 +343,6 @@
 		};
 		AA10AB022F20C00000000002 /* RereminderMenuBar */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
 			path = RereminderMenuBar;
 			sourceTree = "<group>";
 		};

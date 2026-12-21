@@ -218,6 +218,16 @@ final class TimerEngine {
         state = r > 0 ? .running : .overtime
     }
 
+    /// 끝을 알리는 방식(알람으로 울리기)이 **도는 중에** 바뀌었다. 남은 알림을 지금 설정으로 다시 깐다.
+    /// 멈춰 있을 때는 깔린 것이 없다 — 재개가 그때의 설정으로 깐다.
+    func refreshFinishDelivery() {
+        guard state == .running, let cfg = config, let endDate else { return }
+        let remaining = endDate.timeIntervalSinceNow * timeMultiplier
+        guard remaining > 0 else { return }
+        cancelScheduledNotifications()
+        scheduleNotifications(elapsed: cfg.totalDuration - remaining)
+    }
+
     /// - Parameter acknowledgeOtherDevices: 다른 기기에도 "확인했다"를 보내는가. 다른 기기가 이미 멈추고 보낸 정지를
     ///   따라 멈출 때는 false — 그 기기는 이미 모두에게 알렸고, 되돌려 보내면 늦게 도착해 그 기기에서 곧바로 건
     ///   다음 타이머의 되풀이까지 걷을 수 있다.

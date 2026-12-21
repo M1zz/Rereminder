@@ -57,6 +57,7 @@ struct NoticeSettingView: View {
 
     // 연결 상태 — 워치는 WatchConnectivity가 실시간으로, 맥은 iCloud에 남긴 표시로 알아낸다.
     @ObservedObject private var watchLink = WatchConnectivityManager.shared
+    @AppStorage(TimeMapper.shortLapKey) private var shortLapSeconds = TimeMapper.defaultShortLapSeconds
     @AppStorage(BlankStart.completionsKey) private var blankStartCompletions = 0
     @AppStorage(BlankStart.preferenceKey) private var blankStartPreference = BlankStart.Preference.automatic.rawValue
 
@@ -79,7 +80,9 @@ struct NoticeSettingView: View {
     @State private var versionTapCount = 0
 
     // ⚠️ **첫 화면에는 자주 쓰는 것만 둔다.** 줄이 쌓이면 찾는 줄이 묻힌다.
-    //    요금제 → 알림 → 화면 → 기록·기기 → 도움, 나머지는 한 겹 안쪽(`alertsPage`·`devicesPage`·`morePage`).
+    //    요금제(돈) → 알림 → 화면 → 기록·기기 → 내 것(단축어·백업·데이터) → 도움말(읽는 것) → 의견·소개(말 거는 것) → 더 보기.
+    //    한 칸에는 한 가지만 둔다(2026-12-21: 도움말 칸에 단축어·백업·의견·더 보기가 섞여 있었다).
+    //    나머지는 한 겹 안쪽(`alertsPage`·`devicesPage`·`morePage`).
     // ⚠️ 의견 보내기는 첫 화면에 둔다 — 안쪽에 묻으면 불만이 있는 사람이 찾지 못한다.
     var body: some View {
         Form {
@@ -141,6 +144,15 @@ struct NoticeSettingView: View {
                             .frame(width: 20, height: 20)
                     }
                 }
+
+                // 총 시간이 이 아래면 원 한 바퀴가 이 길이로 넓어진다(`TimeMapper.shortLapSeconds`).
+                Picker(selection: $shortLapSeconds) {
+                    ForEach(TimeMapper.shortLapChoices, id: \.self) { seconds in
+                        Text(TimeMapper.durationText(seconds)).tag(seconds)
+                    }
+                } label: {
+                    Label("Zoom in the dial under", systemImage: "plus.magnifyingglass")
+                }
             }
 
             Section {
@@ -162,7 +174,53 @@ struct NoticeSettingView: View {
                 }
             }
 
+            // 이 기기에 있는 내 것: 단축어 · 백업 · 데이터. 예전에는 도움말 밑에 섞여 있어 도움말이 잡동사니 칸이 됐다.
+            Section {
+                // Siri와 단축어 — 이 앱의 단축어 이름과 Siri 에게 할 말 (LeeoKit)
+                if !LeeoShortcuts.current.isEmpty {
+                    NavigationLink { LeeoShortcutsView(appName: RereminderSpec.displayName) } label: {
+                        Label(LeeoShortcutsText.entry, systemImage: "square.2.layers.3d")
+                    }
+                }
+                // 백업 및 복원 (LeeoKit 금고) — 문구는 LeeoKit 이 언어마다 갖고 있다.
+                NavigationLink { LeeoVaultView(appName: RereminderSpec.displayName) } label: {
+                    Label(LeeoVaultText.entry, systemImage: "externaldrive.badge.timemachine")
+                }
+                // 내 데이터는 어디에 — 무엇이 어디에 있는지, 개발자에게 보내는 것을 끄는 스위치 (LeeoKit)
+                LeeoDataPromiseLink<RereminderSpec>()
+            }
+
             helpSection
+
+            // 개발자에게, 친구에게 — 말을 거는 줄들. 도움말(읽는 것)과 섞지 않는다.
+            Section(footer: Text("The developer reads every message. Tell us what you need or what felt off.")) {
+                Button {
+                    showFeedback = true
+                } label: {
+                    HStack {
+                        Label("Send Feedback", systemImage: "envelope.fill")
+                        Spacer()
+                        Image(systemName: "chevron.forward")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .foregroundStyle(.primary)
+
+                // 보낸 의견 · 답장 · 채택 선물 — 보낸 의견이 있을 때만 선다 (LeeoKit)
+                LeeoSentFeedbackRow<RereminderSpec>()
+
+                // 친구에게 소개하기 — 받은 사람은 App Clip 으로 설치 없이 바로 써 본다.
+                ShareAppRow()
+            }
+
+            Section {
+                NavigationLink {
+                    morePage
+                } label: {
+                    Label("More", systemImage: "ellipsis.circle")
+                }
+            }
 
             Section(header: Text("Info")) {
                 HStack {
@@ -352,9 +410,6 @@ struct NoticeSettingView: View {
             // 응원도 같은 칸 — 돈 이야기는 여기 모여 있다(클립키보드와 같다). 상품이 App Store 에서 와야 선다.
             GiftAndTipSection()
 
-            // 친구에게 소개하기 — 받은 사람은 App Clip 으로 설치 없이 바로 써 본다.
-            ShareAppRow()
-
             // 평생을 가진 사람은 되돌릴 구매가 없다. 나머지는 칸 끝에 복원을 둔다.
             if !(StoreManager.storedPurchaseFlag || StoreManager.isGrandfathered) {
                 Button {
@@ -409,43 +464,6 @@ struct NoticeSettingView: View {
                 TroubleshootingView { showFeedback = true }
             } label: {
                 Label("Having a problem?", systemImage: "wrench.and.screwdriver.fill")
-            }
-
-            Button {
-                showFeedback = true
-            } label: {
-                HStack {
-                    Label("Send Feedback", systemImage: "envelope.fill")
-                    Spacer()
-                    Image(systemName: "chevron.forward")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                }
-            }
-            .foregroundStyle(.primary)
-
-            // 보낸 의견 · 답장 · 채택 선물 — 보낸 의견이 있을 때만 선다 (LeeoKit)
-            LeeoSentFeedbackRow<RereminderSpec>()
-
-            // Siri와 단축어 — 이 앱의 단축어 이름과 Siri 에게 할 말 (LeeoKit)
-            if !LeeoShortcuts.current.isEmpty {
-                NavigationLink { LeeoShortcutsView(appName: RereminderSpec.displayName) } label: {
-                    Label(LeeoShortcutsText.entry, systemImage: "square.2.layers.3d")
-                }
-            }
-
-            // 백업 및 복원 (LeeoKit 금고) — 문구는 LeeoKit 이 언어마다 갖고 있다.
-            NavigationLink { LeeoVaultView(appName: RereminderSpec.displayName) } label: {
-                Label(LeeoVaultText.entry, systemImage: "externaldrive.badge.timemachine")
-            }
-
-            // 내 데이터는 어디에 — 무엇이 어디에 있는지, 개발자에게 보내는 것을 끄는 스위치 (LeeoKit)
-            LeeoDataPromiseLink<RereminderSpec>()
-
-            NavigationLink {
-                morePage
-            } label: {
-                Label("More", systemImage: "ellipsis.circle")
             }
         }
     }

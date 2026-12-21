@@ -147,16 +147,24 @@ final class ClipTimerViewModel: ObservableObject {
 
     // MARK: - App Clip 호출 URL
 
-    /// `https://.../clip?minutes=30` 형태의 호출 URL에서 시작 시간을 읽는다.
+    /// 호출 URL 에서 타이머를 읽는다: `?seconds=900&alerts=300,60` (예전 링크는 `?minutes=15`).
+    /// 본 앱이 🔖 시트에서 만드는 링크(`TimerShareLink`)와 같은 이름이다 — 한쪽만 바꾸지 말 것.
     /// 값이 없거나 범위를 벗어나면 기본값(30분)을 유지한다.
     func handle(invocationURL: URL?) {
         guard let invocationURL,
-              let components = URLComponents(url: invocationURL, resolvingAgainstBaseURL: false),
-              let raw = components.queryItems?.first(where: { $0.name == "minutes" })?.value,
-              let minutes = Int(raw),
-              (1...120).contains(minutes) else { return }
+              let items = URLComponents(url: invocationURL, resolvingAgainstBaseURL: false)?.queryItems else { return }
+        func value(_ name: String) -> String? { items.first { $0.name == name }?.value }
 
-        selectDuration(minutes * 60)
+        let seconds = value("seconds").flatMap { Int($0) } ?? value("minutes").flatMap { Int($0) }.map { $0 * 60 }
+        guard let seconds, (10...120 * 60).contains(seconds) else { return }
+        selectDuration(seconds)
+
+        // 보낸 사람이 정한 알림 자리. 있으면 자동 배분 대신 그대로 쓴다.
+        let alerts = (value("alerts") ?? "").split(separator: ",").compactMap { Int($0) }
+            .filter { $0 > 0 && $0 < totalSeconds }
+        guard !alerts.isEmpty else { return }
+        alertOffsets = Array(Set(alerts)).sorted(by: >).prefix(8).map { $0 }
+        hasCustomizedAlerts = true
     }
 
     // MARK: - Private

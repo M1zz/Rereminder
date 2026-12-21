@@ -553,14 +553,21 @@ final class TimerScreenViewModel: ObservableObject {
         return true
     }
 
-    /// 포모도로(`Pomodoro`)를 다이얼에 올리고 바로 건다 — 메뉴 막대·시작 버튼 메뉴에서 고를 때.
-    func startPomodoro() {
-        guard let setup = IntervalList.setup(from: Pomodoro.lengths) else { return }
-        rounds = Pomodoro.rounds
+    /// 구간 길이 한 회와 반복 횟수를 다이얼에 올린다. 걸지는 않는다.
+    @discardableResult
+    func loadRounds(lengths: [Int], rounds count: Int) -> Bool {
+        guard let setup = IntervalList.setup(from: lengths) else { return false }
+        rounds = count
         // 앞서 쓰던 구간 이름·대본은 이 설정의 것이 아니다 — 템플릿을 불러올 때처럼 갈아 끼운다.
         sectionNames = [:]
         sectionScripts = [:]
         applyRepeatConfig(mainSec: setup.total, offsets: Array(setup.offsets), toast: false)
+        return true
+    }
+
+    /// 포모도로(`Pomodoro`)를 다이얼에 올리고 바로 건다 — 메뉴 막대·시작 버튼 메뉴에서 고를 때.
+    func startPomodoro() {
+        guard loadRounds(lengths: Pomodoro.lengths, rounds: Pomodoro.rounds) else { return }
         ActivityReporter.log("pomodoro_started")
         start()
     }

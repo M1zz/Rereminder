@@ -16,12 +16,34 @@ final class DialLapTests: XCTestCase {
 
     // MARK: - 한 바퀴 길이 고르기
 
+    /// 아래 시험들은 10분 원을 기준으로 적혀 있다. 짧은 원의 길이는 설정이라 여기서 못박는다.
+    override func setUp() {
+        super.setUp()
+        UserDefaults.standard.set(600, forKey: TimeMapper.shortLapKey)
+    }
+
+    override func tearDown() {
+        UserDefaults.standard.removeObject(forKey: TimeMapper.shortLapKey)
+        super.tearDown()
+    }
+
     func test_lap_followsTotalTime() {
         XCTAssertEqual(TimeMapper.lapSeconds(fitting: 8 * 60), 600, "8분이면 10분 원")
         XCTAssertEqual(TimeMapper.lapSeconds(fitting: 10 * 60), 600, "10분도 10분 원(꽉 찬 한 바퀴)")
         XCTAssertEqual(TimeMapper.lapSeconds(fitting: 10 * 60 + 10), 3600, "10분을 넘으면 60분 원")
         XCTAssertEqual(TimeMapper.lapSeconds(fitting: 45 * 60), 3600, "45분이면 60분 원")
         XCTAssertEqual(TimeMapper.lapSeconds(fitting: 90 * 60), 3600, "60분을 넘어도 60분 원의 두 번째 바퀴다")
+    }
+
+    /// 고른 적 없으면 15분 아래에서 원이 넓어진다. 고른 값이 목록에 없으면 기본값이다.
+    func test_shortLap_defaultsToFifteenMinutes_andFollowsTheSetting() {
+        UserDefaults.standard.removeObject(forKey: TimeMapper.shortLapKey)
+        XCTAssertEqual(TimeMapper.lapSeconds(fitting: 12 * 60), 900, "12분이면 15분 원")
+        XCTAssertEqual(TimeMapper.lapSeconds(fitting: 15 * 60 + 10), 3600)
+        UserDefaults.standard.set(1800, forKey: TimeMapper.shortLapKey)
+        XCTAssertEqual(TimeMapper.lapSeconds(fitting: 25 * 60), 1800, "30분으로 고르면 25분도 넓은 원")
+        UserDefaults.standard.set(777, forKey: TimeMapper.shortLapKey)
+        XCTAssertEqual(TimeMapper.shortLapSeconds, TimeMapper.defaultShortLapSeconds)
     }
 
     // MARK: - 각도 ↔ 시간

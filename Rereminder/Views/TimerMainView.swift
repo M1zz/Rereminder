@@ -126,6 +126,8 @@ struct TimerMainView: View {
     @ObservedObject private var tipAsk = TipAskCenter.shared
     /// 알림 권한 — 꺼져 있으면 원 아래에 "화면을 끄면 안 울린다" 한 줄이 선다(`NotificationOffNotice`).
     @EnvironmentObject var appStateManager: AppStateManager
+    /// 관찰이 목적 — 설정에서 원을 넓히는 기준을 바꾸면 다이얼을 다시 그린다(`TimeMapper.shortLapSeconds`).
+    @AppStorage(TimeMapper.shortLapKey) private var shortLapSetting = TimeMapper.defaultShortLapSeconds
     @AppStorage(BlankStart.completionsKey) private var blankStartCompletions = 0
     @AppStorage(BlankStart.preferenceKey) private var blankStartPreference = BlankStart.Preference.automatic.rawValue
     private var stage: BlankStart.Stage {
@@ -689,6 +691,16 @@ struct TimerMainView: View {
 
             // 알림 노브: 대기 중엔 드래그 핸들, 실행/일시정지 중엔 알림 시점 표시
             alertKnobs(size: size, lineWidth: lineWidth)
+
+            // 끝에서도 울린다 — 사람이 정하는 종은 아니지만, 도는 동안 12시에 적어 둔다.
+            if screenVM.state == .running || screenVM.state == .paused {
+                FinishBell(color: SectionPalette.color(max(0, derivedSegments.count - 1)),
+                           lineWidth: lineWidth,
+                           onChange: { screenVM.timerVM.engine.refreshFinishDelivery() })
+                    .position(x: size / 2, y: 0)
+                    .frame(width: size, height: size)
+                    .transition(reduceMotion ? .opacity : .scale(scale: 0.1, anchor: .top).combined(with: .opacity))
+            }
 
             // 드래그 중 뜨는 배지는 언제나 최상단이다.
             // 3시·9시 방향 종은 배지가 가운데 시간 글자와 같은 높이에 오는데,

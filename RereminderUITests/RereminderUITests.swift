@@ -115,6 +115,74 @@ final class RereminderUITests: XCTestCase {
         }
     }
 
+    /// 첫 실행을 마친 뒤의 "어디에 쓰나요": 그림보다 먼저 묻지 않고, 답하면 그 자리의 기능이 열린다.
+    func testOccasionQuestionComesAfterIntro() throws {
+        app.terminate()
+        app.launchArguments = ["-hasSeenOnboarding", "NO",
+                               "-blankStart.isNewInstall", "<true/>",
+                               "-blankStart.completions", "0",
+                               "-AppleLanguages", "(en)",
+                               "-AppleLocale", "en_US"]
+        app.launch()
+        // 처음 뜨는 것은 그림이다. 질문이 아니다.
+        XCTAssertTrue(app.buttons["Skip"].waitForExistence(timeout: 10))
+        XCTAssertFalse(app.staticTexts["What do you need a timer for?"].exists)
+        snap("intro-first")
+
+        // 질문부터 열어(확인용 인자) 발표를 고르면 세션 모드가 아래 막대에 바로 선다.
+        app.terminate()
+        app.launchArguments += ["-introQuestion", "YES"]
+        app.launch()
+        XCTAssertTrue(app.staticTexts["What do you need a timer for?"].waitForExistence(timeout: 10))
+        snap("occasion-question")
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Presentation")).firstMatch.tap()
+        app.buttons["Next"].tap()
+        // 첫 실행을 마치면 알림 권한을 묻는다(시스템 창이라 앱이 아니라 홈 화면 쪽에 뜬다).
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.buttons.element(boundBy: 1)
+        if system.waitForExistence(timeout: 4) { system.tap() }
+        sleep(2); snap("after-question")
+        XCTAssertTrue(app.buttons["Start Timer"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Session Mode"))
+            .firstMatch.waitForExistence(timeout: 5))
+        snap("after-presentation")
+    }
+
+    /// 눈으로 볼 화면들을 찍는다(도는 다이얼의 종료 종 · 저장한 설정 · 설정 · 기기 안내). `SHOTS_DIR` 을 줄 때만.
+    func testScreensForEyes() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["SHOTS_DIR"] != nil, "눈 확인 때만")
+        XCTAssertTrue(app.buttons["Start Timer"].waitForExistence(timeout: 10))
+        app.buttons["Saved timers"].firstMatch.tap()
+        let save = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Save")).firstMatch
+        if save.waitForExistence(timeout: 2) { save.tap() }
+        sleep(1)
+        if !app.navigationBars["Saved setups"].exists { app.buttons["Saved timers"].firstMatch.tap() }
+        sleep(1); snap("saved-setups")
+        app.swipeDown(velocity: .fast)
+        app.buttons["Settings"].firstMatch.tap()
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 5))
+        snap("settings-1")
+        app.collectionViews.firstMatch.swipeUp(); snap("settings-2")
+        app.collectionViews.firstMatch.swipeUp(); snap("settings-3")
+        app.navigationBars.buttons.firstMatch.tap()
+        app.buttons["Start Timer"].tap()
+        dismissPermissionWarningIfShown()
+        sleep(2); snap("running-finish-bell")
+        let bell = app.buttons["End with a full alarm"]
+        if bell.waitForExistence(timeout: 3) { bell.tap(); sleep(1); snap("finish-bell-option") }
+    }
+
+    /// 화면을 찍어 붙이고, `SHOTS_DIR` 이 있으면 그 폴더에도 남긴다.
+    private func snap(_ name: String) {
+        let shot = XCUIScreen.main.screenshot()
+        let attachment = XCTAttachment(screenshot: shot)
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        if let dir = ProcessInfo.processInfo.environment["SHOTS_DIR"] {
+            try? shot.pngRepresentation.write(to: URL(fileURLWithPath: dir).appendingPathComponent(name + ".png"))
+        }
+    }
+
     // MARK: - 심사용 녹화
 
     /// App Review 가 요구한 "앱을 켜는 순간부터 흐름 전체" 녹화를 시뮬레이터에서 찍을 때 쓴다.

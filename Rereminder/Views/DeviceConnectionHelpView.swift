@@ -21,12 +21,14 @@ struct DeviceConnectionHelpView: View {
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var watchLink = WatchConnectivityManager.shared
     @State private var macStatus: DevicePresence.Status = .away(lastSeen: nil)
+    @State private var didCopyLink = false
 
     var body: some View {
         NavigationStack {
             List {
                 statusSection
                 stepsSection
+                linkSection
                 moreSection
             }
             .navigationTitle(title)
@@ -99,6 +101,37 @@ struct DeviceConnectionHelpView: View {
                 // ⚠️ 워치 앱은 아이폰에서 건 타이머를 받지 않는다. 손목에 닿는 길은 iOS 알림 전달뿐이고,
                 //    그건 아이폰이 잠겨 있을 때만 일어난다(타이머가 도는 동안 화면은 켜 둔다).
                 Text("A timer started on your Apple Watch alerts you on your wrist. A timer started on iPhone reaches your wrist only while iPhone is locked. The screen stays on while a timer runs, so press the side button to lock it.")
+            }
+        }
+    }
+
+    // MARK: - 내려받는 링크
+
+    /// 맥·워치에서 받을 App Store 링크. 한 앱이라 주소도 하나다 — 그 기기에서 열면 그 기기용으로 받는다.
+    /// 맥에 보내려면 복사해서 붙이거나(범용 클립보드) AirDrop·메시지로 보낸다(제보 2026-12-21).
+    private static let storeLink = URL(string: "https://apps.apple.com/app/id6752551268")
+
+    @ViewBuilder
+    private var linkSection: some View {
+        if let link = Self.storeLink {
+            Section {
+                Button {
+                    UIPasteboard.general.url = link
+                    UINotificationFeedbackGenerator().notificationOccurred(.success)
+                    withAnimation { didCopyLink = true }
+                    Task {
+                        try? await Task.sleep(for: .seconds(2))
+                        withAnimation { didCopyLink = false }
+                    }
+                } label: {
+                    Label(didCopyLink ? String(localized: "Copied") : String(localized: "Copy Link"),
+                          systemImage: didCopyLink ? "checkmark" : "doc.on.doc")
+                }
+                ShareLink(item: link) {
+                    Label("Share App", systemImage: "square.and.arrow.up")
+                }
+            } footer: {
+                Text(verbatim: "apps.apple.com/app/id6752551268")
             }
         }
     }
