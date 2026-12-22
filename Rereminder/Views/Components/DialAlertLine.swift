@@ -8,9 +8,9 @@
 //  ⚠️ `+ 알림 추가` 버튼은 지웠다 — 되살리지 말 것. 누른 자리가 곧 시각이라 버튼이 고르는 "다음 시간"보다 빠르다.
 //  두 손짓 모두 화면에 보이지 않아서, 버튼 자리에 한 줄로 말한다(더하기는 한 번 해 볼 때까지, 지우기는 종을 만진 직후 4초).
 //  문장은 한 줄이다: "종료 19:20 전에 알려 줘요". 시간 글자는 링의 그 종과 같은 색이다.
-//  ⚠️ "시작 9:40 이후에 알려 줘요" 줄을 다시 세우지 말 것(2026-11-29 에 뺐다) — 같은 종을 기준만 바꿔 한 번 더 말했다.
-//  시작 기준은 종을 끄는 동안 원 가운데가 말한다(`TimerMainView.draggingBellSeconds`).
-//  "종료"는 빨강이다(`tinted`). 강조색(파랑)은 첫 구간 색과 같아 종으로 읽혀서 쓰지 않는다.
+//  문장은 배지(캡슐 + ⇄)이고 **누르면 기준이 바뀐다**: "시작 9:40 이후에 알려 줘요"(2026-12-23). 고른 기준은 기기에 남는다.
+//  ⚠️ 두 기준을 나란히 두 줄로 세우지 말 것(2026-11-29 에 뺐다) — 같은 종을 기준만 바꿔 한 번 더 말했다. 한 번에 한 기준이다.
+//  "종료"는 빨강, "시작"은 노랑이다(`tinted`). 강조색(파랑)은 첫 구간 색과 같아 종으로 읽혀서 쓰지 않는다.
 //  ⚠️ 칩을 다시 늘어놓지 말 것. 종이 이미 알림을 보여 주고 조작까지 받는데 같은 일을 하는 칩이 또 있어서 화면이 복잡했다.
 //  ⚠️ 문장과 버튼 자리는 지우기 전후가 같다. 되돌리기가 떠도 원 아래가 흔들리면 안 된다.
 //
@@ -29,6 +29,9 @@ struct DialAlertLine: View {
     /// 종을 더하거나 옮긴 직후 잠깐 "탭하면 지워진다"를 말한다. 지우는 길이 화면에 보이지 않아 다들 막혔다.
     @State private var removeHintToken = 0
 
+    /// 문장의 기준. 배지를 누르면 바뀐다 — 끝나기 몇 분 전(기본) / 시작하고 몇 분 뒤.
+    @AppStorage("dialAlert.readsFromStart") private var readsFromStart = false
+
     private var totalSeconds: Int { screenVM.mainMinutes * 60 + screenVM.mainSeconds }
 
     /// 먼저 울리는 것부터. 총 시간 밖의 종(끄는 중 잠깐)은 뺀다.
@@ -41,6 +44,20 @@ struct DialAlertLine: View {
         return Self.tinted(sentence(offsets.map { ($0, $0) }) { String(localized: "Alerts you \($0) before the end") },
                            word: String(localized: "dial.endWord", defaultValue: "end"), color: DSColor.negative)
     }
+
+    /// 같은 종을 **시작하고 몇 분 뒤**로 읽는다. "시작 9:40 이후에 알려 줘요". 색은 종료 기준의 같은 종과 같다.
+    private var startLine: AttributedString {
+        Self.tinted(sentence(firingOrder.map { ($0, totalSeconds - $0) }) { String(localized: "Alerts you \($0) after the start") },
+                    word: String(localized: "dial.startWord", defaultValue: "start"), color: Self.startColor)
+    }
+
+    /// 시작 낱말의 색. 구간 색(파랑·초록·보라…)과 겹치지 않는 노랑이고, 밝은 화면에서는 읽히게 진하다.
+    private static let startColor = Color(UIColor { $0.userInterfaceStyle == .dark
+        ? .systemYellow
+        : UIColor(red: 0.62, green: 0.45, blue: 0.0, alpha: 1) })
+
+    /// 배지로 세울 수 있나 — 종이 있고, 방금 지운 종을 말하는 중이 아닐 때.
+    private var canSwitchBasis: Bool { screenVM.justRemovedAlert == nil && !firingOrder.isEmpty }
 
     /// (종, 문장에 쓸 초) 목록을 한 문장으로. 시간만 나열하고 "종료 … 전"은 문장이 한 번 말한다.
     /// 셋까지만 적고 나머지는 +N.
@@ -104,19 +121,41 @@ struct DialAlertLine: View {
 
     var body: some View {
         VStack(spacing: DSSpacing.md) {
-            Text(screenVM.justRemovedAlert.map {
-                let label = AlertPresets.label($0)
-                return Self.emphasized(String(localized: "Removed: \(label)"),
-                                       items: [Emphasis(label: label, time: AlertPresets.timePart($0), color: .primary)])
-            } ?? endLine)
-                .font(.body)
-                // `.secondary` 는 흰 바탕에서 3.4:1 이라 접근성 대비(4.5:1)에 못 미친다.
-                .foregroundStyle(Color.primary.opacity(0.7))
-                .multilineTextAlignment(.center)
-                // ⚠️ 줄 수를 막지 않는다. 알림이 많으면 문장이 두 줄로 넘어가고, 글자를 키우면 뒤의 알림이 잘렸다.
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(minHeight: 24)
-                .accessibilityAddTraits(.updatesFrequently)
+            Button {
+                // ⚠️ 문장 바꾸기에 애니메이션을 걸지 않는다. 글자가 서로 다른 줄바꿈으로 겹쳐 흐려진 채 남았다(링의 되풀이 애니메이션을 물려받는다).
+                readsFromStart.toggle()
+            } label: {
+                HStack(spacing: DSSpacing.sm) {
+                    Text(screenVM.justRemovedAlert.map {
+                        let label = AlertPresets.label($0)
+                        return Self.emphasized(String(localized: "Removed: \(label)"),
+                                               items: [Emphasis(label: label, time: AlertPresets.timePart($0), color: .primary)])
+                    } ?? (canSwitchBasis && readsFromStart ? startLine : endLine))
+                        .font(.body)
+                        // `.secondary` 는 흰 바탕에서 3.4:1 이라 접근성 대비(4.5:1)에 못 미친다.
+                        .foregroundStyle(Color.primary.opacity(0.7))
+                        .multilineTextAlignment(.center)
+                        // ⚠️ 줄 수를 막지 않는다. 알림이 많으면 문장이 두 줄로 넘어가고, 글자를 키우면 뒤의 알림이 잘렸다.
+                        .fixedSize(horizontal: false, vertical: true)
+                    if canSwitchBasis {
+                        Image(systemName: "arrow.left.arrow.right")
+                            .font(.body.weight(.semibold))
+                            .foregroundStyle(.tint)
+                            .accessibilityHidden(true)
+                    }
+                }
+                // ⚠️ 배지가 아닐 때(알림 없음 · 방금 지움)도 여백은 그대로 둔다. 원 아래가 흔들리면 안 된다.
+                .padding(.horizontal, DSSpacing.lg)
+                .padding(.vertical, DSSpacing.sm)
+                .frame(minHeight: 40)
+                .background(Capsule().fill(Color.dsCardSecondary).opacity(canSwitchBasis ? 1 : 0))
+                .contentShape(Capsule())
+                .transaction { $0.animation = nil }
+            }
+            .buttonStyle(.plain)
+            .disabled(!canSwitchBasis)
+            .tapFeedback(readsFromStart)
+            .accessibilityAddTraits(.updatesFrequently)
 
             // 버튼 자리 — 되돌리기가 뜨거나, 손짓을 한 줄로 말하거나, 비어 있다. 높이는 언제나 같다.
             ZStack {
