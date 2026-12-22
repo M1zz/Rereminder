@@ -119,8 +119,21 @@ enum ProGate {
             .filter(\.supportsTrial)
             .map { ($0.rawValue, TrialCounter.firstStageLimit) }),
         proOnly: [Feature.unlimitedTemplates.rawValue],
-        warnWhenRemaining: 2
+        warnWhenRemaining: 2,
+        tiers: memberTiers
     )
+
+    /// 회원 카드 · 감사가 읽는 등급(Plus 실버 · Pro). **판정에는 쓰지 않는다** — `features` 가 비어 있어서
+    /// 무엇을 열고 막는지는 위 한도 · `ProTier` 그대로다. 이 앱은 LeeoKit 페이월을 쓰지 않으니 화면도 그대로다.
+    /// ⚠️ Pro 칸에는 `entitlementIDs` 를 **모두** 적는다 — 빠진 Pro 상품이 있으면 그 사람을 아래 칸으로 읽는다.
+    static let memberTiers: [LeeoTier] = [
+        LeeoTier(id: "plus", name: "Plus",
+                 productIDs: StoreManager.ProductID.allCases.filter { $0.tier == .plus }.map(\.rawValue),
+                 features: []),
+        LeeoTier(id: "pro", name: "Pro",
+                 productIDs: StoreManager.ProductID.allCases.filter { $0.tier != .plus }.map(\.rawValue),
+                 features: []),
+    ]
 
     /// 이번에 쓰고 나면 **지금 바퀴에 몇 번 남는지** — 미리 알릴 때만 값이 있다(그 외에는 nil).
     ///

@@ -143,4 +143,33 @@ final class MonetizationExtrasTests: XCTestCase {
         XCTAssertNil(LeeoTipAskPolicy.pick(reached: reached, seen: [], lastAskedAt: now.addingTimeInterval(-86400),
                                            lastTipAt: nil, laters: 0, now: now), "물은 지 60일 안에는 다시 묻지 않는다")
     }
+
+    // MARK: - 회원 카드 등급
+
+    /// Plus 만 산 사람은 회원 카드가 Plus(실버)로 서고, Pro 권한은 열리지 않는다.
+    func test_Plus_만_산_사람은_Plus_등급이고_Pro_가_아니다() {
+        let policy = ProGate.gatePolicy
+        let config = RereminderSpec.paywallConfig
+        let plusOnly: Set<String> = ["com.xa.toki.remember", "com.xa.toki.plus.yearly"]
+        XCTAssertEqual(policy.tiers.map(\.id), ["plus", "pro"])
+
+        XCTAssertEqual(policy.tierIndex(owning: plusOnly).map { policy.tiers[$0].id }, "plus")
+        XCTAssertEqual(policy.tierIndex(owning: ["com.xa.toki.remember"]).map { policy.tiers[$0].id }, "plus")
+        XCTAssertEqual(policy.tierIndex(owning: ["com.xa.toki.plus.yearly"]).map { policy.tiers[$0].id }, "plus")
+        XCTAssertEqual(LeeoCardGrade.of(planID: "plus", supporter: nil), .silver)
+
+        // Pro 권한이 아니다 — 기억 상품은 `entitlementIDs` 밖에 있다.
+        XCTAssertTrue(plusOnly.isDisjoint(with: config.entitlementIDs))
+        // 등급은 아무것도 열지 않는다 — 판정은 예전 그대로다.
+        XCTAssertTrue(policy.tiers.allSatisfy(\.features.isEmpty))
+        let gate = LeeoGate(policy: policy, hasPro: false, isTrialActive: false)
+        XCTAssertFalse(gate.allows(ProGate.Feature.unlimitedTemplates.rawValue))
+        XCTAssertFalse(gate.isUnlocked)
+
+        // Pro 칸은 Pro 권한 상품을 모두 담는다 — Pro 인 사람은 늘 가장 높은 칸이다.
+        XCTAssertEqual(Set(policy.tiers[1].productIDs), config.entitlementIDs)
+        for id in config.entitlementIDs {
+            XCTAssertEqual(policy.tierIndex(owning: plusOnly.union([id])), 1, id)
+        }
+    }
 }
