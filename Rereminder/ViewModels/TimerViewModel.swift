@@ -231,6 +231,8 @@ final class TimerViewModel: ObservableObject {
 
         engine.start(startedAt: startedAt)
         currentRound = 0
+        // 반복은 거는 순간에도 말한다 — 첫 회가 끝날 때까지 반복될 줄 몰랐다(제보 2026-12-23). 회가 바뀔 때와 같은 말이다.
+        if rounds > 1 { showToast?(String(localized: "Round \(1) of \(rounds)")) }
         state = engine.state
         // 조명을 켜 둔 사람이면 집 목록을 미리 읽어 둔다 — 첫 종에서 열면 그 종은 놓친다.
         HomeLightController.shared.activateIfEnabled()

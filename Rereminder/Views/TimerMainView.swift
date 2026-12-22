@@ -739,16 +739,11 @@ struct TimerMainView: View {
                             .minimumScaleFactor(0.6)
                     }
                     .animation(.easeInOut(duration: 0.3), value: segment.index)
-                } else if let roundText {
-                    // 반복: 도는 동안 "3 / 27", 걸기 전에는 "× 27". 가운데 숫자는 이 회의 남은 시간이다.
-                    Label(roundText, systemImage: "repeat")
-                        .font(.system(size: fontSize * 0.45, weight: .semibold, design: .rounded))
-                        .monospacedDigit()
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.6)
-                        .contentTransition(.numericText())
-                        .animation(.snappy, value: roundText)
+                } else if let roundCount {
+                    // 반복: 회마다 점 하나(`RoundPips`). 도는 동안 "3 / 27", 걸기 전에는 "× 27". 가운데 숫자는 이 회의 남은 시간이다.
+                    RoundPips(current: isProgressMode ? screenVM.timerVM.currentRound : nil,
+                              rounds: roundCount, unit: fontSize * 0.45)
+                        .accessibilityElement(children: .ignore)
                         .accessibilityLabel(String(localized: "Round \(screenVM.timerVM.currentRound + 1) of \(screenVM.timerVM.rounds)"))
                 } else if isProgressMode && !screenVM.timerVM.currentLabel.isEmpty {
                     // 타이머 라벨(예: "Mentoring")만 표시 — 상태 텍스트는 표시하지 않음
@@ -1640,13 +1635,10 @@ struct TimerMainView: View {
     ///
     /// ⚠️ 버튼은 원 밖에 있다(`body`). 안에 두면 이 두 줄이 들어갈 자리가 없다.
     /// 반복 표시. 세션 모드에는 없다.
-    private var roundText: String? {
+    private var roundCount: Int? {
         guard !isPresentationMode else { return nil }
-        if isProgressMode {
-            let rounds = screenVM.timerVM.rounds
-            return rounds > 1 ? "\(screenVM.timerVM.currentRound + 1) / \(rounds)" : nil
-        }
-        return screenVM.rounds > 1 ? "× \(screenVM.rounds)" : nil
+        let rounds = isProgressMode ? screenVM.timerVM.rounds : screenVM.rounds
+        return rounds > 1 ? rounds : nil
     }
 
     private func centerTimeDisplay(fontSize: CGFloat) -> some View {

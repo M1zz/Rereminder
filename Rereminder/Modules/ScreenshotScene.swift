@@ -56,6 +56,9 @@ enum ScreenshotScene: String {
             // 세션 장면의 이름이 타이머 화면 가운데에 남는다.
             screenVM.sectionNames = [:]
             screenVM.sectionScripts = [:]
+            // `-screenshotRounds 4` 처럼 주면 반복 타이머로 선다(회 표시를 확인할 때).
+            let rounds = UserDefaults.standard.integer(forKey: "screenshotRounds")
+            if rounds > 1 { screenVM.rounds = rounds }
             screenVM.initialConfiguration()
             if self == .running { screenVM.timerVM.start() }
 
