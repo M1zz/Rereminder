@@ -18,6 +18,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 
 struct BlankStartIntro: View {
     /// 끝 버튼 제목. 첫 실행에서는 해 보기로 넘어가므로 "다음"이다.
@@ -71,6 +72,8 @@ struct BlankStartIntro: View {
                 .padding(DSSpacing.xl)
             }
         }
+        // 첫 실행 그림은 시트가 아니라 화면을 덮어 그려 LeeoKit 이 못 알아챈다 — 이번 실행에는 리뷰 · 응원 같은 물음을 띄우지 않는다.
+        .onAppear { LeeoPromptStage.shared.quietAsks() }
         .task {
             await run()
             #if DEBUG

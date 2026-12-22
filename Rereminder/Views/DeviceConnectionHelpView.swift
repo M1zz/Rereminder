@@ -117,7 +117,9 @@ struct DeviceConnectionHelpView: View {
             Section {
                 Button {
                     UIPasteboard.general.url = link
+                    #if os(iOS)
                     UINotificationFeedbackGenerator().notificationOccurred(.success)
+                    #endif
                     withAnimation { didCopyLink = true }
                     Task {
                         try? await Task.sleep(for: .seconds(2))

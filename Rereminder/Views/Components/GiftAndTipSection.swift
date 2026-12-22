@@ -2,7 +2,9 @@
 //  GiftAndTipSection.swift
 //  Rereminder
 //
-//  설정 ▸ 요금제와 응원 칸의 **응원 · 선물** 두 줄. 요금제 줄 바로 아래에 선다(클립키보드와 같다).
+//  설정 ▸ 요금제와 응원 칸의 **내 회원 카드 · 응원 · 선물** 줄. 요금제 줄 바로 아래에 선다(클립키보드와 같다).
+//
+//  - 내 회원 카드: 요금제 · 응원 중 높은 쪽의 등급(LeeoKit). 등급이 있을 때만 선다.
 //
 //  - 응원(팁): 이미 다 가진 사람이 조금 더 내고 싶을 때. 아무것도 열지 않는다. 응원한 사람에게는 지금 단계(배지).
 //  - 선물하기: 누르면 바로 등급(기억 · Pro)을 고르고 선물하는 화면(`SettingsGiftView`).
@@ -20,6 +22,7 @@ struct GiftAndTipSection: View {
     @ObservedObject private var store = StoreManager.shared
 
     var body: some View {
+        LeeoMemberCardRow<RereminderSpec>()
         if let tipJar = store.tipJar {
             TipRow(tipJar: tipJar)
         }
