@@ -128,6 +128,24 @@ final class OnboardingDemoTests: XCTestCase {
         XCTAssertEqual(StudyTally.today(now: today.addingTimeInterval(2 * 86_400), defaults: defaults), 0)
     }
 
+    /// 회의: 안건마다 잡은 시간과 실제로 쓴 시간이 남는다.
+    func test_안건마다_쓴_시간이_남는다() {
+        var log = MeetingLog.start(mainSeconds: 1800, offsets: [1200, 600])
+        XCTAssertEqual(log.planned, [600, 600, 600])
+        XCTAssertEqual(log.currentIndex, 0)
+        log.advance(atElapsed: 750)            // 첫 안건이 2분 30초 넘겼다
+        XCTAssertEqual(log.actual(0), 750)
+        XCTAssertEqual(log.over(0), 150)
+        log.advance(atElapsed: 1200)           // 둘째는 2분 30초 덜 썼다
+        XCTAssertEqual(log.over(1), -150)
+        XCTAssertNil(log.actual(2))
+        log.close(atElapsed: 2000)             // 회의가 넘겨서 끝났다
+        XCTAssertEqual(log.over(2), 200)
+        XCTAssertNil(log.currentIndex)
+        log.advance(atElapsed: 2100)           // 다 넘긴 뒤에는 더 적지 않는다
+        XCTAssertEqual(log.finishedAt.count, 3)
+    }
+
     /// 회의: 안건 수를 바꾸면 그 수로 나뉜다.
     func test_안건_수만큼_나눈다() {
         XCTAssertEqual(BlankStart.Occasion.agendaOffsets(totalSeconds: 2400, parts: 4), [1800, 1200, 600])

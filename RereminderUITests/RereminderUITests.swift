@@ -177,6 +177,20 @@ final class RereminderUITests: XCTestCase {
         XCTAssertTrue(toggle.waitForExistence(timeout: 5))
         toggle.tap()
         sleep(1); snap("mode-meeting-on")
+        // 안건 시트: 걸고, 다음으로 넘기면 그 안건에 쓴 시간이 남는다.
+        app.buttons["Start Timer"].tap()
+        dismissPermissionWarningIfShown()
+        sleep(3)
+        app.buttons["agendaButton"].firstMatch.tap()
+        let next = app.buttons["agendaNext"]
+        XCTAssertTrue(next.waitForExistence(timeout: 5))
+        next.tap()
+        sleep(1); snap("mode-meeting-agenda")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "→")).firstMatch.exists)
+        app.buttons["Done"].firstMatch.tap()
+        let stopMeeting = app.buttons["Cancel Timer"].firstMatch
+        if stopMeeting.waitForExistence(timeout: 3) { stopMeeting.tap() }
+        XCTAssertTrue(app.buttons["Start Timer"].waitForExistence(timeout: 5))
         toggle.tap()
 
         // 수업으로 바꾸면 토글이 큰 시계를 연다.
@@ -219,8 +233,11 @@ final class RereminderUITests: XCTestCase {
 
     /// 설정에서 쓰임새를 고르고 메인으로 돌아온다. 이미 그 쓰임새면 설정에 머무는 게 맞으므로 뒤로 간다.
     private func pickOccasion(_ id: String) {
-        app.buttons["Settings"].firstMatch.tap()
         let row = app.buttons["occasion.\(id)"]
+        app.buttons["Settings"].firstMatch.tap()
+        // 누른 것이 안 먹었으면(막 닫히는 시트 등) 한 번 더 연다.
+        if !app.collectionViews.firstMatch.waitForExistence(timeout: 3) { app.buttons["Settings"].firstMatch.tap() }
+        XCTAssertTrue(app.collectionViews.firstMatch.waitForExistence(timeout: 5))
         for _ in 0..<4 where !row.isHittable { app.collectionViews.firstMatch.swipeUp(velocity: .slow) }
         row.tap()
         if !app.buttons["Start Timer"].waitForExistence(timeout: 3) {

@@ -110,6 +110,11 @@ struct TimerUnifiedView: View {
     @AppStorage(BlankStart.occasionKey) private var occasionRaw = ""
     /// 회의의 안건 수(설정 ▸ 쓰임새의 회의 줄 아래에서 고른다).
     @AppStorage(OccasionExtras.agendaPartsKey) private var agendaParts = BlankStart.Occasion.agendaParts
+    /// 회의: 안건 기록과 그 시트.
+    @State private var meetingLog = MeetingLog()
+    @State private var showAgenda = false
+    /// 회의가 계획 시간을 넘긴 순간(넘긴 시간을 재는 기준).
+    @State private var meetingOverSince: Date?
     /// 수업의 큰 시계.
     @State private var showBigClock = false
     /// 공부: 오늘 마친 뽀모도로 수(완주할 때 다시 읽는다).
@@ -232,6 +237,31 @@ struct TimerUnifiedView: View {
                 }
             }
         )
+    }
+
+    /// 회의 시작부터 흐른 초. 계획 시간을 넘긴 뒤에는 넘긴 만큼을 더한다.
+    private var meetingElapsed: Int {
+        if let meetingOverSince {
+            return screenVM.configuredMainSeconds + Int(Date().timeIntervalSince(meetingOverSince))
+        }
+        return screenVM.configuredMainSeconds - Int(screenVM.remaining.rounded(.up))
+    }
+
+    /// 회의 기록을 타이머 상태에 맞춘다: 걸면 새로 시작하고, 넘기면 그 순간을 적고, 멈추면 지금 안건을 닫는다.
+    private func trackMeeting(_ oldState: TimerState, _ newState: TimerState) {
+        guard occasionRaw == BlankStart.Occasion.meeting.rawValue else { return }
+        if newState == .running, oldState == .idle || oldState == .finished {
+            meetingLog = .start(mainSeconds: screenVM.configuredMainSeconds, offsets: screenVM.selectedOffsets)
+            meetingOverSince = nil
+        } else if newState == .overtime, oldState == .running {
+            meetingOverSince = Date()
+        } else if newState == .finished || newState == .idle, !meetingLog.isEmpty, oldState != .idle {
+            // 멈춘 순간의 남은 시간은 이미 지워졌을 수 있다 — 넘긴 중이 아니면 계획 시간까지 쓴 것으로 닫는다.
+            let end = meetingOverSince != nil || newState == .finished ? max(meetingElapsed, screenVM.configuredMainSeconds)
+                                                                        : meetingElapsed
+            meetingLog.close(atElapsed: end)
+            meetingOverSince = nil
+        }
     }
 
     /// 안건 나누기 토글(회의). 켜면 지금 시간을 안건 수로 똑같이 나눠 경계마다 종을 세우고, 끄면 그 전의 종으로 돌아간다.
@@ -637,6 +667,11 @@ struct TimerUnifiedView: View {
                 // 운동: 도는 동안 화면이 지금 구간의 색이고, 구간이 바뀌면 진동이 온다.
                 .modifier(WorkoutPulse(isOn: occasionRaw == BlankStart.Occasion.workout.rawValue,
                                        sectionIndex: screenVM.runningSectionIndex))
+                // 회의: 안건 시트
+                .sheet(isPresented: $showAgenda) {
+                    MeetingAgendaSheet(log: $meetingLog, elapsed: { meetingElapsed })
+                        .environmentObject(screenVM)
+                }
                 // 수업: 큰 시계
                 .fullScreenCover(isPresented: $showBigClock) {
                     BigClockView().environmentObject(screenVM)
@@ -671,6 +706,19 @@ struct TimerUnifiedView: View {
     private var bottomToolbar: some ToolbarContent {
         // 세션 모드는 **켜고 끄는 토글 하나**다. 예전의 두 칸 세그먼트(타이머 | 세션)는 탭 막대처럼 보여
         // 화면이 둘인 앱으로 읽혔다. 실제로는 같은 다이얼에 구간 이름과 대본이 얹히는 것이라 켜고 끄는 쪽이 맞다.
+        // 회의: 안건 시트(이름 · 다음으로 넘기기 · 잡은 시간 → 쓴 시간). 안건 나누기 토글 옆 칸에 선다.
+        if BlankStart.Occasion(rawValue: occasionRaw)?.barToggle == .agenda, screenVM.currentMode != .presentation {
+            ToolbarItem(placement: .bottomBar) {
+                Button {
+                    showAgenda = true
+                } label: {
+                    Label(String(localized: "Agenda"), systemImage: "checklist")
+                        .labelStyle(.iconOnly)
+                }
+                .accessibilityIdentifier("agendaButton")
+            }
+        }
+
         // 수업: 큰 시계. 켜면 시간만 화면 가득 뜬다. 세션 모드 토글은 그 옆 칸에 그대로 선다 — 강사는 구간 이름을 쓴다.
         if BlankStart.Occasion(rawValue: occasionRaw)?.barToggle == .bigClock {
             ToolbarItem(placement: .bottomBar) {
@@ -1074,6 +1122,8 @@ struct TimerUnifiedView: View {
     private func handleStateChange(_ oldState: TimerState, _ newState: TimerState) {
         UIApplication.shared.isIdleTimerDisabled =
             (newState == .running || newState == .paused || newState == .overtime)
+
+        trackMeeting(oldState, newState)
 
         // 걸기 시작하면 "다시 맞추셨네요" 한 줄은 할 일을 다했다 — 끝난 화면에 다시 서지 않게 치운다.
         if newState == .running { screenVM.rememberReentry = nil }
