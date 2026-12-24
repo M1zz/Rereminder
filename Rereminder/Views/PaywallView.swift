@@ -265,25 +265,31 @@ struct PaywallView: View {
 
     // MARK: - 그림 장
 
-    /// 넘겨 볼 장 — 고른 칸에서 열리는 것만. 들어온 기능이 있으면 그 장이 맨 앞. 이미 Pro 면 전부.
-    private var showcases: [LeeoShowcase] {
-        let remember = [
+    /// Plus 가 여는 것 · Pro 가 더 여는 것. 회원 카드 화면도 같은 말을 쓴다(`ProTier.plan`).
+    fileprivate static var plusPages: [LeeoShowcase] {
+        [
             LeeoShowcase(id: ProGate.Feature.unlimitedTemplates.rawValue, title: String(localized: "Saved setups"),
                          detail: String(localized: "Keep every timer setup you use, ready in one tap")) { SetupsArt() },
             LeeoShowcase(id: ProGate.Feature.timerHistory.rawValue, title: String(localized: "Timer History"),
                          detail: String(localized: "See all your past timers and stats, with no time limit")) { HistoryArt() },
         ]
-        let pro = [
+    }
+    fileprivate static var proPages: [LeeoShowcase] {
+        [
             LeeoShowcase(id: ProGate.Feature.presentationMode.rawValue, title: String(localized: "Session Mode"),
                          detail: String(localized: "Run a talk or class section by section, each with its own time")) { SessionArt() },
             LeeoShowcase(id: "scripts", title: String(localized: "Section Scripts"),
                          detail: String(localized: "Keep the notes for each section on screen as you go")) { ScriptsArt() },
         ]
+    }
+
+    /// 넘겨 볼 장 — 고른 칸에서 열리는 것만. 들어온 기능이 있으면 그 장이 맨 앞. 이미 Pro 면 전부.
+    private var showcases: [LeeoShowcase] {
         var pages: [LeeoShowcase]
         switch selectedTier {
-        case .plus: pages = remember
-        case .session: pages = pro
-        default: pages = remember + pro
+        case .plus: pages = Self.plusPages
+        case .session: pages = Self.proPages
+        default: pages = Self.plusPages + Self.proPages
         }
         if let lead = triggeredBy?.rawValue, let i = pages.firstIndex(where: { $0.id == lead }) {
             pages.insert(pages.remove(at: i), at: 0)
@@ -772,5 +778,19 @@ private struct ScriptsArt: View {
             }
         }
         .padding(16)
+    }
+}
+
+// MARK: - 회원 카드 화면에 넘길 지금 요금제 (→ LeeoPlanLink)
+
+extension ProTier {
+    /// 무료면 nil. 새로 열린 것부터, 아래 칸에서 열린 것까지 적는다.
+    @MainActor var plan: LeeoPlan? {
+        guard self > .free else { return nil }
+        let pages = (self == .session ? PaywallView.proPages : []) + PaywallView.plusPages
+        return LeeoPlan(id: self == .session ? "pro" : "plus", name: self == .session ? "Pro" : "Plus",
+                        features: pages.map {
+                            .init(icon: ProGate.Feature(rawValue: $0.id)?.icon ?? "text.quote", title: $0.title, detail: $0.detail)
+                        })
     }
 }

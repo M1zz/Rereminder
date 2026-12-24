@@ -20,9 +20,10 @@ import LeeoKit
 
 struct GiftAndTipSection: View {
     @ObservedObject private var store = StoreManager.shared
+    private var tier: ProTier { store.isPro ? .session : (store.canRemember ? .plus : .free) }
 
     var body: some View {
-        LeeoMemberCardRow<RereminderSpec>()
+        LeeoMemberCardRow<RereminderSpec>(tier.plan) { PaywallView() }
         if let tipJar = store.tipJar {
             TipRow(tipJar: tipJar)
         }
