@@ -105,6 +105,12 @@
             "value" : "Inicie um timer no ${applicationName}"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar um temporizador no ${applicationName}"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -251,6 +257,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pare o timer no ${applicationName}"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar o temporizador no ${applicationName}"
           }
         },
         "ru" : {
@@ -407,6 +419,12 @@
             "value" : "Inicie um timer no ${applicationName}"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar um temporizador no ${applicationName}"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -559,6 +577,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pause o timer no ${applicationName}"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar o temporizador no ${applicationName}"
           }
         },
         "ru" : {
@@ -715,6 +739,12 @@
             "value" : "Retome o timer no ${applicationName}"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retomar o temporizador no ${applicationName}"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -869,6 +899,12 @@
             "value" : "Pare o timer no ${applicationName}"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar o temporizador no ${applicationName}"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1015,6 +1051,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pause o ${applicationName}"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar o ${applicationName}"
           }
         },
         "ru" : {
@@ -1176,6 +1218,12 @@
             "value" : "Pause o timer no ${applicationName}"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausar o temporizador no ${applicationName}"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -1322,6 +1370,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retome o ${applicationName}"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retomar o ${applicationName}"
           }
         },
         "ru" : {
@@ -1483,6 +1537,12 @@
             "value" : "Retome o timer no ${applicationName}"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retomar o temporizador no ${applicationName}"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -1629,6 +1689,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inicie o ${applicationName}"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar o ${applicationName}"
           }
         },
         "ru" : {
@@ -1791,6 +1857,12 @@
             "value" : "Inicie um timer no ${applicationName}"
           }
         },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniciar um temporizador no ${applicationName}"
+          }
+        },
         "ru" : {
           "stringUnit" : {
             "state" : "needs_review",
@@ -1937,6 +2009,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pare o ${applicationName}"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar o ${applicationName}"
           }
         },
         "ru" : {
@@ -2097,6 +2175,12 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Pare o timer no ${applicationName}"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Parar o temporizador no ${applicationName}"
           }
         },
         "ru" : {

@@ -330,7 +330,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يستخدم Rereminder المنبّهات لتعرف بانتهاء المؤقت حتى في الوضع الصامت."
+            "value" : "يستخدم Rereminder المنبّهات لتعرف بانتهاء المؤقت حتى في النمط الصامت."
           }
         },
         "cs" : {
@@ -342,19 +342,19 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rereminder bruger alarmer, så slutningen på en timer kan nå dig, selv i lydløs tilstand."
+            "value" : "Rereminder bruger alarmer, så slutningen på en timer kan nå dig, selv når Lydløs funktion er slået til."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rereminder nutzt Alarme, damit dich das Ende eines Timers auch im Stumm-Modus erreicht."
+            "value" : "Rereminder nutzt Alarme, damit dich das Ende eines Timers auch im Stummmodus erreicht."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το Rereminder χρησιμοποιεί ξυπνητήρια ώστε η λήξη ενός χρονομετρητή να σας ειδοποιεί ακόμα και σε Αθόρυβη λειτουργία."
+            "value" : "Το Rereminder χρησιμοποιεί ξυπνητήρια ώστε η λήξη ενός χρονοδιακόπτη να σας ειδοποιεί ακόμα και σε Αθόρυβη λειτουργία."
           }
         },
         "en" : {
@@ -378,13 +378,13 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rereminder käyttää hälytyksiä, jotta ajastimen loppu tavoittaa sinut myös Äänettömässä tilassa."
+            "value" : "Rereminder käyttää hälytyksiä, jotta ajastimen loppu tavoittaa sinut myös hiljaisessa tilassa."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rereminder utilise les alarmes pour que la fin d’un minuteur puisse vous alerter, même en mode silencieux."
+            "value" : "Rereminder utilise les alarmes pour que la fin d’un minuteur puisse vous alerter, même en mode Silence."
           }
         },
         "id" : {
@@ -402,7 +402,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "サイレントモードでもタイマーの終了に気づけるよう、アラームを使用します。"
+            "value" : "消音モードでもタイマーの終了に気づけるよう、アラームを使用します。"
           }
         },
         "ko" : {
@@ -414,7 +414,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rereminder bruker alarmer slik at slutten på en tidtaker kan nå deg selv i lydløs modus."
+            "value" : "Rereminder bruker alarmer slik at du merker at en nedtelling er ferdig, også i lydløsmodus."
           }
         },
         "nl" : {
@@ -426,7 +426,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rereminder używa alarmów, aby koniec minutnika dotarł do Ciebie nawet w trybie cichym."
+            "value" : "Rereminder używa alarmów, aby powiadomić Cię o końcu odliczania nawet w trybie cichym."
           }
         },
         "pt-BR" : {
@@ -438,13 +438,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Rereminder usa alarmes para que o fim de um temporizador o possa alertar mesmo no modo silencioso."
+            "value" : "O Rereminder usa alarmes para que saiba que um temporizador terminou, mesmo no modo sem som."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rereminder использует будильник, чтобы конец таймера разбудил вас даже в бесшумном режиме."
+            "value" : "Rereminder использует будильник, чтобы вы узнали об окончании таймера даже в бесшумном режиме."
           }
         },
         "sv" : {
@@ -456,7 +456,7 @@
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rereminder ใช้การปลุกเพื่อให้การจบของตัวจับเวลาปลุกคุณได้ แม้อยู่ในโหมดเงียบ"
+            "value" : "Rereminder ใช้การปลุกเพื่อให้คุณรู้ว่าตัวจับเวลาจบแล้ว แม้อยู่ในโหมดเงียบ"
           }
         },
         "tr" : {
@@ -474,7 +474,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rereminder 使用闹钟，让计时结束时即使在静音模式下也能叫醒你。"
+            "value" : "Rereminder 使用闹钟，即使在静音模式下，计时结束时也能提醒到你。"
           }
         },
         "zh-Hant" : {
@@ -516,7 +516,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το Rereminder αλλάζει το χρώμα των φώτων που επιλέγετε όταν χτυπά μια ειδοποίηση χρονομέτρου."
+            "value" : "Το Rereminder αλλάζει το χρώμα των φώτων που επιλέγετε όταν χτυπά μια ειδοποίηση χρονοδιακόπτη."
           }
         },
         "en" : {
@@ -552,7 +552,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rereminder mengubah warna lampu yang Anda pilih saat pengingat timer berbunyi."
+            "value" : "Rereminder mengubah warna lampu yang Anda pilih saat peringatan timer berbunyi."
           }
         },
         "it" : {
@@ -576,7 +576,7 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rereminder endrer fargen på lysene du velger når et timervarsel ringer."
+            "value" : "Rereminder endrer fargen på lysene du velger når et nedtellingsvarsel ringer."
           }
         },
         "nl" : {
@@ -624,7 +624,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rereminder, bir zamanlayıcı uyarısı çaldığında seçtiğiniz ışıkların rengini değiştirir."
+            "value" : "Rereminder, bir zamanlayıcı uyarısı çaldığında seçtiğin ışıkların rengini değiştirir."
           }
         },
         "vi" : {
