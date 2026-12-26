@@ -135,6 +135,7 @@ struct TimerShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: StartTimerSiriIntent(),
             phrases: [
+                "\(.applicationName)에서 타이머 켜 줘",
                 "Start a timer in \(.applicationName)",
                 "Start \(.applicationName)",
                 "\(.applicationName) timer start",
@@ -146,6 +147,7 @@ struct TimerShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: StopTimerSiriIntent(),
             phrases: [
+                "\(.applicationName)에서 타이머 꺼 줘",
                 "Stop timer in \(.applicationName)",
                 "Stop \(.applicationName)",
                 "\(.applicationName) timer stop",
@@ -157,6 +159,7 @@ struct TimerShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: PauseTimerSiriIntent(),
             phrases: [
+                "\(.applicationName)에서 타이머 잠깐 멈춰 줘",
                 "Pause timer in \(.applicationName)",
                 "Pause \(.applicationName)",
                 "\(.applicationName) 타이머 일시정지"
@@ -167,6 +170,7 @@ struct TimerShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: ResumeTimerSiriIntent(),
             phrases: [
+                "\(.applicationName)에서 타이머 이어서 해 줘",
                 "Resume timer in \(.applicationName)",
                 "Resume \(.applicationName)",
                 "\(.applicationName) 타이머 재개"
@@ -178,6 +182,7 @@ struct TimerShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: OpenSavedSetupIntent(),
             phrases: [
+                "Run \(\.$target) in \(.applicationName)",
                 "Start \(\.$target) in \(.applicationName)",
                 "Start \(\.$target) with \(.applicationName)"
             ],
@@ -187,6 +192,7 @@ struct TimerShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: TimeLeftIntent(),
             phrases: [
+                "How long is left on my \(.applicationName) timer",
                 "How much time is left in \(.applicationName)",
                 "\(.applicationName) time left"
             ],
@@ -196,6 +202,7 @@ struct TimerShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: TimerEndTimeIntent(),
             phrases: [
+                "What time will my \(.applicationName) timer finish",
                 "When does my \(.applicationName) timer end"
             ],
             shortTitle: "Timer end time",
@@ -204,6 +211,7 @@ struct TimerShortcuts: AppShortcutsProvider {
         AppShortcut(
             intent: ScriptReadingTimeIntent(),
             phrases: [
+                "How long does it take to read my script in \(.applicationName)",
                 "How long will my script take in \(.applicationName)",
                 "\(.applicationName) reading time"
             ],

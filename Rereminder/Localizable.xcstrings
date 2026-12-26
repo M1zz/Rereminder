@@ -34668,157 +34668,157 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اطلب مدة محددة، مثل «ابدأ مؤقتًا لمدة 5 دقائق»، فيبدأ فورًا."
+            "value" : "اسأل «كم تبقى من الوقت في Rereminder»، فيخبرك Siri."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Řekněte si o konkrétní délku, třeba „Spusť časovač na 5 minut“, a hned se rozběhne."
+            "value" : "Zeptejte se „Kolik času zbývá v Rereminder“ a Siri vám odpoví."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bed om en bestemt længde, f.eks. »Start en timer på 5 minutter«, så starter den med det samme."
+            "value" : "Spørg »Hvor meget tid er der tilbage i Rereminder«, så svarer Siri."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nenne eine bestimmte Dauer, etwa „Starte einen 5-Minuten-Timer“, und er beginnt sofort."
+            "value" : "Frag „Wie viel Zeit ist in Rereminder noch übrig“, und Siri sagt es dir."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ζητήστε συγκεκριμένη διάρκεια, π.χ. «Ξεκίνα χρονοδιακόπτη 5 λεπτών», και ξεκινά αμέσως."
+            "value" : "Ρωτήστε «Πόσος χρόνος απομένει στο Rereminder» και το Siri θα σας πει."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ask for a specific length, like “Start a 5 minute timer,” and it begins right away."
+            "value" : "Ask “How much time is left in Rereminder” and Siri tells you."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ask for a specific length, like “Start a 5 minute timer,” and it begins right away."
+            "value" : "Ask “How much time is left in Rereminder” and Siri tells you."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pide una duración concreta, como “Inicia un temporizador de 5 minutos”, y empieza al instante."
+            "value" : "Pregunta “Cuánto tiempo queda en Rereminder” y Siri te lo dice."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pyydä tietty kesto, esimerkiksi ”Käynnistä 5 minuutin ajastin”, niin se alkaa heti."
+            "value" : "Kysy ”Paljonko aikaa on jäljellä sovelluksessa Rereminder”, niin Siri kertoo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Demandez une durée précise, comme « Lance un minuteur de 5 minutes », et il démarre aussitôt."
+            "value" : "Demandez « Combien de temps reste-t-il dans Rereminder » et Siri vous répond."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sebutkan durasinya, misalnya “Mulai timer 5 menit”, dan timer langsung berjalan."
+            "value" : "Tanyakan “Berapa sisa waktu di Rereminder”, dan Siri akan menjawab."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chiedi una durata precisa, come “Avvia un timer di 5 minuti”, e parte subito."
+            "value" : "Chiedi “Quanto tempo resta su Rereminder” e Siri te lo dice."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「5分タイマーを開始」のように時間を指定するとすぐに始まります。"
+            "value" : "「Rereminderはあとどれくらい」と聞くと、残り時間を教えてくれます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“5분 타이머 시작”처럼 원하는 시간을 말하면 바로 시작됩니다."
+            "value" : "“두번알림 얼마나 남았어”라고 물으면 남은 시간을 알려 줍니다."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Be om en bestemt lengde, som «Start en nedtelling på 5 minutter», så starter den med en gang."
+            "value" : "Spør «Hvor mye tid er det igjen i Rereminder», så svarer Siri."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vraag om een bepaalde duur, zoals ‘Start een timer van 5 minuten’, en hij begint meteen."
+            "value" : "Vraag ‘Hoeveel tijd is er nog over in Rereminder’ en Siri vertelt het je."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Podaj konkretny czas, np. „Uruchom minutnik na 5 minut”, a od razu wystartuje."
+            "value" : "Zapytaj „Ile czasu zostało w Rereminder”, a Siri odpowie."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peça uma duração específica, como “Inicie um timer de 5 minutos”, e ele começa na hora."
+            "value" : "Pergunte “Quanto tempo falta no Rereminder” e a Siri responde."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Peça uma duração específica, como “Iniciar um temporizador de 5 minutos”, e começa de imediato."
+            "value" : "Pergunte “Quanto tempo falta no Rereminder” e a Siri responde."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Назовите длительность, например «Запусти таймер на 5 минут», и он сразу начнётся."
+            "value" : "Спросите «Сколько времени осталось в Rereminder», и Siri ответит."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Be om en viss längd, till exempel ”Starta en timer på 5 minuter”, så startar den direkt."
+            "value" : "Fråga ”Hur mycket tid är kvar i Rereminder” så svarar Siri."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ระบุความยาวที่ต้องการ เช่น “เริ่มตัวจับเวลา 5 นาที” แล้วจะเริ่มทันที"
+            "value" : "ถามว่า “Rereminder เหลือเวลาอีกเท่าไร” แล้ว Siri จะบอกให้"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“5 dakikalık zamanlayıcı başlat” gibi bir süre söyle, hemen başlasın."
+            "value" : "“Rereminder içinde ne kadar süre kaldı” diye sor, Siri söylesin."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nói thời lượng cụ thể, như “Bắt đầu hẹn giờ 5 phút”, và hẹn giờ chạy ngay."
+            "value" : "Hỏi “Rereminder còn bao nhiêu thời gian” và Siri sẽ trả lời."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "说出想要的时长，比如“开始 5 分钟计时”，就会立刻开始。"
+            "value" : "问一句“Rereminder还剩多少时间”，Siri 就会告诉你。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "說出想要的時間，例如「開始 5 分鐘計時」，就會立刻開始。"
+            "value" : "問一句「Rereminder還剩多少時間」，Siri 就會告訴你。"
           }
         }
       }
@@ -34829,157 +34829,157 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اختر أي مدة"
+            "value" : "اسأل عن الوقت المتبقي"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Libovolná délka"
+            "value" : "Zeptejte se na zbývající čas"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valgfri varighed"
+            "value" : "Spørg, hvor lang tid der er tilbage"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beliebige Dauer"
+            "value" : "Nach der Restzeit fragen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Οποιαδήποτε διάρκεια"
+            "value" : "Ρωτήστε πόσος χρόνος απομένει"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Set any duration"
+            "value" : "Ask how much time is left"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Set any duration"
+            "value" : "Ask how much time is left"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elige cualquier duración"
+            "value" : "Pregunta cuánto tiempo queda"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mikä tahansa kesto"
+            "value" : "Kysy jäljellä olevaa aikaa"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Choisissez n’importe quelle durée"
+            "value" : "Demandez le temps restant"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Atur durasi apa pun"
+            "value" : "Tanyakan sisa waktu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Qualsiasi durata"
+            "value" : "Chiedi quanto tempo resta"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "好きな時間を指定"
+            "value" : "残り時間を聞く"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "원하는 시간 지정"
+            "value" : "남은 시간 묻기"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Velg hvilken som helst varighet"
+            "value" : "Spør hvor mye tid som er igjen"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Elke gewenste duur"
+            "value" : "Vraag hoeveel tijd er over is"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dowolny czas"
+            "value" : "Zapytaj o pozostały czas"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Qualquer duração"
+            "value" : "Pergunte quanto tempo falta"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Qualquer duração"
+            "value" : "Pergunte quanto tempo falta"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Любая длительность"
+            "value" : "Спросите, сколько осталось"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valfri längd"
+            "value" : "Fråga hur mycket tid som är kvar"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ตั้งระยะเวลาได้ตามใจ"
+            "value" : "ถามเวลาที่เหลือ"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "İstediğin süreyi ayarla"
+            "value" : "Kalan süreyi sor"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đặt thời lượng bất kỳ"
+            "value" : "Hỏi thời gian còn lại"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "指定任意时长"
+            "value" : "询问剩余时间"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "指定任意時間"
+            "value" : "詢問剩餘時間"
           }
         }
       }
