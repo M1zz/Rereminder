@@ -100,14 +100,12 @@ struct TimerHistoryView: View {
             let completionRate = records.isEmpty ? 0.0 : Double(completed.count) / Double(records.count) * 100
 
             statRow(String(localized: "Total Sessions"), value: "\(records.count)", icon: "play.circle.fill", color: .blue)
+            // 바로 위 '총 세션' 과 같은 단위라 숫자만 적는다 — 수에 따라 낱말이 바뀌는 언어(1 session · 2 sessions)에서 틀리지 않는다.
+            statRow(String(localized: "This Week"), value: "\(recordsThisWeek().count)", icon: "calendar", color: .indigo)
             statRow(String(localized: "Completed"), value: "\(completed.count)", icon: "checkmark.circle.fill", color: .green)
             statRow(String(localized: "Completion Rate"), value: String(format: "%.0f%%", completionRate), icon: "percent", color: .orange)
             statRow(String(localized: "Total Time"), value: formatTotalTime(), icon: "clock.fill", color: .purple)
             statRow(String(localized: "Average Duration"), value: formatSeconds(avgDuration), icon: "chart.line.uptrend.xyaxis", color: .cyan)
-
-            // 이번 주 사용
-            let thisWeek = recordsThisWeek()
-            statRow(String(localized: "This Week"), value: "\(thisWeek.count) \(String(localized: "sessions"))", icon: "calendar", color: .indigo)
         }
     }
 
