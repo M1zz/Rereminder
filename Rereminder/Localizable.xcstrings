@@ -109734,6 +109734,167 @@
           }
         }
       }
+    },
+    "Your free saved setups are full. Delete one to save this setup." : {
+      "comment" : "Template list, under the Save button when a free user already has the free number of saved setups: the way to keep going without paying",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "امتلأت أماكن الحفظ المجانية. احذف إعدادًا محفوظًا لتحفظ هذا الإعداد."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezplatná místa pro uložená nastavení jsou plná. Smažte jedno a můžete uložit toto."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dine gratis pladser til gemte opsætninger er fyldt. Slet en for at gemme denne."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine kostenlosen Speicherplätze sind voll. Lösche ein Setup, um dieses zu sichern."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι δωρεάν θέσεις αποθήκευσης γέμισαν. Διαγράψτε μια ρύθμιση για να αποθηκεύσετε αυτήν."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your free saved setups are full. Delete one to save this setup."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your free saved setups are full. Delete one to save this setup."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus huecos gratuitos están llenos. Elimina una configuración para guardar esta."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ilmaiset tallennuspaikat ovat täynnä. Poista yksi, niin voit tallentaa tämän."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos emplacements gratuits sont pleins. Supprimez un réglage pour enregistrer celui-ci."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Slot simpan gratis Anda sudah penuh. Hapus satu pengaturan untuk menyimpan yang ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I tuoi spazi gratuiti sono pieni. Elimina una configurazione per salvare questa."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無料で保存できる枠がいっぱいです。保存済みの設定を1つ削除すると、この設定を保存できます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무료로 저장할 수 있는 자리가 다 찼어요. 저장한 설정 하나를 지우면 지금 설정을 저장할 수 있어요."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De gratis plassene dine er fulle. Slett ett oppsett for å lagre dette."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je gratis plekken zijn vol. Verwijder een setup om deze te bewaren."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bezpłatne miejsca są zajęte. Usuń jedną konfigurację, aby zapisać tę."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seus espaços gratuitos estão cheios. Apague uma configuração para salvar esta."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Os seus espaços gratuitos estão cheios. Apague uma configuração para guardar esta."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бесплатные места для сохранения заняты. Удалите одну настройку, чтобы сохранить эту."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dina kostnadsfria platser är fulla. Radera ett upplägg för att spara det här."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ที่บันทึกฟรีของคุณเต็มแล้ว ลบชุดตั้งค่าหนึ่งชุดเพื่อบันทึกชุดนี้"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ücretsiz kayıt yerleriniz doldu. Bu ayarı kaydetmek için birini silin."
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Các chỗ lưu miễn phí đã đầy. Xóa một cài đặt để lưu cài đặt này."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免费保存位已满。删除一个已保存的设置，即可保存当前设置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "免費儲存位已滿。刪除一個已儲存的設定，即可儲存目前設定。"
+          }
+        }
+      }
     }
   },
   "version" : "1.1"

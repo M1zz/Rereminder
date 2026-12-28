@@ -176,6 +176,12 @@ struct TimerTemplateView: View {
                 }
                 .accessibilityLabel(String(localized: "Save the current settings as a template"))
                 .accessibilityInputLabels([Text("Save")])
+            } footer: {
+                // 무료 자리가 찼을 때 돈을 내지 않고 계속 쓰는 길: 지금 개수로 세므로 하나를 지우면 저장된다(`ProGate.canSaveTemplate`).
+                if !canSave {
+                    Text("Your free saved setups are full. Delete one to save this setup.")
+                        .font(.body)
+                }
             }
         }
     }
