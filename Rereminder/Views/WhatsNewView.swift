@@ -13,6 +13,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 
 enum WhatsNewContent {
     /// 이 안내가 소개하는 버전. 무관한 버전 올림에서는 다시 뜨지 않도록 앱 버전이 아니라 내용 기준으로 고정한다.
@@ -58,6 +59,8 @@ struct WhatsNewView: View {
                             .multilineTextAlignment(.center)
                             .accessibilityAddTraits(.isHeader)
                     }
+                    // 컷의 호흡: 제목이 먼저, 새 기능 목록이 뒤따라 들어온다.
+                    .leeoStagger(0)
 
                     VStack(alignment: .leading, spacing: 18) {
                         featureRow(symbol: "circle.dashed",
@@ -80,6 +83,7 @@ struct WhatsNewView: View {
                                    detail: "Numbers roll smoothly, Voice Control knows every timer button, and alerts are clear without color.")
                     }
                     .padding(.horizontal, 24)
+                    .leeoStagger(1)
                 }
                 .padding(.bottom, 16)
             }

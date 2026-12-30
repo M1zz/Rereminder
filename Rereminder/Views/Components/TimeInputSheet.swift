@@ -90,6 +90,8 @@ struct TimeInputSheet: View {
                 case .intervals: intervalPage
                 }
             }
+            // 옆으로 돌리기: 총 시간 ↔ 구간 목록은 같은 설정의 옆자리다.
+            .leeoPan(mode == .total ? 0 : 1)
             // 목록 칸은 위를 비우지 않는다 — 막대와 목록 사이가 흰 띠로 남았다
             .padding(.vertical, mode == .total ? DSSpacing.lg : 0)
             .padding(.bottom, mode == .intervals ? DSSpacing.lg : 0)

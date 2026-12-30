@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 
 struct GuideBookView: View {
     private enum Replay: Identifiable {
@@ -22,6 +23,8 @@ struct GuideBookView: View {
     }
 
     @State private var replay: Replay?
+    /// 다가가기: 누른 줄이 그대로 수업 화면으로 커진다.
+    @Namespace private var camera
 
     var body: some View {
         List {
@@ -36,14 +39,17 @@ struct GuideBookView: View {
         .navigationTitle("How to Use This App")
         .navigationBarTitleDisplayMode(.inline)
         .fullScreenCover(item: $replay) { item in
-            switch item {
-            case .intro:
-                BlankStartIntro(buttonTitle: String(localized: "Got it"), onFinish: { replay = nil })
-            case .practice:
-                BlankStartPractice(onFinish: { _ in replay = nil })
-            case .feature(let lesson):
-                FeatureLessonView(lesson: lesson, onClose: { replay = nil })
+            Group {
+                switch item {
+                case .intro:
+                    BlankStartIntro(buttonTitle: String(localized: "Got it"), onFinish: { replay = nil })
+                case .practice:
+                    BlankStartPractice(onFinish: { _ in replay = nil })
+                case .feature(let lesson):
+                    FeatureLessonView(lesson: lesson, onClose: { replay = nil })
+                }
             }
+            .leeoPushIn(id: item.id, in: camera)
         }
     }
 
@@ -62,6 +68,7 @@ struct GuideBookView: View {
             }
         }
         .foregroundStyle(.primary)
+        .leeoPushInSource(id: item.id, in: camera)
     }
 }
 

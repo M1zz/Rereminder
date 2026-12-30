@@ -236,6 +236,8 @@ struct NoticeSettingView: View {
                 .onTapGesture(perform: handleVersionTap)
             }
         }
+        // 피사계 심도: 시트가 뜬 동안 설정 목록이 뒤로 물러난다.
+        .leeoDepth(showFeedback || showWhatsNew || showGraduation || showFounderWelcome)
         .navigationTitle("Settings")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
