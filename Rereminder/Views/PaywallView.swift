@@ -504,6 +504,8 @@ struct PaywallView: View {
                 }
             }
         }
+        // 결제 · 복원이 실패해 오류 글이 뜨는 순간 살짝 흔들어 알린다.
+        .leeoShake(trigger: store.errorMessage, when: store.errorMessage != nil)
     }
 
     // MARK: - Restore

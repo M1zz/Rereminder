@@ -13,6 +13,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 
 struct TimeInputSheet: View {
     @ObservedObject var screenVM: TimerScreenViewModel
@@ -265,6 +266,9 @@ struct TimeInputSheet: View {
                             .font(.body.weight(.semibold))
                             .monospacedDigit()
                             .foregroundStyle(.primary)
+                            .leeoRolling(intervalTotal)
+                            // 한도를 넘는 순간 살짝 흔들어 알린다.
+                            .leeoShake(trigger: intervalTotal > TimeMapper.maxSeconds, when: intervalTotal > TimeMapper.maxSeconds)
                         if intervalTotal > TimeMapper.maxSeconds {
                             Text("Up to \(TimeMapper.maxMinutes) min in total")
                                 .font(.body)
@@ -438,6 +442,7 @@ struct TimeInputSheet: View {
                     .font(.body.weight(.semibold))
                     .monospacedDigit()
                     .foregroundStyle(.primary)
+                    .leeoRolling(intervalTotal * rounds)
                 if let covered = coveredRound {
                     Text("With the app closed, alerts ring through round \(covered). Open the app to keep them going.")
                         .font(.body)
@@ -661,6 +666,8 @@ private struct ExactLengthSheet: View {
                         .accessibilityLabel(String(localized: "Seconds"))
                     }
                 }
+                // 고를 수 있는 길이를 넘는 순간 살짝 흔들어 알린다.
+                .leeoShake(trigger: value > maxSeconds, when: value > maxSeconds)
                 if value > maxSeconds {
                     Text("Up to \(TimeMapper.maxMinutes) min in total")
                         .font(.body)
