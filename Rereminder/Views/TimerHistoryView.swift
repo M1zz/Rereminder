@@ -7,6 +7,7 @@
 
 import SwiftUI
 import SwiftData
+import LeeoKit
 
 struct TimerHistoryView: View {
     @Environment(\.dismiss) private var dismiss
@@ -124,6 +125,7 @@ struct TimerHistoryView: View {
             Text(value)
                 .font(DSFont.callout.weight(.semibold))
                 .foregroundStyle(.primary)
+                .leeoRolling(value)
         }
         .padding(.vertical, DSSpacing.xxs)
         .accessibilityElement(children: .combine)
@@ -148,6 +150,7 @@ struct TimerHistoryView: View {
                         Text(String(localized: "Show more (\(records.count - displayLimit) remaining)"))
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
+                            .leeoRolling(records.count - displayLimit)
                         Spacer()
                     }
                 }

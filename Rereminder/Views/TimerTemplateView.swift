@@ -238,6 +238,8 @@ struct TimerTemplateView: View {
                 .accessibilityLabel(timer.isFavorite ? String(localized: "Remove from favorites") : String(localized: "Add to favorites"))
             }
             .padding(.vertical, DSSpacing.xs)
+            // 즐겨찾기를 켜는 순간 줄 위에서 별이 터진다(끌 때는 조용히).
+            .modifier(FavoriteBurst(isOn: timer.isFavorite))
         }
         // 목록 안 버튼은 기본이 파란 글자다. 저장한 설정이 전부 링크처럼 읽히지 않게 한다.
         .buttonStyle(.plain)
@@ -515,5 +517,19 @@ private struct ChipFlow: Layout {
             }
         }
         return rows
+    }
+}
+
+/// 즐겨찾기가 켜질 때만 별을 터뜨린다 — 꺼질 때와 처음 그릴 때는 터지지 않는다.
+private struct FavoriteBurst: ViewModifier {
+    let isOn: Bool
+    @State private var count = 0
+
+    func body(content: Content) -> some View {
+        content
+            .leeoBurst(trigger: count, symbol: "star.fill", color: .yellow)
+            .onChange(of: isOn) { _, on in
+                if on { count += 1 }
+            }
     }
 }
