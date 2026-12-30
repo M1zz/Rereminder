@@ -13,8 +13,6 @@ import LeeoKit
 struct TimerTemplateView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.modelContext) private var context
-    /// 투명도 줄이기 — 아래 안내 줄의 반투명 바탕을 불투명하게 바꾼다(뒤 목록 글자가 비치지 않게).
-    @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
 
     @Query(sort: [SortDescriptor(\Timer.createdAt, order: .reverse)])
     private var allTemplates: [Timer]
@@ -83,6 +81,28 @@ struct TimerTemplateView: View {
                     }
                     .listStyle(.insetGrouped)
                 }
+                // 목록 아래에 자리를 잡는다. 목록 위에 띄우면(safeAreaInset) 저장한 설정 줄을 가린다.
+                if !canRememberSetup {
+                    Button {
+                        paywallFeature = .unlimitedTemplates
+                        showPaywall = true
+                    } label: {
+                        HStack(spacing: 8) {
+                            ProBadge(small: true)
+                            Text("Let the app remember your setups")
+                                .font(.body.weight(.medium))
+                                .multilineTextAlignment(.leading)
+                            Spacer()
+                            Image(systemName: "chevron.forward")
+                                .font(.body)
+                        }
+                        .padding(14)
+                        .background(Color(uiColor: .secondarySystemBackground),
+                                    in: RoundedRectangle(cornerRadius: 14))
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 8)
+                }
             }
             .navigationTitle("Saved setups")
             .navigationBarTitleDisplayMode(.inline)
@@ -93,34 +113,6 @@ struct TimerTemplateView: View {
                                                      offsets: screenVM.normalizedCurrentConfig.offsets) {
                         ShareLink(item: link, message: Text(shareMessage))
                     }
-                }
-            }
-            .safeAreaInset(edge: .bottom) {
-                if !canRememberSetup {
-                    Button {
-                        paywallFeature = .unlimitedTemplates
-                        showPaywall = true
-                    } label: {
-                        HStack(spacing: 8) {
-                            ProBadge(small: true)
-                            Text("Let the app remember your setups")
-                                .font(.subheadline.weight(.medium))
-                            Spacer()
-                            Image(systemName: "chevron.forward")
-                                .font(.caption)
-                        }
-                        .padding(14)
-                        .background {
-                            if reduceTransparency {
-                                Color(uiColor: .secondarySystemBackground)
-                            } else {
-                                Rectangle().fill(.ultraThinMaterial)
-                            }
-                        }
-                        .cornerRadius(14)
-                    }
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 8)
                 }
             }
             .paywallGate(isPresented: $showPaywall, feature: paywallFeature)
