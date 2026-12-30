@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import LeeoKit
 
 // MARK: - Data Model
 
@@ -128,7 +129,9 @@ struct MultiDeviceGuideView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: DSSpacing.xxxl) {
+                // 스크롤 깊이: 머리 그림 · 제목은 기기 카드보다 느리게 올라간다.
                 header
+                    .leeoScrollDepth()
 
                 ForEach(devices) { device in
                     deviceCard(device)
