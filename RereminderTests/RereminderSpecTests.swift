@@ -37,4 +37,15 @@ final class RereminderSpecTests: XCTestCase {
         XCTAssertEqual(RereminderSpec.appName, "두번알림")
         XCTAssertEqual(RereminderSpec.developerEmail, "leeo@kakao.com")
     }
+
+    func testInterviewChoicesKeepTheirIDsAndHaveWords() {
+        // 허브가 이 이름으로 센다. 바꾸면 앞에 받은 답과 이어지지 않는다.
+        XCTAssertEqual(RereminderSpec.interview.useChoices.map(\.id),
+                       ["presentation", "lesson", "meeting", "workout", "study"])
+        XCTAssertFalse(RereminderSpec.interview.useChoices.contains { $0.title.isEmpty })
+    }
+
+    func testTesterLinkIsTheTestFlightGroup() {
+        XCTAssertEqual(RereminderSpec.beta?.testFlightURL.host, "testflight.apple.com")
+    }
 }

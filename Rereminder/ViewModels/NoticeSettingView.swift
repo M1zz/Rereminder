@@ -779,6 +779,9 @@ struct NoticeSettingView: View {
                     .foregroundStyle(.primary)
                 }
 
+                // 베타 테스터 되기 — 조건이 맞는 사람에게만 보인다 (LeeoKit)
+                LeeoBetaRow<RereminderSpec>()
+
                 // 앞으로 만들 기능 — 원본은 RereminderRoadmap.swift
                 NavigationLink(LeeoRoadmapText.entry) { RoadmapScreen() }
 

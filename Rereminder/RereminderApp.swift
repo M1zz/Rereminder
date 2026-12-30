@@ -82,6 +82,9 @@ struct RereminderApp: App {
             isEnabled: { LeeoRemoteFlags.isEnabled(RereminderFlag.diagnosticsEnabled) }
         )
 
+        // 베타 테스터 모집 — bootstrap 을 쓰지 않아 여기서 켠다.
+        if !Self.isScreenshotRun { LeeoBeta.start(RereminderSpec.self) }
+
         // 기존 한국어 ringMode 값 마이그레이션
         RingMode.migrateIfNeeded()
 

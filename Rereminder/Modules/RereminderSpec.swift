@@ -31,6 +31,17 @@ enum RereminderSpec: LeeoAppSpec {
         appIdentifier: "com.xa.toki"
     )
 
+    /// 베타 테스터 모집 — 의견을 보냈거나 10번 넘게 연 사람에게만 제안 창(한 번)과 설정의 줄이 보인다.
+    /// 링크는 App Store Connect > TestFlight > 외부 그룹 "테스터" 의 공개 링크(최대 20명)다.
+    static let beta: LeeoBetaConfig? = LeeoBetaConfig(
+        testFlightURL: URL(string: "https://testflight.apple.com/join/QmrcuyRd")!)
+
+    /// 오래 쓴 사람에게 한 번 묻는 설문의 "어떤 일에 쓰세요?" 보기 — 첫 화면에서 묻는 자리와 같은 말을 쓴다.
+    /// `id` 는 허브가 세는 이름이라 바꾸지 않는다.
+    static var interview: LeeoInterviewConfig {
+        LeeoInterviewConfig(useChoices: BlankStart.Occasion.allCases.map { LeeoChoice(id: $0.rawValue, title: $0.title) })
+    }
+
     /// 인앱 결제(페이월): 세 칸(무료·기억(Plus)·Pro), 유료 칸마다 연 구독과 평생(`ProTier`, `StoreManager.ProductID`).
     /// ⚠️ **`entitlementIDs` 는 Pro 전체를 주는 상품만이다**(Pro 평생 · 올리기 · 졸업 · Pro 연 구독).
     ///    여기에 기억(remember · plus.yearly)을 넣으면 LeeoStore 의 `hasPro` 가 기억 구매자를 Pro 전체로 본다.

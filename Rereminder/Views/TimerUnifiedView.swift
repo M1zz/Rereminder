@@ -80,6 +80,8 @@ private struct CelebrationsHost: ViewModifier {
     func body(content: Content) -> some View {
         if isOn {
             content.leeoCelebrations(appName: RereminderSpec.displayName)
+                // 오래 쓴 사람에게 한 번, 눌러서 답하는 설문. 끝난 타이머를 닫은 순간에 묻는다.
+                .leeoInterviewSurvey(RereminderSpec.self)
         } else {
             content
         }
@@ -1145,6 +1147,11 @@ struct TimerUnifiedView: View {
         // 끝난 타이머를 닫고 돌아온 순간이 다음 것을 배울 때다.
         if newState == .idle, oldState == .overtime || oldState == .finished {
             offerNextStepAfterRun()
+            // 핵심 행동 — 설문이 이 순간을 기다린다. 끝난 순간에 보내면 발표 화면을 보는 청중 앞에 창이 뜬다.
+            // 도중에 멈춘 것과 다른 것을 묻는 차례는 뺀다.
+            if activeLesson == nil, !showComplexityQuestion, !showNextOccasion, deviceQuestion == nil {
+                LeeoAnalyticsCenter.track(.coreAction("timer"))
+            }
         }
 
         // 끝까지 마친 순간에만 — 도중에 멈춘 사람에게 "다음 자리"를 묻는 건 눈치가 없다.
