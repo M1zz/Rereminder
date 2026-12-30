@@ -56,7 +56,7 @@ struct DeviceConnectionHelpView: View {
                         .font(.body.weight(.semibold))
                     if let detail = statusDetail {
                         Text(detail)
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -81,12 +81,12 @@ struct DeviceConnectionHelpView: View {
             ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
                 HStack(alignment: .firstTextBaseline, spacing: 12) {
                     Text(verbatim: "\(index + 1)")
-                        .font(.caption.weight(.bold).monospacedDigit())
+                        .font(.body.weight(.bold).monospacedDigit())
                         .foregroundStyle(.white)
                         .frame(width: 20, height: 20)
                         .background(Circle().fill(Color.accentColor))
                     Text(step)
-                        .font(.callout)
+                        .font(.body)
                 }
                 .padding(.vertical, 2)
                 .accessibilityElement(children: .combine)
@@ -96,7 +96,7 @@ struct DeviceConnectionHelpView: View {
         } footer: {
             switch device {
             case .mac:
-                Text("\"Connected\" here means Rereminder was open on that Mac within the last 10 minutes — it isn't a live link.")
+                Text("\"Connected\" here means Rereminder was open on that Mac within the last 10 minutes. It isn't a live link.")
             case .watch:
                 // ⚠️ 워치 앱은 아이폰에서 건 타이머를 받지 않는다. 손목에 닿는 길은 iOS 알림 전달뿐이고,
                 //    그건 아이폰이 잠겨 있을 때만 일어난다(타이머가 도는 동안 화면은 켜 둔다).
@@ -209,7 +209,7 @@ struct DeviceConnectionHelpView: View {
             return [
                 "Install Rereminder on your Mac from the App Store.",
                 "Sign in to the same Apple Account on both devices and turn on iCloud Drive.",
-                "Open Rereminder on your Mac — the remaining time appears in the menu bar.",
+                "Open Rereminder on your Mac. The remaining time appears in the menu bar.",
             ]
         }
     }

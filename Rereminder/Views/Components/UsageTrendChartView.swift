@@ -182,10 +182,10 @@ struct UsageTrendChartView: View {
     private func readout(for point: ActivityReporter.TrendPoint) -> some View {
         VStack(alignment: .leading, spacing: 1) {
             Text(verbatim: Self.fullLabel(point.date, unit: unit))
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(.secondary)
             Text(verbatim: "\(metric.label) \(metric.value(point))")
-                .font(.caption.weight(.semibold))
+                .font(.body.weight(.semibold))
         }
         .padding(.horizontal, 8)
         .padding(.vertical, 5)
@@ -212,7 +212,7 @@ struct UsageTrendChartView: View {
     private var summary: some View {
         VStack(alignment: .leading, spacing: 2) {
             Text(verbatim: visibleRangeText)
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(.secondary)
             Text(verbatim: "이 구간 합계 \(metric.label) \(visiblePoints.reduce(0) { $0 + metric.value($1) })")
                 .font(.body.weight(.semibold))

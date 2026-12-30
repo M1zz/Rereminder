@@ -22,7 +22,7 @@ enum CloudKitSchemaWarmup {
             do {
                 _ = try ModelContainer(for: container.schema, configurations: ModelConfiguration(
                     schema: container.schema, isStoredInMemoryOnly: true, cloudKitDatabase: .private(cloudContainer)))
-                note("다시 열어 보니 열린다 — 저장 파일 쪽 문제")
+                note("다시 열어 보니 열린다. 저장 파일 쪽 문제")
             } catch {
                 note("iCloud 로 열지 못한 이유: \(error)")
             }
@@ -32,7 +32,7 @@ enum CloudKitSchemaWarmup {
         for model in models { context.insert(model) }
         do {
             try context.save()
-            note("표본 \(models.count)개를 넣었다 — 30초 뒤 지운다")
+            note("표본 \(models.count)개를 넣었다. 30초 뒤 지운다")
         } catch {
             note("표본 저장 실패: \(error)")
             return

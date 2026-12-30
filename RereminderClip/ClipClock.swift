@@ -439,7 +439,7 @@ struct ClipClock: View {
     private func badgeRow(icon: String, text: String, background: Color) -> some View {
         HStack(spacing: DSSpacing.xs + 2) {
             Image(systemName: icon)
-                .font(DSFont.caption.weight(.bold))
+                .font(DSFont.body.weight(.bold))
             Text(text)
                 .font(Font.title3.weight(.bold).monospacedDigit())
         }

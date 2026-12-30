@@ -170,7 +170,7 @@ struct UsageStatsView: View {
         } header: {
             Text(verbatim: "핵심 가치")
         } footer: {
-            Text(verbatim: "완주율이 이 앱에서 가장 중요한 숫자예요. 타이머를 걸어 놓고 알림이 울릴 때까지 함께 있었다는 뜻이고, 낮으면 도중에 그만두게 만드는 무언가가 있다는 신호예요.\n\n'알림을 듣고 완주'는 그중에서도 이 앱만의 숫자예요 — 끝에만 울리는 평범한 타이머와 달리, 끝나기 전에 알림이 실제로 울린 실행이에요. 이 비율이 낮으면 사람들이 이 앱을 그냥 타이머로 쓰고 있다는 뜻이고, 그러면 알림 개수로 돈을 받는 구조 자체가 어긋나 있어요.\n\n횟수는 기기에서 세서 스냅샷에 실어 보내니 쓰로틀과 무관하게 정확해요. 2.2.x 이전 버전은 '알림을 듣고 완주'를 보내지 않아 실제보다 낮게 시작해요.")
+            Text(verbatim: "완주율이 이 앱에서 가장 중요한 숫자예요. 타이머를 걸어 놓고 알림이 울릴 때까지 함께 있었다는 뜻이고, 낮으면 도중에 그만두게 만드는 무언가가 있다는 신호예요.\n\n'알림을 듣고 완주'는 그중에서도 이 앱만의 숫자예요. 끝에만 울리는 평범한 타이머와 달리, 끝나기 전에 알림이 실제로 울린 실행이에요. 이 비율이 낮으면 사람들이 이 앱을 그냥 타이머로 쓰고 있다는 뜻이고, 그러면 알림 개수로 돈을 받는 구조 자체가 어긋나 있어요.\n\n횟수는 기기에서 세서 스냅샷에 실어 보내니 쓰로틀과 무관하게 정확해요. 2.2.x 이전 버전은 '알림을 듣고 완주'를 보내지 않아 실제보다 낮게 시작해요.")
         }
     }
 
@@ -188,7 +188,7 @@ struct UsageStatsView: View {
             } header: {
                 Text(verbatim: "완주 횟수 분포")
             } footer: {
-                Text(verbatim: "몇 번 완주한 사람이 몇 명인지예요. 0회 칸이 가장 중요해요 — 깔았지만 한 번도 끝까지 안 간 사람의 수이고, 그 크기가 곧 첫인상에서 새는 양이에요.")
+                Text(verbatim: "몇 번 완주한 사람이 몇 명인지예요. 0회 칸이 가장 중요해요. 깔았지만 한 번도 끝까지 안 간 사람의 수이고, 그 크기가 곧 첫인상에서 새는 양이에요.")
             }
         }
     }
@@ -320,7 +320,7 @@ struct UsageStatsView: View {
             } header: {
                 Text(verbatim: "주로 쓰는 알림 개수")
             } footer: {
-                Text(verbatim: "타이머를 시작할 때마다 그때 건 알림 개수를 기기에서 세어 보낸 값이에요. '실행 기준'은 타이머 하나하나를, '사람 기준'은 설치마다 가장 자주 쓰는 개수 하나씩을 세요.\n\n알림 개수는 이제 결제 경계가 아니라(무제한 무료) **수요의 크기**예요. 결제한 사람이 주로 몇 개를 쓰는지 보면, 지금 파는 것(세션 운영 도구)이 그 사람들에게 맞는지 가늠할 수 있어요.\n\n기준(\(UsageInsights.heavyAlertThreshold)개)은 게이트와 무관하게 고정이에요 — 따라 움직이면 변경 전후를 같은 자로 비교할 수 없어요.\n\n2.1.2 이전 버전은 아직 이 값을 보내지 않아 '보내온 설치' 비율이 낮게 시작해요.")
+                Text(verbatim: "타이머를 시작할 때마다 그때 건 알림 개수를 기기에서 세어 보낸 값이에요. '실행 기준'은 타이머 하나하나를, '사람 기준'은 설치마다 가장 자주 쓰는 개수 하나씩을 세요.\n\n알림 개수는 이제 결제 경계가 아니라(무제한 무료) **수요의 크기**예요. 결제한 사람이 주로 몇 개를 쓰는지 보면, 지금 파는 것(세션 운영 도구)이 그 사람들에게 맞는지 가늠할 수 있어요.\n\n기준(\(UsageInsights.heavyAlertThreshold)개)은 게이트와 무관하게 고정이에요. 따라 움직이면 변경 전후를 같은 자로 비교할 수 없어요.\n\n2.1.2 이전 버전은 아직 이 값을 보내지 않아 '보내온 설치' 비율이 낮게 시작해요.")
             }
         }
     }
@@ -369,7 +369,7 @@ struct UsageStatsView: View {
                                     .foregroundStyle(.secondary)
                             }
                             Text(verbatim: segment.stage.detail)
-                                .font(.caption).foregroundStyle(.secondary)
+                                .font(.body).foregroundStyle(.secondary)
                         }
                         .padding(.vertical, 1)
                     }
@@ -423,7 +423,7 @@ struct UsageStatsView: View {
                 }
                 if !dropoffs.isEmpty {
                     Text(verbatim: "이탈 사유 (건수)")
-                        .font(.caption).foregroundStyle(.secondary)
+                        .font(.body).foregroundStyle(.secondary)
                     UsageBreakdownChart(items: dropoffs.map {
                         .init(label: $0.name, value: $0.events, detail: "\($0.events)건")
                     }, unit: "건", limit: dropoffs.count)
@@ -453,7 +453,7 @@ struct UsageStatsView: View {
                         HStack {
                             Text(verbatim: cohortLabel(row.cohortStart)).font(.body.weight(.medium))
                             Spacer()
-                            Text(verbatim: "설치 \(row.size)곳").font(.caption).foregroundStyle(.secondary)
+                            Text(verbatim: "설치 \(row.size)곳").font(.body).foregroundStyle(.secondary)
                         }
                         HStack(spacing: 14) {
                             retentionCell("D1", row.rate(row.day1))
@@ -490,7 +490,7 @@ struct UsageStatsView: View {
                             Spacer()
                             Text(verbatim: signal.value).font(.body.weight(.medium))
                         }
-                        Text(verbatim: signal.hint).font(.caption).foregroundStyle(.secondary)
+                        Text(verbatim: signal.hint).font(.body).foregroundStyle(.secondary)
                     }
                     .padding(.vertical, 1)
                     .accessibilityElement(children: .combine)
@@ -584,7 +584,7 @@ struct UsageStatsView: View {
         } header: {
             Text(verbatim: "피드백")
         } footer: {
-            Text(verbatim: "최근 100건 기준이에요. 인박스에서 완료 표시·삭제를 할 수 있어요. 수락률이 낮으면 묻는 시점이나 문구를 손볼 때예요 — 통계가 '어디서' 떨어지는지 말해 준다면, 이유는 여기로만 들어와요.")
+            Text(verbatim: "최근 100건 기준이에요. 인박스에서 완료 표시·삭제를 할 수 있어요. 수락률이 낮으면 묻는 시점이나 문구를 손볼 때예요. 통계가 '어디서' 떨어지는지 말해 준다면, 이유는 여기로만 들어와요.")
         }
     }
 
@@ -610,7 +610,7 @@ struct UsageStatsView: View {
                 Text(verbatim: value)
                     .font(.title3.monospacedDigit().weight(.semibold))
             }
-            Text(verbatim: detail).font(.caption).foregroundStyle(.secondary)
+            Text(verbatim: detail).font(.body).foregroundStyle(.secondary)
         }
         .padding(.vertical, 2)
         .accessibilityElement(children: .combine)
@@ -623,8 +623,8 @@ struct UsageStatsView: View {
 
     private func dropNote(_ stage: UsageInsights.FunnelStage) -> some View {
         Label {
-            Text(verbatim: "가장 크게 줄어드는 칸: \(stage.name) — 직전 단계의 \(percent(stage.rateFromPrevious))만 넘어와요.")
-                .font(.caption)
+            Text(verbatim: "가장 크게 줄어드는 칸: \(stage.name), 직전 단계의 \(percent(stage.rateFromPrevious))만 넘어와요.")
+                .font(.body)
         } icon: {
             Image(systemName: "arrow.down.right")
         }
@@ -633,7 +633,7 @@ struct UsageStatsView: View {
 
     private func retentionCell(_ label: String, _ rate: Double) -> some View {
         VStack(spacing: 2) {
-            Text(verbatim: label).font(.caption2).foregroundStyle(.secondary)
+            Text(verbatim: label).font(.body).foregroundStyle(.secondary)
             Text(verbatim: percent(rate)).font(.body.weight(.medium))
         }
     }

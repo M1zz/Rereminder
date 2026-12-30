@@ -437,7 +437,7 @@ struct TimerUnifiedView: View {
             .alert(String(localized: "Thank you for being an early user 💙"), isPresented: $showGrandfatherThanks) {
                 Button(String(localized: "OK"), role: .cancel) {}
             } message: {
-                Text(String(localized: "All Pro features — Session Mode, section scripts, unlimited templates, overtime tracking and history — are yours free forever. Nothing you had has been taken away."))
+                Text(String(localized: "All Pro features (Session Mode, section scripts, unlimited templates, overtime tracking and history) are yours free forever. Nothing you had has been taken away."))
             }
             // 값을 먼저 치른 사람에게 "무엇이 바뀌고, 무엇은 그대로인지"를 보여 준다.
             // 알림 한 줄로는 "내가 산 게 값이 떨어졌나"라는 불안이 풀리지 않는다.
@@ -497,7 +497,7 @@ struct TimerUnifiedView: View {
                 Button(String(localized: "Later"), role: .cancel) {}
                 Button(String(localized: "Don't Show Again")) { FeedbackNudge.snooze() }
             } message: {
-                Text(String(localized: "Tell us what you need or what felt off — the developer reads every message."))
+                Text(String(localized: "Tell us what you need or what felt off. The developer reads every message."))
             }
             .alert(String(localized: "Does this feel too complicated?"), isPresented: $showComplexityQuestion) {
                 Button(String(localized: "Make it simpler")) { answerComplexityQuestion(simpler: true) }

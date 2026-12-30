@@ -38,7 +38,7 @@ struct SettingView: View {
             VStack(spacing: DSSpacing.lg) {
                 // 타이틀
                 Text("Timer Duration", comment: "Timer Duration")
-                    .dsScaledFont(14, weight: .medium, design: .rounded, relativeTo: .footnote, maxSize: 20)
+                    .font(.system(.body, design: .rounded, weight: .medium))
                     .foregroundStyle(.secondary)
                     .padding(.top, DSSpacing.sm)
 

@@ -156,7 +156,7 @@ struct TimeInputSheet: View {
                     // min 입력
                     VStack {
                         Text("min")
-                            .font(DSFont.callout)
+                            .font(DSFont.body)
                             .foregroundStyle(.secondary)
                         Picker("min", selection: $inputMinutes) {
                             // 다이얼과 같은 상한을 본다 (60분으로 굳혀 두면 110분 설정을 못 줄인다)
@@ -177,7 +177,7 @@ struct TimeInputSheet: View {
                     // sec 입력
                     VStack {
                         Text("sec")
-                            .font(DSFont.callout)
+                            .font(DSFont.body)
                             .foregroundStyle(.secondary)
                         Picker("sec", selection: $inputSeconds) {
                             ForEach(0..<60) { second in
@@ -651,7 +651,7 @@ private struct ExactLengthSheet: View {
             VStack(spacing: DSSpacing.md) {
                 HStack(spacing: DSSpacing.lg) {
                     VStack {
-                        Text("min").font(DSFont.callout).foregroundStyle(.secondary)
+                        Text("min").font(DSFont.body).foregroundStyle(.secondary)
                         Picker("min", selection: $minutes) {
                             ForEach(0...TimeMapper.maxMinutes, id: \.self) { Text("\($0)").tag($0) }
                         }
@@ -660,7 +660,7 @@ private struct ExactLengthSheet: View {
                     }
                     Text(":").font(.largeTitle).foregroundStyle(.secondary).accessibilityHidden(true)
                     VStack {
-                        Text("sec").font(DSFont.callout).foregroundStyle(.secondary)
+                        Text("sec").font(DSFont.body).foregroundStyle(.secondary)
                         Picker("sec", selection: $seconds) {
                             ForEach(0..<60, id: \.self) { Text("\($0)").tag($0) }
                         }

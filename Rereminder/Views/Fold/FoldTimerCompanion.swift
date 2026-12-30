@@ -78,7 +78,7 @@ struct FoldTimerCompanion: View {
                             Text(verbatim: "\(screenVM.selectedOffsets.count)")
                         }
                     }
-                    .font(DSFont.callout.weight(.semibold))
+                    .font(DSFont.body.weight(.semibold))
                     .foregroundStyle(.secondary)
                 }
 
@@ -139,7 +139,7 @@ struct FoldTimerCompanion: View {
                         Image(systemName: "arrow.forward").imageScale(.small)
                         Text(verbatim: TimeMapper.mmss(segment.endSec))
                     }
-                    .font(DSFont.caption.monospacedDigit())
+                    .font(DSFont.body.monospacedDigit())
                     .foregroundStyle(.secondary)
                 }
                 Spacer(minLength: DSSpacing.sm)
@@ -158,7 +158,7 @@ struct FoldTimerCompanion: View {
                         scriptFocused = true
                     } label: {
                         Text(script.isEmpty ? String(localized: "Add script") : script)
-                            .font(DSFont.callout)
+                            .font(DSFont.body)
                             .foregroundStyle(script.isEmpty ? Color.accentColor : .secondary)
                             .lineLimit(3)
                             .multilineTextAlignment(.leading)
@@ -221,10 +221,10 @@ struct FoldTimerCompanion: View {
                 .foregroundStyle(DSColor.marker)
                 .accessibilityHidden(true)
             Text(verbatim: TimeMapper.mmss(offset))
-                .font(DSFont.callout.weight(.semibold).monospacedDigit())
+                .font(DSFont.body.weight(.semibold).monospacedDigit())
                 .foregroundStyle(DSColor.marker)
             Text(verbatim: "“\(Timer.prealertMessage(for: offset, custom: screenVM.prealertMessages))”")
-                .font(DSFont.callout)
+                .font(DSFont.body)
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
             Spacer(minLength: 0)
@@ -238,9 +238,9 @@ struct FoldTimerCompanion: View {
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
             Text("End")
-                .font(DSFont.callout.weight(.semibold))
+                .font(DSFont.body.weight(.semibold))
             Text(verbatim: "“\(Timer.finishMessage(custom: screenVM.finishMessage))”")
-                .font(DSFont.callout)
+                .font(DSFont.body)
                 .foregroundStyle(.secondary)
                 .lineLimit(2)
             Spacer(minLength: 0)
@@ -275,11 +275,11 @@ struct FoldTimerCompanion: View {
                 Spacer(minLength: DSSpacing.sm)
                 if screenVM.state == .paused {
                     Text("Paused")
-                        .font(DSFont.callout.weight(.semibold))
+                        .font(DSFont.body.weight(.semibold))
                         .foregroundStyle(.secondary)
                 } else if let current, current.isDivided {
                     Text("Next: \(TimeMapper.mmss(current.remainingSec))")
-                        .font(DSFont.callout.weight(.semibold).monospacedDigit())
+                        .font(DSFont.body.weight(.semibold).monospacedDigit())
                         .foregroundStyle(DSColor.marker)
                 }
             }

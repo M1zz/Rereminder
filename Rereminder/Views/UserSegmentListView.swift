@@ -48,7 +48,7 @@ struct UserSegmentListView: View {
             if let selectedStage {
                 Section {
                     Text(verbatim: selectedStage.detail)
-                        .font(.callout)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                 }
             }
@@ -93,7 +93,7 @@ struct UserSegmentListView: View {
                     .font(.body.monospaced().weight(.semibold))
                 Spacer()
                 Text(verbatim: profile.stage.label)
-                    .font(.caption.weight(.medium))
+                    .font(.body.weight(.medium))
                     .padding(.horizontal, 8)
                     .padding(.vertical, 3)
                     .background(Capsule().fill(color(for: profile.stage).opacity(0.18)))
@@ -102,17 +102,17 @@ struct UserSegmentListView: View {
 
             // 결제 판단에 직접 쓰이는 값만 — 알림 수요, 막힌 횟수, 남은 체험.
             Text(verbatim: demandLine(profile))
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(.secondary)
 
             // 이 사람이 앱을 실제로 쓰는 사람인지 — 안 쓰는 사람에게 파는 건 계산이 아니다.
             Text(verbatim: usageLine(profile))
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(.secondary)
 
             HStack(spacing: 6) {
                 Text(verbatim: "근접도 \(profile.readiness)")
-                    .font(.caption2.monospacedDigit())
+                    .font(.body.monospacedDigit())
                     .foregroundStyle(.secondary)
                 GeometryReader { geo in
                     ZStack(alignment: .leading) {

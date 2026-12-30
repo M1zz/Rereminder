@@ -38,10 +38,9 @@ struct RereminderAlarmLiveActivity: Widget {
                 // Expanded Dynamic Island presentation
                 DynamicIslandExpandedRegion(.leading) {
                     Text(displayName(context.attributes.timerName))
-                        .font(.subheadline)
+                        .font(.body)
                         .fontWeight(.semibold)
                         .lineLimit(1)
-                        .minimumScaleFactor(0.7)
                 }
                 DynamicIslandExpandedRegion(.trailing) {
                     Image(systemName: context.state.isPaused ? "pause.circle.fill" : "timer")
@@ -61,7 +60,7 @@ struct RereminderAlarmLiveActivity: Widget {
             } compactLeading: {
                 // Compact leading presentation
                 timerText(context: context)
-                    .font(.caption)
+                    .font(.body)
                     .monospacedDigit()
             } compactTrailing: {
                 // Compact trailing presentation
@@ -80,11 +79,10 @@ struct RereminderAlarmLiveActivity: Widget {
         VStack(spacing: DSSpacing.md) {
             HStack(alignment: .top) {
                 Text(displayName(context.attributes.timerName))
-                    .font(.subheadline)
+                    .font(.body)
                     .fontWeight(.semibold)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
-                    .minimumScaleFactor(0.7)
                 Spacer()
                 Image(systemName: context.state.isPaused ? "pause.circle.fill" : "timer")
                     .font(.body)

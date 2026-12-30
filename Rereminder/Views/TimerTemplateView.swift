@@ -301,7 +301,7 @@ struct TimerTemplateView: View {
                     .allowsTightening(true)
                 if !timer.label.isEmpty {
                     Text(timer.displayLabel)
-                        .font(DSFont.caption)
+                        .font(DSFont.body)
                         .fontWeight(.semibold)
                         .padding(.horizontal, DSSpacing.sm)
                         .padding(.vertical, DSSpacing.xxs + 1)
@@ -324,7 +324,7 @@ struct TimerTemplateView: View {
         let list = alerts(of: timer)
         if list.isEmpty {
             Text("No alerts")
-                .font(.subheadline)
+                .font(.body)
                 .foregroundStyle(.secondary)
         } else {
             ChipFlow(spacing: DSSpacing.xs) {
@@ -332,7 +332,7 @@ struct TimerTemplateView: View {
                     let color = SectionPalette.color(AlertPresets.bellSectionIndex(of: offset, among: Set(list)))
                     Label(AlertPresets.label(offset), systemImage: "bell.fill")
                         .labelStyle(.titleAndIcon)
-                        .font(.subheadline.weight(.medium))
+                        .font(.body.weight(.medium))
                         .foregroundStyle(color.onGlass)
                         .padding(.horizontal, DSSpacing.sm)
                         .padding(.vertical, DSSpacing.xxs + 1)
@@ -358,7 +358,7 @@ struct TimerTemplateView: View {
                 Label(usage, systemImage: "clock.arrow.circlepath")
             }
         }
-        .font(.footnote)
+        .font(.body)
         .foregroundStyle(.secondary)
     }
 
@@ -452,7 +452,7 @@ struct TimerTemplateView: View {
                     )
 
                 Text(label)
-                    .font(DSFont.caption2)
+                    .font(DSFont.body)
                     .foregroundStyle(.primary)
             }
         }

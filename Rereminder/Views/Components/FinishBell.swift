@@ -81,7 +81,7 @@ struct FinishBell: View {
             Label("Rings at alarm volume, through Silent Mode and Focus", systemImage: "speaker.wave.3.fill")
             Label("Keeps ringing until you press Stop", systemImage: "bell.badge.fill")
         }
-        .font(.footnote)
+        .font(.body)
         .foregroundStyle(.secondary)
         .padding(16)
         .frame(width: 300)

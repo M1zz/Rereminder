@@ -151,7 +151,7 @@ struct PaywallView: View {
                             featureComparisonSection.padding(.top, 12)
                         } label: {
                             Text("Compare Plans")
-                                .font(.subheadline.weight(.semibold))
+                                .font(.body.weight(.semibold))
                                 .foregroundStyle(.secondary)
                         }
                         .tint(.secondary)
@@ -254,7 +254,7 @@ struct PaywallView: View {
                                lifetime: store.product(lifetime))
                 if tier == .session, term.wrappedValue == .lifetime, lifetime == .proUpgrade {
                     Text("You already have Plus, so you pay only the difference.")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(Color.accentColor)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -328,7 +328,7 @@ struct PaywallView: View {
                 .foregroundStyle(Color.accentColor)
                 .accessibilityHidden(true)
             Text(receipt.text)
-                .font(.subheadline.weight(.medium))
+                .font(.body.weight(.medium))
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
@@ -351,18 +351,18 @@ struct PaywallView: View {
                 // Header
                 HStack {
                     Text("Feature")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .frame(maxWidth: .infinity, alignment: .leading)
                     Text("Free")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .frame(width: columnWidth)
                     Text("Plus")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
                         .frame(width: columnWidth)
                     Text("Pro")
-                        .font(.subheadline.weight(.semibold))
+                        .font(.body.weight(.semibold))
                         .foregroundStyle(Color.accentColor)
                         .frame(width: columnWidth)
                 }
@@ -406,7 +406,7 @@ struct PaywallView: View {
         HStack {
             // ⚠️ `Text(String)` 은 번역하지 않는다 — 한국어 화면에 "Saved setups" 가 그대로 나갔다.
             Text(LocalizedStringKey(feature))
-                .font(.subheadline)
+                .font(.body)
                 .frame(maxWidth: .infinity, alignment: .leading)
 
             comparisonCell(free)
@@ -438,7 +438,7 @@ struct PaywallView: View {
                 .foregroundStyle(bool ? .green : .secondary.opacity(0.5))
         } else if let text = value as? String {
             Text(text)
-                .font(.subheadline.weight(.medium))
+                .font(.body.weight(.medium))
                 .foregroundStyle(text == "∞" ? Color.accentColor : .primary)
         }
     }
@@ -454,7 +454,7 @@ struct PaywallView: View {
                     VStack(spacing: 10) {
                         FounderBadge()
                         Text("Every future Pro feature is included for you.")
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
                     }
@@ -472,7 +472,7 @@ struct PaywallView: View {
                         dismiss()
                     } label: {
                         Text("Try 5 more times")
-                            .font(.subheadline.weight(.medium))
+                            .font(.body.weight(.medium))
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 14)
                             .foregroundStyle(Color.accentColor)
@@ -487,7 +487,7 @@ struct PaywallView: View {
                 // 에러 메시지
                 if let error = store.errorMessage {
                     Text(error)
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(.red)
                 }
 
@@ -497,7 +497,7 @@ struct PaywallView: View {
                         Image(systemName: "checkmark.circle.fill")
                             .foregroundStyle(.green)
                         Text(store.purchaseState == .purchased ? "Purchase successful!" : "Restored successfully!")
-                            .font(.subheadline.weight(.medium))
+                            .font(.body.weight(.medium))
                             .foregroundStyle(.green)
                     }
                     .transition(.scale.combined(with: .opacity))
@@ -516,7 +516,7 @@ struct PaywallView: View {
                 Task { await store.restorePurchases() }
             } label: {
                 Text("Restore Purchases")
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(Color.accentColor)
             }
             // 할인·선물로 받은 코드를 앱 안에서 바로 쓴다. App Store 앱을 거쳐 돌아오는 길은
@@ -526,7 +526,7 @@ struct PaywallView: View {
                     showRedeemCode = true
                 } label: {
                     Text("Redeem Code")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(Color.accentColor)
                 }
             }
@@ -541,7 +541,7 @@ struct PaywallView: View {
     private var legalSection: some View {
         VStack(spacing: 8) {
             Text("Lifetime is a one-time purchase. Yearly plans renew automatically unless you cancel at least 24 hours before the renewal date. Manage them in your App Store account settings.")
-                .font(.caption)
+                .font(.body)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
@@ -550,7 +550,7 @@ struct PaywallView: View {
                 Link("Terms of Use", destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!)
                 Link("Privacy Policy", destination: URL(string: "https://m1zz.github.io/Rereminder/privacy.html")!)
             }
-            .font(.caption2)
+            .font(.body)
             .foregroundStyle(.secondary)
         }
     }
@@ -646,7 +646,7 @@ struct ProBadge: View {
             Image(systemName: "crown.fill")
                 .font(small ? .caption2 : .caption)
             Text("PRO")
-                .font(small ? .caption2.weight(.bold) : .caption.weight(.bold))
+                .font(.body.weight(.bold))
         }
         .foregroundStyle(DSColor.marker)
         .padding(.horizontal, small ? 6 : 8)

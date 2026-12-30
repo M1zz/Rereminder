@@ -32,7 +32,7 @@ struct SetNotiView: View {
         VStack(spacing: DSSpacing.lg) {
             // 타이틀
             Text("Pre-alerts", comment: "Pre-alerts")
-                .dsScaledFont(14, weight: .medium, design: .rounded, relativeTo: .footnote, maxSize: 20)
+                .font(.system(.body, design: .rounded, weight: .medium))
                 .foregroundStyle(.secondary)
                 .padding(.top, DSSpacing.xs)
 
@@ -84,7 +84,7 @@ struct SetNotiView: View {
                     showingCustomSheet = true
                 }
             } label: {
-                CircleButton(title: "+", subtitle: "", isSelected: false, isDisabled: maxMinute < 1, action: {})
+                CircleButton(title: "+", isSelected: false, isDisabled: maxMinute < 1, action: {})
                     .contentShape(Circle())
             }
             .disabled(maxMinute < 1)
@@ -108,7 +108,7 @@ struct SetNotiView: View {
             path.append(.timerViewMultiple(mainDuration: viewModel.maxTimeInSeconds, prealertOffsets: prealertOffsets))
         } label: {
             Text("Start Timer", comment: "Start Timer")
-                .dsScaledFont(14, weight: .semibold, relativeTo: .footnote, maxSize: 20)
+                .font(.body.weight(.semibold))
                 .frame(maxWidth: .infinity)
         }
         .buttonStyle(.borderedProminent)
@@ -128,7 +128,7 @@ struct SetNotiView: View {
                 viewModel.selectedMinutes.insert(minutes)
             }
         } label: {
-            CircleButton(title: title, subtitle: String(localized: "min"), isSelected: isSelected, isDisabled: disabled) {
+            CircleButton(title: title, isSelected: isSelected, isDisabled: disabled) {
                 // handled by outer Button
             }
             .contentShape(Circle())
@@ -195,20 +195,16 @@ struct SetNotiView: View {
 // MARK: - Circle Button View
 private struct CircleButton: View {
     let title: String
-    let subtitle: String
     let isSelected: Bool
     let isDisabled: Bool
     let action: () -> Void
 
     var body: some View {
         VStack(spacing: 1) {
+            // 동그라미(46pt)에는 본문 크기 글이 한 줄만 들어간다. 숫자만 두고, 단위는 읽어 주는 말에 있다.
             Text(title)
-                .dsScaledFont(15, weight: .bold, design: .rounded, relativeTo: .body, maxSize: 20)
-                .minimumScaleFactor(0.6)
-            if !subtitle.isEmpty {
-                Text(subtitle)
-                    .dsScaledFont(9, weight: .medium, relativeTo: .caption2, maxSize: 12)
-            }
+                .dsScaledFont(17, weight: .bold, design: .rounded, relativeTo: .body, maxSize: 20)
+                .lineLimit(1)
         }
         .frame(width: 46, height: 46)
         .background(

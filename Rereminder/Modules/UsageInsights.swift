@@ -250,7 +250,7 @@ enum UsageInsights {
                            ratio: notifications),
             AdoptionSignal(name: "템플릿 사용",
                            value: percentText(templates),
-                           hint: "매번 다시 맞추지 않고 저장해 둔 걸 쓰는 비율 — 반복 사용의 신호예요.",
+                           hint: "매번 다시 맞추지 않고 저장해 둔 걸 쓰는 비율. 반복 사용의 신호예요.",
                            ratio: templates),
             AdoptionSignal(name: "발표 모드 사용",
                            value: percentText(presentation),

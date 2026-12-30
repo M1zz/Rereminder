@@ -15,7 +15,7 @@ struct NotificationMessageSettingView: View {
             Section {
                 // 발표 모드와 겹치는 지점 — 모르고 쓰면 "적었는데 왜 다른 게 뜨지"가 된다.
                 Text("In Session mode these messages are written for you from the section names, so what you type here is replaced.")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(.secondary)
             }
 
@@ -26,7 +26,7 @@ struct NotificationMessageSettingView: View {
 
                 if firingOffsets.isEmpty {
                     Text("No pre-alerts set")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                 }
             } header: {
@@ -78,7 +78,7 @@ struct NotificationMessageSettingView: View {
 
         VStack(alignment: .leading, spacing: 8) {
             Text(label)
-                .font(.subheadline)
+                .font(.body)
                 .fontWeight(.medium)
 
             TextField(defaultMessage, text: Binding(

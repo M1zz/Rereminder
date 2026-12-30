@@ -50,7 +50,7 @@ private struct TipRow: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(LeeoTipText.entry)
                         Text(LeeoTipText.entrySubtitle)
-                            .font(.footnote)
+                            .font(.body)
                             .foregroundStyle(.secondary)
                         LeeoSupporterBadge(tipJar: tipJar)
                             .padding(.top, 4)

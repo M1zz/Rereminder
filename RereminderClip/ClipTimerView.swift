@@ -97,7 +97,7 @@ struct ClipTimerView: View {
 
                 if viewModel.state == .overtime {
                     Text("Overtime")
-                        .font(DSFont.caption)
+                        .font(DSFont.body)
                         .foregroundStyle(DSColor.stateOvertime)
                 }
             }
@@ -127,7 +127,7 @@ struct ClipTimerView: View {
                 } icon: {
                     Image(systemName: fired ? "bell.slash.fill" : "bell.fill")
                 }
-                .font(DSFont.caption.weight(.semibold))
+                .font(DSFont.body.weight(.semibold))
                 .foregroundStyle(fired ? Color.white : DSColor.marker)
                 .padding(.horizontal, DSSpacing.sm)
                 .padding(.vertical, DSSpacing.xs)
@@ -184,13 +184,13 @@ struct ClipTimerView: View {
                 Button("Reset", systemImage: "arrow.counterclockwise") {
                     viewModel.reset()
                 }
-                .font(DSFont.callout)
+                .font(DSFont.body)
                 .tint(DSColor.negative)
             }
 
             if viewModel.notificationsDenied {
                 Text("Turn on notifications to get alerts while the app is in the background.")
-                    .font(DSFont.caption)
+                    .font(DSFont.body)
                     .foregroundStyle(DSColor.negativeSoft)
                     .multilineTextAlignment(.center)
             }
@@ -227,7 +227,7 @@ struct ClipTimerView: View {
             viewModel.showAppStoreOverlay = true
         } label: {
             Text("Session mode, templates, and history in the full app")
-                .font(DSFont.caption)
+                .font(DSFont.body)
                 .multilineTextAlignment(.center)
                 .underline()
         }

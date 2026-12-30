@@ -1881,7 +1881,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Закройте окно — таймер продолжит отсчёт в строке меню."
+            "value" : "Закройте окно: таймер продолжит отсчёт в строке меню."
           }
         },
         "sv" : {
@@ -4850,7 +4850,7 @@
         }
       }
     },
-    "\"Connected\" here means Rereminder was open on that Mac within the last 10 minutes — it isn't a live link." : {
+    "\"Connected\" here means Rereminder was open on that Mac within the last 10 minutes. It isn't a live link." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -4861,31 +4861,31 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„Připojeno“ tu znamená, že Rereminder byl na tom Macu otevřený během posledních 10 minut – nejde o živé spojení."
+            "value" : "„Připojeno“ tu znamená, že Rereminder byl na tom Macu otevřený během posledních 10 minut. Nejde o živé spojení."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "»Forbundet« betyder her, at Rereminder var åben på den Mac inden for de sidste 10 minutter – det er ikke en direkte forbindelse."
+            "value" : "»Forbundet« betyder her, at Rereminder var åben på den Mac inden for de sidste 10 minutter. Det er ikke en direkte forbindelse."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„Verbunden“ heißt hier: Rereminder war in den letzten 10 Minuten auf diesem Mac geöffnet – es ist keine Live-Verbindung."
+            "value" : "„Verbunden“ heißt hier: Rereminder war in den letzten 10 Minuten auf diesem Mac geöffnet. Es ist keine Live-Verbindung."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το «Συνδεδεμένο» εδώ σημαίνει ότι το Rereminder ήταν ανοιχτό σε αυτό το Mac τα τελευταία 10 λεπτά — δεν είναι ζωντανή σύνδεση."
+            "value" : "Το «Συνδεδεμένο» εδώ σημαίνει ότι το Rereminder ήταν ανοιχτό σε αυτό το Mac τα τελευταία 10 λεπτά. Δεν είναι ζωντανή σύνδεση."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"Connected\" here means Rereminder was open on that Mac within the last 10 minutes — it isn't a live link."
+            "value" : "\"Connected\" here means Rereminder was open on that Mac within the last 10 minutes. It isn't a live link."
           }
         },
         "es" : {
@@ -4897,7 +4897,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "”Yhdistetty” tarkoittaa tässä, että Rereminder on ollut auki kyseisellä Macilla viimeisen 10 minuutin aikana – kyse ei ole reaaliaikaisesta yhteydestä."
+            "value" : "”Yhdistetty” tarkoittaa tässä, että Rereminder on ollut auki kyseisellä Macilla viimeisen 10 minuutin aikana. Kyse ei ole reaaliaikaisesta yhteydestä."
           }
         },
         "fr" : {
@@ -4933,13 +4933,13 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«Tilkoblet» betyr her at Rereminder var åpen på den Mac-en i løpet av de siste 10 minuttene – det er ingen direkte forbindelse."
+            "value" : "«Tilkoblet» betyr her at Rereminder var åpen på den Mac-en i løpet av de siste 10 minuttene. Det er ingen direkte forbindelse."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‘Verbonden’ betekent hier dat Rereminder in de afgelopen 10 minuten op die Mac open was — het is geen live verbinding."
+            "value" : "‘Verbonden’ betekent hier dat Rereminder in de afgelopen 10 minuten op die Mac open was. Het is geen live verbinding."
           }
         },
         "pl" : {
@@ -4951,13 +4951,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"Conectado\" aqui significa que o Rereminder esteve aberto nesse Mac nos últimos 10 minutos — não é uma conexão em tempo real."
+            "value" : "\"Conectado\" aqui significa que o Rereminder esteve aberto nesse Mac nos últimos 10 minutos. Não é uma conexão em tempo real."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"Ligado\" significa aqui que o Rereminder esteve aberto nesse Mac nos últimos 10 minutos — não é uma ligação em tempo real."
+            "value" : "\"Ligado\" significa aqui que o Rereminder esteve aberto nesse Mac nos últimos 10 minutos. Não é uma ligação em tempo real."
           }
         },
         "ru" : {
@@ -4969,7 +4969,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "”Ansluten” betyder här att Rereminder var öppen på den Macen under de senaste 10 minuterna – det är ingen direktanslutning."
+            "value" : "”Ansluten” betyder här att Rereminder var öppen på den Macen under de senaste 10 minuterna. Det är ingen direktanslutning."
           }
         },
         "th" : {
@@ -4987,7 +4987,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "\"Đã kết nối\" ở đây nghĩa là Rereminder đã được mở trên máy Mac đó trong 10 phút gần nhất — không phải kết nối trực tiếp."
+            "value" : "\"Đã kết nối\" ở đây nghĩa là Rereminder đã được mở trên máy Mac đó trong 10 phút gần nhất. Không phải kết nối trực tiếp."
           }
         },
         "zh-Hans" : {
@@ -5004,162 +5004,162 @@
         }
       }
     },
-    "%@ – %@" : {
+    "%@–%@" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏%1$@ – %2$@"
+            "value" : "‏%1$@، %2$@"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ – %2$@"
+            "value" : "%1$@–%2$@"
           }
         }
       }
@@ -11844,7 +11844,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Při každém kroku na ciferníku drobné ťuknutí – čas nastavíte, aniž byste museli sledovat prst."
+            "value" : "Při každém kroku na ciferníku drobné ťuknutí, čas nastavíte, aniž byste museli sledovat prst."
           }
         },
         "da" : {
@@ -11856,7 +11856,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ein kleines Klicken bei jedem Schritt am Zifferblatt – so stellst du die Zeit ein, ohne auf deinen Finger zu schauen."
+            "value" : "Ein kleines Klicken bei jedem Schritt am Zifferblatt, so stellst du die Zeit ein, ohne auf deinen Finger zu schauen."
           }
         },
         "el" : {
@@ -11880,7 +11880,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pieni naksahdus aina, kun kellotaulu siirtyy pykälän – voit säätää aikaa katsomatta sormeasi."
+            "value" : "Pieni naksahdus aina, kun kellotaulu siirtyy pykälän, voit säätää aikaa katsomatta sormeasi."
           }
         },
         "fr" : {
@@ -14149,7 +14149,7 @@
         }
       }
     },
-    "All Pro features — Session Mode, section scripts, unlimited templates, overtime tracking and history — are yours free forever. Nothing you had has been taken away." : {
+    "All Pro features (Session Mode, section scripts, unlimited templates, overtime tracking and history) are yours free forever. Nothing you had has been taken away." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -14160,31 +14160,31 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Všechny funkce Pro – režim sezení, scénáře úseků, neomezené šablony, přesčas a historie – máte navždy zdarma. O nic, co jste měli, jste nepřišli."
+            "value" : "Všechny funkce Pro (režim sezení, scénáře úseků, neomezené šablony, přesčas a historie) máte navždy zdarma. O nic, co jste měli, jste nepřišli."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle Pro-funktioner – Sessionstilstand, afsnitsmanus, ubegrænsede skabeloner, overtid og historik – er dine, gratis for altid. Intet af det, du havde, er taget fra dig."
+            "value" : "Alle Pro-funktioner (Sessionstilstand, afsnitsmanus, ubegrænsede skabeloner, overtid og historik) er dine, gratis for altid. Intet af det, du havde, er taget fra dig."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle Pro-Funktionen – Session-Modus, Abschnitts-Skripte, unbegrenzte Vorlagen, Überzeit und Verlauf – stehen dir für immer kostenlos zur Verfügung. Von dem, was du hattest, ist nichts weggefallen."
+            "value" : "Alle Pro-Funktionen (Session-Modus, Abschnitts-Skripte, unbegrenzte Vorlagen, Überzeit und Verlauf) stehen dir für immer kostenlos zur Verfügung. Von dem, was du hattest, ist nichts weggefallen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Όλες οι λειτουργίες Pro — Λειτουργία συνεδρίας, κείμενα ενοτήτων, απεριόριστα πρότυπα, καταγραφή υπέρβασης χρόνου και ιστορικό — είναι δικές σας, δωρεάν για πάντα. Δεν χάσατε τίποτα από όσα είχατε."
+            "value" : "Όλες οι λειτουργίες Pro (Λειτουργία συνεδρίας, κείμενα ενοτήτων, απεριόριστα πρότυπα, καταγραφή υπέρβασης χρόνου και ιστορικό) είναι δικές σας, δωρεάν για πάντα. Δεν χάσατε τίποτα από όσα είχατε."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "All Pro features — Session Mode, section scripts, unlimited templates, overtime tracking and history — are yours free forever. Nothing you had has been taken away."
+            "value" : "All Pro features (Session Mode, section scripts, unlimited templates, overtime tracking and history) are yours free forever. Nothing you had has been taken away."
           }
         },
         "es" : {
@@ -14196,7 +14196,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kaikki Pro-ominaisuudet – sessiotila, osioiden käsikirjoitukset, rajattomat mallit, yliajan seuranta ja historia – ovat sinun ilmaiseksi ikuisesti. Mitään, mitä sinulla oli, ei ole otettu pois."
+            "value" : "Kaikki Pro-ominaisuudet (sessiotila, osioiden käsikirjoitukset, rajattomat mallit, yliajan seuranta ja historia) ovat sinun ilmaiseksi ikuisesti. Mitään, mitä sinulla oli, ei ole otettu pois."
           }
         },
         "fr" : {
@@ -14232,43 +14232,43 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle Pro-funksjoner – øktmodus, manus for hver del, ubegrenset med maler, overtid og historikk – er dine, gratis for alltid. Ingenting du hadde, er tatt fra deg."
+            "value" : "Alle Pro-funksjoner (øktmodus, manus for hver del, ubegrenset med maler, overtid og historikk) er dine, gratis for alltid. Ingenting du hadde, er tatt fra deg."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle Pro-functies — Sessiemodus, scripts per onderdeel, onbeperkt sjablonen, overtijd en geschiedenis — zijn voor altijd gratis van jou. Je bent niets kwijtgeraakt."
+            "value" : "Alle Pro-functies (Sessiemodus, scripts per onderdeel, onbeperkt sjablonen, overtijd en geschiedenis) zijn voor altijd gratis van jou. Je bent niets kwijtgeraakt."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wszystkie funkcje Pro – tryb sesji, notatki do etapów, nielimitowane szablony, przekroczenie czasu i historia – są Twoje za darmo na zawsze. Nic z tego, co już masz, nie zostało Ci odebrane."
+            "value" : "Wszystkie funkcje Pro (tryb sesji, notatki do etapów, nielimitowane szablony, przekroczenie czasu i historia) są Twoje za darmo na zawsze. Nic z tego, co już masz, nie zostało Ci odebrane."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todos os recursos Pro — Modo Sessão, roteiros das etapas, modelos ilimitados, registro de tempo extra e histórico — são seus, grátis para sempre. Nada do que você tinha foi retirado."
+            "value" : "Todos os recursos Pro (Modo Sessão, roteiros das etapas, modelos ilimitados, registro de tempo extra e histórico) são seus, grátis para sempre. Nada do que você tinha foi retirado."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todas as funcionalidades Pro — Modo Sessão, guiões das etapas, modelos ilimitados, registo de tempo extra e histórico — são suas, grátis para sempre. Não perdeu nada do que já tinha."
+            "value" : "Todas as funcionalidades Pro (Modo Sessão, guiões das etapas, modelos ilimitados, registo de tempo extra e histórico) são suas, grátis para sempre. Não perdeu nada do que já tinha."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Все функции Pro — режим этапов, заметки к этапам, безлимитные шаблоны, учёт овертайма и история — остаются у вас бесплатно навсегда. Ничего из того, чем вы пользовались, не пропало."
+            "value" : "Все функции Pro (режим этапов, заметки к этапам, безлимитные шаблоны, учёт овертайма и история) остаются у вас бесплатно навсегда. Ничего из того, чем вы пользовались, не пропало."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alla Pro-funktioner – sessionsläge, manus för avsnitt, obegränsat med mallar, övertid och historik – är dina gratis för alltid. Inget du hade har tagits ifrån dig."
+            "value" : "Alla Pro-funktioner (sessionsläge, manus för avsnitt, obegränsat med mallar, övertid och historik) är dina gratis för alltid. Inget du hade har tagits ifrån dig."
           }
         },
         "th" : {
@@ -14286,7 +14286,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mọi tính năng Pro — Chế độ Phiên, kịch bản từng phần, mẫu không giới hạn, đếm quá giờ và lịch sử — đều miễn phí trọn đời cho bạn. Những gì bạn đang có không hề bị lấy đi."
+            "value" : "Mọi tính năng Pro (Chế độ Phiên, kịch bản từng phần, mẫu không giới hạn, đếm quá giờ và lịch sử) đều miễn phí trọn đời cho bạn. Những gì bạn đang có không hề bị lấy đi."
           }
         },
         "zh-Hans" : {
@@ -26609,7 +26609,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Все функции на месте. Сохранённые настройки находятся за кнопкой закладки, а сигналы — за кнопкой под циферблатом."
+            "value" : "Все функции на месте. Сохранённые настройки находятся за кнопкой закладки, а сигналы за кнопкой под циферблатом."
           }
         },
         "sv" : {
@@ -26917,7 +26917,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Все будущие функции Pro — ваши"
+            "value" : "Все будущие функции Pro ваши"
           }
         },
         "sv" : {
@@ -28961,7 +28961,7 @@
         }
       }
     },
-    "For breaks you keep skipping. Your iPhone rings at alarm volume - through Silent Mode and Focus - and does not stop until you get up and press Stop." : {
+    "For breaks you keep skipping. Your iPhone rings at alarm volume, through Silent Mode and Focus, and does not stop until you get up and press Stop." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -28972,31 +28972,31 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro přestávky, které pořád vynecháváte. iPhone zazvoní hlasitostí budíku – i v tichém režimu a při soustředění – a nepřestane, dokud nevstanete a neklepnete na Zastavit."
+            "value" : "Pro přestávky, které pořád vynecháváte. iPhone zazvoní hlasitostí budíku, i v tichém režimu a při soustředění, a nepřestane, dokud nevstanete a neklepnete na Zastavit."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Til pauser, du bliver ved med at springe over. Din iPhone ringer med alarmlydstyrke – også når Lydløs funktion eller Fokus er slået til – og stopper først, når du rejser dig og trykker på Stop."
+            "value" : "Til pauser, du bliver ved med at springe over. Din iPhone ringer med alarmlydstyrke, også når Lydløs funktion eller Fokus er slået til, og stopper først, når du rejser dig og trykker på Stop."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Für Pausen, die du immer wieder überspringst. Dein iPhone klingelt in Weckerlautstärke – trotz Stummmodus und Fokus – und hört erst auf, wenn du aufstehst und Stopp drückst."
+            "value" : "Für Pausen, die du immer wieder überspringst. Dein iPhone klingelt in Weckerlautstärke, trotz Stummmodus und Fokus, und hört erst auf, wenn du aufstehst und Stopp drückst."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Για τα διαλείμματα που συνεχώς αναβάλλετε. Το iPhone σας χτυπά στην ένταση του ξυπνητηριού - παρά την Αθόρυβη λειτουργία και τη Συγκέντρωση - και δεν σταματά μέχρι να σηκωθείτε και να πατήσετε Διακοπή."
+            "value" : "Για τα διαλείμματα που συνεχώς αναβάλλετε. Το iPhone σας χτυπά στην ένταση του ξυπνητηριού, παρά την Αθόρυβη λειτουργία και τη Συγκέντρωση, και δεν σταματά μέχρι να σηκωθείτε και να πατήσετε Διακοπή."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "For breaks you keep skipping. Your iPhone rings at alarm volume - through Silent Mode and Focus - and does not stop until you get up and press Stop."
+            "value" : "For breaks you keep skipping. Your iPhone rings at alarm volume, through Silent Mode and Focus, and does not stop until you get up and press Stop."
           }
         },
         "es" : {
@@ -29008,7 +29008,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tauoille, jotka jäävät aina väliin. iPhone soi hälytyksen äänenvoimakkuudella – myös hiljaisessa tilassa ja Keskity-tilassa – eikä lakkaa ennen kuin nouset ja painat Pysäytä."
+            "value" : "Tauoille, jotka jäävät aina väliin. iPhone soi hälytyksen äänenvoimakkuudella, myös hiljaisessa tilassa ja Keskity-tilassa, eikä lakkaa ennen kuin nouset ja painat Pysäytä."
           }
         },
         "fr" : {
@@ -29044,43 +29044,43 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "For pauser du stadig hopper over. iPhonen ringer med alarmvolum – selv i lydløsmodus og Fokus – og stopper ikke før du reiser deg og trykker på Stopp."
+            "value" : "For pauser du stadig hopper over. iPhonen ringer med alarmvolum, selv i lydløsmodus og Fokus, og stopper ikke før du reiser deg og trykker på Stopp."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voor pauzes die je steeds overslaat. Je iPhone gaat af op wekkervolume — ook in stille modus en met een focus — en stopt pas als je opstaat en op Stop drukt."
+            "value" : "Voor pauzes die je steeds overslaat. Je iPhone gaat af op wekkervolume, ook in stille modus en met een focus, en stopt pas als je opstaat en op Stop drukt."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na przerwy, które ciągle pomijasz. iPhone dzwoni z głośnością alarmu – mimo trybu cichego i trybu skupienia – i nie przestanie, dopóki nie wstaniesz i nie stukniesz Zatrzymaj."
+            "value" : "Na przerwy, które ciągle pomijasz. iPhone dzwoni z głośnością alarmu, mimo trybu cichego i trybu skupienia, i nie przestanie, dopóki nie wstaniesz i nie stukniesz Zatrzymaj."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para as pausas que você vive adiando. Seu iPhone toca no volume de alarme - mesmo no modo silencioso e no Foco - e só para quando você se levanta e aperta Parar."
+            "value" : "Para as pausas que você vive adiando. Seu iPhone toca no volume de alarme, mesmo no modo silencioso e no Foco, e só para quando você se levanta e aperta Parar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para as pausas que está sempre a adiar. O iPhone toca com volume de alarme - mesmo no modo sem som e com um modo de concentração ativo - e só para quando se levantar e premir Parar."
+            "value" : "Para as pausas que está sempre a adiar. O iPhone toca com volume de alarme, mesmo no modo sem som e com um modo de concentração ativo, e só para quando se levantar e premir Parar."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для перерывов, которые вы всё время пропускаете. iPhone звонит с громкостью будильника — даже в бесшумном режиме и режиме фокусирования — и не замолкает, пока вы не встанете и не нажмёте «Стоп»."
+            "value" : "Для перерывов, которые вы всё время пропускаете. iPhone звонит с громкостью будильника, даже в бесшумном режиме и режиме фокусирования, и не замолкает, пока вы не встанете и не нажмёте «Стоп»."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "För pauser du hela tiden hoppar över. Din iPhone ringer med alarmvolym – trots ljudlöst läge och fokus – och slutar inte förrän du reser dig och trycker på Stopp."
+            "value" : "För pauser du hela tiden hoppar över. Din iPhone ringer med alarmvolym, trots ljudlöst läge och fokus, och slutar inte förrän du reser dig och trycker på Stopp."
           }
         },
         "th" : {
@@ -29098,7 +29098,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dành cho những lần nghỉ mà bạn cứ bỏ qua. iPhone đổ chuông với âm lượng báo thức - bất chấp Chế độ im lặng và Tập trung - và không dừng cho tới khi bạn đứng dậy bấm Dừng."
+            "value" : "Dành cho những lần nghỉ mà bạn cứ bỏ qua. iPhone đổ chuông với âm lượng báo thức, bất chấp Chế độ im lặng và Tập trung, và không dừng cho tới khi bạn đứng dậy bấm Dừng."
           }
         },
         "zh-Hans" : {
@@ -29440,13 +29440,13 @@
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gratis for altid – tak for din tidlige støtte 🎉"
+            "value" : "Gratis for altid, tak for din tidlige støtte 🎉"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Für immer kostenlos – danke für deine frühe Unterstützung 🎉"
+            "value" : "Für immer kostenlos, danke für deine frühe Unterstützung 🎉"
           }
         },
         "el" : {
@@ -29518,7 +29518,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Za darmo na zawsze – dzięki za wczesne wsparcie 🎉"
+            "value" : "Za darmo na zawsze, dzięki za wczesne wsparcie 🎉"
           }
         },
         "pt-BR" : {
@@ -30993,7 +30993,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alles bleibt über iCloud synchron – deine Timer begleiten dich von Gerät zu Gerät."
+            "value" : "Alles bleibt über iCloud synchron, deine Timer begleiten dich von Gerät zu Gerät."
           }
         },
         "el" : {
@@ -31462,37 +31462,37 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nastavte čas na ciferníku a klepnutím na tlačítka upozornění si nechte připomenout 1, 3, 5 nebo 10 minut před koncem – kolik chcete."
+            "value" : "Nastavte čas na ciferníku a klepnutím na tlačítka upozornění si nechte připomenout 1, 3, 5 nebo 10 minut před koncem, kolik chcete."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Indstil tiden på urskiven, og tryk på påmindelsesknapperne for at blive påmindet 1, 3, 5 eller 10 minutter før slut – så mange, du vil."
+            "value" : "Indstil tiden på urskiven, og tryk på påmindelsesknapperne for at blive påmindet 1, 3, 5 eller 10 minutter før slut, så mange, du vil."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stell die Zeit am Zifferblatt ein und tippe auf die Erinnerungs-Chips, um 1, 3, 5 oder 10 Minuten vor Ende erinnert zu werden – so oft du willst."
+            "value" : "Stell die Zeit am Zifferblatt ein und tippe auf die Erinnerungs-Chips, um 1, 3, 5 oder 10 Minuten vor Ende erinnert zu werden, so oft du willst."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ορίστε τον χρόνο στο καντράν και πατήστε τα κουμπιά ειδοποιήσεων για υπενθύμιση 1, 3, 5 ή 10 λεπτά πριν από το τέλος — όσες θέλετε."
+            "value" : "Ορίστε τον χρόνο στο καντράν και πατήστε τα κουμπιά ειδοποιήσεων για υπενθύμιση 1, 3, 5 ή 10 λεπτά πριν από το τέλος, όσες θέλετε."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Set the time on the dial, then tap the alert chips to be reminded 1, 3, 5, or 10 minutes before the end — as many as you like."
+            "value" : "Set the time on the dial, then tap the alert chips to be reminded 1, 3, 5, or 10 minutes before the end, as many as you like."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Set the time on the dial, then tap the alert chips to be reminded 1, 3, 5, or 10 minutes before the end — as many as you like."
+            "value" : "Set the time on the dial, then tap the alert chips to be reminded 1, 3, 5, or 10 minutes before the end, as many as you like."
           }
         },
         "es" : {
@@ -31504,7 +31504,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aseta aika kellotaululla ja napauta muistutuspainikkeita, niin saat muistutuksen 1, 3, 5 tai 10 minuuttia ennen loppua – niin monta kuin haluat."
+            "value" : "Aseta aika kellotaululla ja napauta muistutuspainikkeita, niin saat muistutuksen 1, 3, 5 tai 10 minuuttia ennen loppua, niin monta kuin haluat."
           }
         },
         "fr" : {
@@ -31540,43 +31540,43 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Still inn tiden på skiven, og trykk på varselbrikkene for å bli varslet 1, 3, 5 eller 10 minutter før slutt – så mange du vil."
+            "value" : "Still inn tiden på skiven, og trykk på varselbrikkene for å bli varslet 1, 3, 5 eller 10 minutter før slutt, så mange du vil."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stel de tijd in op de wijzerplaat en tik op de meldingsknopjes voor een seintje 1, 3, 5 of 10 minuten voor het einde — zoveel als je wilt."
+            "value" : "Stel de tijd in op de wijzerplaat en tik op de meldingsknopjes voor een seintje 1, 3, 5 of 10 minuten voor het einde, zoveel als je wilt."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ustaw czas na tarczy, a potem stuknij przyciski alertów, aby dostać przypomnienie 1, 3, 5 lub 10 minut przed końcem – ile tylko chcesz."
+            "value" : "Ustaw czas na tarczy, a potem stuknij przyciski alertów, aby dostać przypomnienie 1, 3, 5 lub 10 minut przed końcem, ile tylko chcesz."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajuste o tempo no mostrador e toque nos botões de alerta para ser avisado 1, 3, 5 ou 10 minutos antes do fim — quantas vezes quiser."
+            "value" : "Ajuste o tempo no mostrador e toque nos botões de alerta para ser avisado 1, 3, 5 ou 10 minutos antes do fim, quantas vezes quiser."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ajuste o tempo no mostrador e toque nos alertas para receber avisos 1, 3, 5 ou 10 minutos antes do fim — quantas vezes quiser."
+            "value" : "Ajuste o tempo no mostrador e toque nos alertas para receber avisos 1, 3, 5 ou 10 minutos antes do fim, quantas vezes quiser."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Выставьте время на шкале и коснитесь кнопок сигналов, чтобы получить напоминание за 1, 3, 5 или 10 минут до конца — сколько угодно."
+            "value" : "Выставьте время на шкале и коснитесь кнопок сигналов, чтобы получить напоминание за 1, 3, 5 или 10 минут до конца, сколько угодно."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ställ in tiden på urtavlan och tryck på påminnelseknapparna för att bli påmind 1, 3, 5 eller 10 minuter före slutet – så många du vill."
+            "value" : "Ställ in tiden på urtavlan och tryck på påminnelseknapparna för att bli påmind 1, 3, 5 eller 10 minuter före slutet, så många du vill."
           }
         },
         "th" : {
@@ -31594,19 +31594,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đặt thời gian trên mặt số, rồi chạm vào các thẻ báo trước để được nhắc trước khi kết thúc 1, 3, 5 hoặc 10 phút — bao nhiêu tùy thích."
+            "value" : "Đặt thời gian trên mặt số, rồi chạm vào các thẻ báo trước để được nhắc trước khi kết thúc 1, 3, 5 hoặc 10 phút, bao nhiêu tùy thích."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在表盘上设定时间，然后点按提醒标签，就能在结束前 1、3、5、10 分钟收到提醒 — 想加几个都可以。"
+            "value" : "在表盘上设定时间，然后点按提醒标签，就能在结束前 1、3、5、10 分钟收到提醒，想加几个都可以。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "在錶盤上設定時間，然後點一下提醒標籤，就能在結束前 1、3、5、10 分鐘收到提醒 — 想加幾個都可以。"
+            "value" : "在錶盤上設定時間，然後點一下提醒標籤，就能在結束前 1、3、5、10 分鐘收到提醒，想加幾個都可以。"
           }
         }
       }
@@ -32106,37 +32106,37 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pozastavte, obnovte nebo zastavte časovač přímo z Dynamic Island nebo zamčené obrazovky – bez otevírání aplikace."
+            "value" : "Pozastavte, obnovte nebo zastavte časovač přímo z Dynamic Island nebo zamčené obrazovky, bez otevírání aplikace."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sæt timeren på pause, genoptag eller stop den direkte fra Dynamic Island eller låseskærmen – uden at åbne appen."
+            "value" : "Sæt timeren på pause, genoptag eller stop den direkte fra Dynamic Island eller låseskærmen, uden at åbne appen."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pausiere, setze fort oder stoppe den Timer direkt in der Dynamic Island oder auf dem Sperrbildschirm – ohne die App zu öffnen."
+            "value" : "Pausiere, setze fort oder stoppe den Timer direkt in der Dynamic Island oder auf dem Sperrbildschirm, ohne die App zu öffnen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Παύση, συνέχιση ή διακοπή του χρονοδιακόπτη απευθείας από το Dynamic Island ή την Οθόνη κλειδώματος — χωρίς να ανοίξετε την εφαρμογή."
+            "value" : "Παύση, συνέχιση ή διακοπή του χρονοδιακόπτη απευθείας από το Dynamic Island ή την Οθόνη κλειδώματος, χωρίς να ανοίξετε την εφαρμογή."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pause, resume, or stop the timer right from the Dynamic Island or Lock Screen — no need to open the app."
+            "value" : "Pause, resume, or stop the timer right from the Dynamic Island or Lock Screen, no need to open the app."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pause, resume, or stop the timer right from the Dynamic Island or Lock Screen — no need to open the app."
+            "value" : "Pause, resume, or stop the timer right from the Dynamic Island or Lock Screen, no need to open the app."
           }
         },
         "es" : {
@@ -32148,7 +32148,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keskeytä, jatka tai pysäytä ajastin suoraan Dynamic Islandissa tai lukitulla näytöllä – avaamatta appia."
+            "value" : "Keskeytä, jatka tai pysäytä ajastin suoraan Dynamic Islandissa tai lukitulla näytöllä, avaamatta appia."
           }
         },
         "fr" : {
@@ -32184,43 +32184,43 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sett på pause, fortsett eller stopp nedtellingen rett fra Dynamic Island eller låst skjerm – uten å åpne appen."
+            "value" : "Sett på pause, fortsett eller stopp nedtellingen rett fra Dynamic Island eller låst skjerm, uten å åpne appen."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pauzeer, hervat of stop de timer direct vanuit het Dynamic Island of het toegangsscherm — zonder de app te openen."
+            "value" : "Pauzeer, hervat of stop de timer direct vanuit het Dynamic Island of het toegangsscherm, zonder de app te openen."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wstrzymuj, wznawiaj i zatrzymuj minutnik prosto z Dynamic Island lub ekranu blokady – bez otwierania aplikacji."
+            "value" : "Wstrzymuj, wznawiaj i zatrzymuj minutnik prosto z Dynamic Island lub ekranu blokady, bez otwierania aplikacji."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pause, retome ou pare o timer direto na Dynamic Island ou na Tela Bloqueada — sem abrir o app."
+            "value" : "Pause, retome ou pare o timer direto na Dynamic Island ou na Tela Bloqueada, sem abrir o app."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pause, retome ou pare o temporizador diretamente na Dynamic Island ou no ecrã bloqueado — sem abrir a app."
+            "value" : "Pause, retome ou pare o temporizador diretamente na Dynamic Island ou no ecrã bloqueado, sem abrir a app."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ставьте таймер на паузу, продолжайте или останавливайте его прямо из Dynamic Island или с экрана блокировки — не открывая приложение."
+            "value" : "Ставьте таймер на паузу, продолжайте или останавливайте его прямо из Dynamic Island или с экрана блокировки, не открывая приложение."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pausa, återuppta eller stoppa timern direkt i Dynamic Island eller på låsskärmen – utan att öppna appen."
+            "value" : "Pausa, återuppta eller stoppa timern direkt i Dynamic Island eller på låsskärmen, utan att öppna appen."
           }
         },
         "th" : {
@@ -32238,7 +32238,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tạm dừng, tiếp tục hoặc dừng hẹn giờ ngay từ Dynamic Island hay Màn hình khóa — không cần mở ứng dụng."
+            "value" : "Tạm dừng, tiếp tục hoặc dừng hẹn giờ ngay từ Dynamic Island hay Màn hình khóa, không cần mở ứng dụng."
           }
         },
         "zh-Hans" : {
@@ -34198,37 +34198,37 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Řekněte „Spusť časovač v Rereminder“ – nebo ho pozastavte, obnovte či zastavte – bez použití rukou."
+            "value" : "Řekněte „Spusť časovač v Rereminder“, nebo ho pozastavte, obnovte či zastavte, bez použití rukou."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sig »Start en Rereminder-timer« – eller sæt på pause, genoptag og stop – helt uden hænder."
+            "value" : "Sig »Start en Rereminder-timer«, eller sæt på pause, genoptag og stop, helt uden hænder."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sag „Starte einen Rereminder-Timer“ – oder pausiere, setze fort und stoppe – ganz ohne Hände."
+            "value" : "Sag „Starte einen Rereminder-Timer“, oder pausiere, setze fort und stoppe, ganz ohne Hände."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Πείτε «Ξεκίνα χρονόμετρο στο Rereminder» — ή παύση, συνέχιση και διακοπή — χωρίς να αγγίξετε τίποτα."
+            "value" : "Πείτε «Ξεκίνα χρονόμετρο στο Rereminder», ή παύση, συνέχιση και διακοπή, χωρίς να αγγίξετε τίποτα."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Say “Start a Rereminder timer” — or pause, resume, and stop — hands-free."
+            "value" : "Say “Start a Rereminder timer”, or pause, resume, and stop, hands-free."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Say “Start a Rereminder timer” — or pause, resume, and stop — hands-free."
+            "value" : "Say “Start a Rereminder timer”, or pause, resume, and stop, hands-free."
           }
         },
         "es" : {
@@ -34240,7 +34240,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sano ”Käynnistä Rereminder” – tai keskeytä, jatka ja pysäytä – käsiä käyttämättä."
+            "value" : "Sano ”Käynnistä Rereminder”, tai keskeytä, jatka ja pysäytä, käsiä käyttämättä."
           }
         },
         "fr" : {
@@ -34276,43 +34276,43 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Si «Start en timer i Rereminder» – eller sett på pause, fortsett og stopp – helt håndfritt."
+            "value" : "Si «Start en timer i Rereminder», eller sett på pause, fortsett og stopp, helt håndfritt."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zeg ‘Start een Rereminder-timer’ — of pauzeer, hervat en stop — zonder je handen te gebruiken."
+            "value" : "Zeg ‘Start een Rereminder-timer’, of pauzeer, hervat en stop, zonder je handen te gebruiken."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Powiedz „Uruchom minutnik w Rereminder” – albo wstrzymaj, wznów i zatrzymaj – bez użycia rąk."
+            "value" : "Powiedz „Uruchom minutnik w Rereminder”, albo wstrzymaj, wznów i zatrzymaj, bez użycia rąk."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diga “Inicie um timer no Rereminder” — ou peça para pausar, retomar e parar — sem usar as mãos."
+            "value" : "Diga “Inicie um timer no Rereminder”, ou peça para pausar, retomar e parar, sem usar as mãos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diga “Iniciar um temporizador no Rereminder” — ou pausar, retomar e parar — sem usar as mãos."
+            "value" : "Diga “Iniciar um temporizador no Rereminder”, ou pausar, retomar e parar, sem usar as mãos."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скажите «Запусти таймер в Rereminder» — или поставьте на паузу, продолжите, остановите — без рук."
+            "value" : "Скажите «Запусти таймер в Rereminder», или поставьте на паузу, продолжите, остановите, без рук."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Säg ”Starta en Rereminder-timer” – eller pausa, återuppta och stoppa – utan att använda händerna."
+            "value" : "Säg ”Starta en Rereminder-timer”, eller pausa, återuppta och stoppa, utan att använda händerna."
           }
         },
         "th" : {
@@ -34330,19 +34330,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nói “Bắt đầu hẹn giờ Rereminder” — hoặc tạm dừng, tiếp tục và dừng — mà không cần dùng tay."
+            "value" : "Nói “Bắt đầu hẹn giờ Rereminder”, hoặc tạm dừng, tiếp tục và dừng, mà không cần dùng tay."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "说一句“在 Rereminder 开始计时”就行 — 暂停、继续、停止也都不用动手。"
+            "value" : "说一句“在 Rereminder 开始计时”就行，暂停、继续、停止也都不用动手。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "說一句「開始 Rereminder 計時」就行 — 暫停、繼續、停止也都不用動手。"
+            "value" : "說一句「開始 Rereminder 計時」就行，暫停、繼續、停止也都不用動手。"
           }
         }
       }
@@ -35916,7 +35916,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Запускайте, приостанавливайте и останавливайте таймер на Apple Watch — iPhone сделает то же самое."
+            "value" : "Запускайте, приостанавливайте и останавливайте таймер на Apple Watch: iPhone сделает то же самое."
           }
         },
         "sv" : {
@@ -39152,7 +39152,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mitteilungen aktivieren – so geht’s"
+            "value" : "Mitteilungen aktivieren: so geht’s"
           }
         },
         "el" : {
@@ -39306,7 +39306,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Berechtigungen aktivieren – so geht’s"
+            "value" : "Berechtigungen aktivieren: so geht’s"
           }
         },
         "el" : {
@@ -40475,7 +40475,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Если вы покупали Pro, откройте экран Pro выше и нажмите «Восстановить покупки». Если он достался вам бесплатно как раннему пользователю, напишите нам через «Отправить отзыв» ниже — мы всё вернём."
+            "value" : "Если вы покупали Pro, откройте экран Pro выше и нажмите «Восстановить покупки». Если он достался вам бесплатно как раннему пользователю, напишите нам через «Отправить отзыв» ниже, мы всё вернём."
           }
         },
         "sv" : {
@@ -41309,7 +41309,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Im Session-Modus werden diese Texte aus den Abschnittsnamen erzeugt – was du hier eingibst, wird ersetzt."
+            "value" : "Im Session-Modus werden diese Texte aus den Abschnittsnamen erzeugt, was du hier eingibst, wird ersetzt."
           }
         },
         "el" : {
@@ -45616,7 +45616,7 @@
         }
       }
     },
-    "Leave this off in quiet places - it ignores Silent Mode on purpose." : {
+    "Leave this off in quiet places. It ignores Silent Mode on purpose." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -45627,31 +45627,31 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "V tichém prostředí nechte vypnuté – tichý režim záměrně ignoruje."
+            "value" : "V tichém prostředí nechte vypnuté. Tichý režim záměrně ignoruje."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lad den være slået fra på stille steder – den ignorerer bevidst Lydløs funktion."
+            "value" : "Lad den være slået fra på stille steder. Den ignorerer bevidst Lydløs funktion."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In ruhigen Umgebungen lieber aus – der Stummmodus wird absichtlich ignoriert."
+            "value" : "In ruhigen Umgebungen lieber aus. Der Stummmodus wird absichtlich ignoriert."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Κρατήστε το απενεργοποιημένο σε ήσυχους χώρους - αγνοεί σκόπιμα την Αθόρυβη λειτουργία."
+            "value" : "Κρατήστε το απενεργοποιημένο σε ήσυχους χώρους. Αγνοεί σκόπιμα την Αθόρυβη λειτουργία."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leave this off in quiet places - it ignores Silent Mode on purpose."
+            "value" : "Leave this off in quiet places. It ignores Silent Mode on purpose."
           }
         },
         "es" : {
@@ -45663,7 +45663,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pidä tämä pois päältä hiljaisissa paikoissa – se ohittaa hiljaisen tilan tarkoituksella."
+            "value" : "Pidä tämä pois päältä hiljaisissa paikoissa. Se ohittaa hiljaisen tilan tarkoituksella."
           }
         },
         "fr" : {
@@ -45699,31 +45699,31 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La dette være av på stille steder – det overstyrer lydløsmodus med vilje."
+            "value" : "La dette være av på stille steder. Det overstyrer lydløsmodus med vilje."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zet dit uit op stille plekken — het negeert de stille modus met opzet."
+            "value" : "Zet dit uit op stille plekken. Het negeert de stille modus met opzet."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "W cichych miejscach zostaw to wyłączone – celowo ignoruje tryb cichy."
+            "value" : "W cichych miejscach zostaw to wyłączone. Celowo ignoruje tryb cichy."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deixe desativado em lugares silenciosos - ele ignora o modo silencioso de propósito."
+            "value" : "Deixe desativado em lugares silenciosos. Ele ignora o modo silencioso de propósito."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deixe desativado em locais silenciosos - ignora o modo sem som de propósito."
+            "value" : "Deixe desativado em locais silenciosos. Ignora o modo sem som de propósito."
           }
         },
         "ru" : {
@@ -45735,7 +45735,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Låt det vara avstängt på tysta platser – det ignorerar ljudlöst läge med avsikt."
+            "value" : "Låt det vara avstängt på tysta platser. Det ignorerar ljudlöst läge med avsikt."
           }
         },
         "th" : {
@@ -45753,7 +45753,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hãy tắt mục này ở nơi yên tĩnh - nó cố ý bỏ qua Chế độ im lặng."
+            "value" : "Hãy tắt mục này ở nơi yên tĩnh. Nó cố ý bỏ qua Chế độ im lặng."
           }
         },
         "zh-Hans" : {
@@ -56882,7 +56882,7 @@
         }
       }
     },
-    "Open Rereminder on your Mac — the remaining time appears in the menu bar." : {
+    "Open Rereminder on your Mac. The remaining time appears in the menu bar." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -56893,31 +56893,31 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otevřete Rereminder na Macu – zbývající čas se zobrazí v řádku nabídek."
+            "value" : "Otevřete Rereminder na Macu. Zbývající čas se zobrazí v řádku nabídek."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åbn Rereminder på din Mac – den resterende tid vises i menulinjen."
+            "value" : "Åbn Rereminder på din Mac. Den resterende tid vises i menulinjen."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öffne Rereminder auf deinem Mac – die Restzeit erscheint in der Menüleiste."
+            "value" : "Öffne Rereminder auf deinem Mac. Die Restzeit erscheint in der Menüleiste."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ανοίξτε το Rereminder στο Mac — ο χρόνος που απομένει εμφανίζεται στη γραμμή μενού."
+            "value" : "Ανοίξτε το Rereminder στο Mac. Ο χρόνος που απομένει εμφανίζεται στη γραμμή μενού."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Rereminder on your Mac — the remaining time appears in the menu bar."
+            "value" : "Open Rereminder on your Mac. The remaining time appears in the menu bar."
           }
         },
         "es" : {
@@ -56929,7 +56929,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avaa Rereminder Macissa – jäljellä oleva aika näkyy valikkorivillä."
+            "value" : "Avaa Rereminder Macissa. Jäljellä oleva aika näkyy valikkorivillä."
           }
         },
         "fr" : {
@@ -56965,43 +56965,43 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Åpne Rereminder på Mac-en – gjenværende tid vises i menylinjen."
+            "value" : "Åpne Rereminder på Mac-en. Gjenværende tid vises i menylinjen."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Rereminder op je Mac — de resterende tijd verschijnt in de menubalk."
+            "value" : "Open Rereminder op je Mac. De resterende tijd verschijnt in de menubalk."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Otwórz Rereminder na Macu – pozostały czas pojawi się na pasku menu."
+            "value" : "Otwórz Rereminder na Macu. Pozostały czas pojawi się na pasku menu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o Rereminder no Mac — o tempo restante aparece na barra de menus."
+            "value" : "Abra o Rereminder no Mac. O tempo restante aparece na barra de menus."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abra o Rereminder no Mac — o tempo restante aparece na barra de menus."
+            "value" : "Abra o Rereminder no Mac. O tempo restante aparece na barra de menus."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Откройте Rereminder на Mac — оставшееся время появится в строке меню."
+            "value" : "Откройте Rereminder на Mac. Оставшееся время появится в строке меню."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öppna Rereminder på din Mac – återstående tid visas i menyraden."
+            "value" : "Öppna Rereminder på din Mac. Återstående tid visas i menyraden."
           }
         },
         "th" : {
@@ -57019,7 +57019,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mở Rereminder trên máy Mac — thời gian còn lại sẽ hiện trên thanh menu."
+            "value" : "Mở Rereminder trên máy Mac. Thời gian còn lại sẽ hiện trên thanh menu."
           }
         },
         "zh-Hans" : {
@@ -61196,7 +61196,7 @@
         }
       }
     },
-    "Pro is changing shape. Here's what that means for you — and what it doesn't." : {
+    "Pro is changing shape. Here's what that means for you, and what it doesn't." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -61207,31 +61207,31 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro se mění. Tady je, co to pro vás znamená – a co ne."
+            "value" : "Pro se mění. Tady je, co to pro vás znamená, a co ne."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro ændrer form. Her er, hvad det betyder for dig – og hvad det ikke betyder."
+            "value" : "Pro ændrer form. Her er, hvad det betyder for dig, og hvad det ikke betyder."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro verändert sich. Was das für dich bedeutet – und was nicht."
+            "value" : "Pro verändert sich. Was das für dich bedeutet, und was nicht."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το Pro αλλάζει μορφή. Δείτε τι σημαίνει αυτό για εσάς — και τι δεν σημαίνει."
+            "value" : "Το Pro αλλάζει μορφή. Δείτε τι σημαίνει αυτό για εσάς, και τι δεν σημαίνει."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro is changing shape. Here's what that means for you — and what it doesn't."
+            "value" : "Pro is changing shape. Here's what that means for you, and what it doesn't."
           }
         },
         "es" : {
@@ -61243,7 +61243,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro muuttuu. Tässä on, mitä se tarkoittaa sinulle – ja mitä ei."
+            "value" : "Pro muuttuu. Tässä on, mitä se tarkoittaa sinulle, ja mitä ei."
           }
         },
         "fr" : {
@@ -61279,43 +61279,43 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro endrer seg. Her er hva det betyr for deg – og hva det ikke betyr."
+            "value" : "Pro endrer seg. Her er hva det betyr for deg, og hva det ikke betyr."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro verandert. Dit betekent het voor jou — en dit niet."
+            "value" : "Pro verandert. Dit betekent het voor jou, en dit niet."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro się zmienia. Oto co to oznacza dla Ciebie – i czego nie oznacza."
+            "value" : "Pro się zmienia. Oto co to oznacza dla Ciebie, i czego nie oznacza."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pro está mudando. Veja o que isso significa para você — e o que não muda."
+            "value" : "O Pro está mudando. Veja o que isso significa para você, e o que não muda."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Pro está a mudar. Veja o que isso significa para si — e o que não muda."
+            "value" : "O Pro está a mudar. Veja o que isso significa para si, e o que não muda."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro меняется. Вот что это значит для вас — и чего это не значит."
+            "value" : "Pro меняется. Вот что это значит для вас, и чего это не значит."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro förändras. Så här påverkar det dig – och så här inte."
+            "value" : "Pro förändras. Så här påverkar det dig, och så här inte."
           }
         },
         "th" : {
@@ -61333,7 +61333,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pro đang thay đổi. Dưới đây là những gì sẽ khác đi với bạn — và những gì vẫn giữ nguyên."
+            "value" : "Pro đang thay đổi. Dưới đây là những gì sẽ khác đi với bạn, và những gì vẫn giữ nguyên."
           }
         },
         "zh-Hans" : {
@@ -64699,7 +64699,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rereminder подсказывает только про те устройства, что у вас есть, и молчит про остальные. Выберите «Нет» — и об этом устройстве больше не напомнят."
+            "value" : "Rereminder подсказывает только про те устройства, что у вас есть, и молчит про остальные. Выберите «Нет», и об этом устройстве больше не напомнят."
           }
         },
         "sv" : {
@@ -66599,7 +66599,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zvoní hlasitostí budíku – i v tichém režimu a při soustředění"
+            "value" : "Zvoní hlasitostí budíku, i v tichém režimu a při soustředění"
           }
         },
         "da" : {
@@ -66701,7 +66701,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Громко, как будильник, — даже в бесшумном режиме и режиме фокусирования"
+            "value" : "Громко, как будильник, даже в бесшумном режиме и режиме фокусирования"
           }
         },
         "sv" : {
@@ -68551,7 +68551,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сохраните — и в следующий раз запуск в одно касание."
+            "value" : "Сохраните, и в следующий раз запуск в одно касание."
           }
         },
         "sv" : {
@@ -72410,7 +72410,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Режим этапов, шаблоны и история — в полной версии"
+            "value" : "Режим этапов, шаблоны и история есть в полной версии"
           }
         },
         "sv" : {
@@ -73232,37 +73232,37 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mrkněte na Rereminder – časovač pro mentoring a prezentace!"
+            "value" : "Mrkněte na Rereminder, časovač pro mentoring a prezentace!"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prøv Rereminder – en timer-app til mentoring og præsentationer!"
+            "value" : "Prøv Rereminder, en timer-app til mentoring og præsentationer!"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schau dir Rereminder an – eine Timer-App für Mentoring und Vorträge!"
+            "value" : "Schau dir Rereminder an, eine Timer-App für Mentoring und Vorträge!"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δείτε το Rereminder - έναν χρονοδιακόπτη για καθοδήγηση και παρουσιάσεις!"
+            "value" : "Δείτε το Rereminder, έναν χρονοδιακόπτη για καθοδήγηση και παρουσιάσεις!"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check out Rereminder - a timer app for mentoring and presentations!"
+            "value" : "Check out Rereminder, a timer app for mentoring and presentations!"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Check out Rereminder - a timer app for mentoring and presentations!"
+            "value" : "Check out Rereminder, a timer app for mentoring and presentations!"
           }
         },
         "es" : {
@@ -73274,7 +73274,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tutustu Rereminderiin – ajastinappiin mentorointiin ja esityksiin!"
+            "value" : "Tutustu Rereminderiin, ajastinappiin mentorointiin ja esityksiin!"
           }
         },
         "fr" : {
@@ -73310,19 +73310,19 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sjekk ut Rereminder – en nedtellingsapp for mentoring og presentasjoner!"
+            "value" : "Sjekk ut Rereminder, en nedtellingsapp for mentoring og presentasjoner!"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bekijk Rereminder eens — een timer-app voor mentoring en presentaties!"
+            "value" : "Bekijk Rereminder eens, een timer-app voor mentoring en presentaties!"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sprawdź Rereminder – minutnik do mentoringu i prezentacji!"
+            "value" : "Sprawdź Rereminder, minutnik do mentoringu i prezentacji!"
           }
         },
         "pt-BR" : {
@@ -73340,13 +73340,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Попробуйте Rereminder — таймер для выступлений и менторских встреч!"
+            "value" : "Попробуйте Rereminder: таймер для выступлений и менторских встреч!"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kolla in Rereminder – en timerapp för mentorskap och presentationer!"
+            "value" : "Kolla in Rereminder, en timerapp för mentorskap och presentationer!"
           }
         },
         "th" : {
@@ -73364,19 +73364,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Thử Rereminder - ứng dụng hẹn giờ cho cố vấn và thuyết trình!"
+            "value" : "Thử Rereminder, ứng dụng hẹn giờ cho cố vấn và thuyết trình!"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "快来看看 Rereminder — 一款为辅导和演讲打造的计时器 App！"
+            "value" : "快来看看 Rereminder，一款为辅导和演讲打造的计时器 App！"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "快來看看 Rereminder — 一款為輔導和簡報打造的計時器 App！"
+            "value" : "快來看看 Rereminder，一款為輔導和簡報打造的計時器 App！"
           }
         }
       }
@@ -79848,7 +79848,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Скажите Siri, что нужно, не называя приложение, — и она запустит сохранённую настройку или таймер."
+            "value" : "Скажите Siri, что нужно, не называя приложение, и она запустит сохранённую настройку или таймер."
           }
         },
         "sv" : {
@@ -79889,7 +79889,7 @@
         }
       }
     },
-    "Tell us what you need or what felt off — the developer reads every message." : {
+    "Tell us what you need or what felt off. The developer reads every message." : {
       "comment" : "Feedback nudge message",
       "localizations" : {
         "ar" : {
@@ -79901,31 +79901,31 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Napište nám, co vám chybí nebo co vám nesedí – vývojář čte každou zprávu."
+            "value" : "Napište nám, co vám chybí nebo co vám nesedí. Vývojář čte každou zprávu."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fortæl os, hvad du mangler, eller hvad der føltes forkert – udvikleren læser hver eneste besked."
+            "value" : "Fortæl os, hvad du mangler, eller hvad der føltes forkert. Udvikleren læser hver eneste besked."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sag uns, was dir fehlt oder was dich gestört hat – der Entwickler liest jede Nachricht."
+            "value" : "Sag uns, was dir fehlt oder was dich gestört hat. Der Entwickler liest jede Nachricht."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Πείτε μας τι χρειάζεστε ή τι δεν σας άρεσε — ο προγραμματιστής διαβάζει κάθε μήνυμα."
+            "value" : "Πείτε μας τι χρειάζεστε ή τι δεν σας άρεσε. Ο προγραμματιστής διαβάζει κάθε μήνυμα."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tell us what you need or what felt off — the developer reads every message."
+            "value" : "Tell us what you need or what felt off. The developer reads every message."
           }
         },
         "es" : {
@@ -79937,7 +79937,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kerro, mitä tarvitset tai mikä tuntui oudolta – kehittäjä lukee jokaisen viestin."
+            "value" : "Kerro, mitä tarvitset tai mikä tuntui oudolta. Kehittäjä lukee jokaisen viestin."
           }
         },
         "fr" : {
@@ -79973,43 +79973,43 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fortell oss hva du trenger eller hva som føltes feil – utvikleren leser hver eneste melding."
+            "value" : "Fortell oss hva du trenger eller hva som føltes feil. Utvikleren leser hver eneste melding."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vertel ons wat je mist of wat niet lekker voelde — de ontwikkelaar leest elk bericht."
+            "value" : "Vertel ons wat je mist of wat niet lekker voelde. De ontwikkelaar leest elk bericht."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Napisz, czego potrzebujesz albo co Ci nie pasowało – deweloper czyta każdą wiadomość."
+            "value" : "Napisz, czego potrzebujesz albo co Ci nie pasowało. Deweloper czyta każdą wiadomość."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Conte o que você precisa ou o que não ficou bom — o desenvolvedor lê todas as mensagens."
+            "value" : "Conte o que você precisa ou o que não ficou bom. O desenvolvedor lê todas as mensagens."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diga-nos do que precisa ou o que não correu bem — o programador lê todas as mensagens."
+            "value" : "Diga-nos do que precisa ou o que não correu bem. O programador lê todas as mensagens."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Расскажите, чего вам не хватает или что было неудобно, — разработчик читает каждое сообщение."
+            "value" : "Расскажите, чего вам не хватает или что было неудобно. Разработчик читает каждое сообщение."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Berätta vad du behöver eller vad som kändes fel – utvecklaren läser varje meddelande."
+            "value" : "Berätta vad du behöver eller vad som kändes fel. Utvecklaren läser varje meddelande."
           }
         },
         "th" : {
@@ -80027,19 +80027,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hãy cho chúng tôi biết bạn cần gì hoặc điều gì chưa ổn — nhà phát triển đọc mọi tin nhắn."
+            "value" : "Hãy cho chúng tôi biết bạn cần gì hoặc điều gì chưa ổn. Nhà phát triển đọc mọi tin nhắn."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "告诉我们你需要什么、哪里不顺手 — 每一条留言开发者都会读。"
+            "value" : "告诉我们你需要什么、哪里不顺手。每一条留言开发者都会读。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "告訴我們你需要什麼、哪裡不順手 — 每一則留言開發者都會讀。"
+            "value" : "告訴我們你需要什麼、哪裡不順手。每一則留言開發者都會讀。"
           }
         }
       }
@@ -81739,7 +81739,7 @@
         }
       }
     },
-    "The app remembers your setups — saved setups, last timer, session tools" : {
+    "The app remembers your setups: saved setups, last timer, session tools" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -81750,31 +81750,31 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikace si pamatuje vaše nastavení – uložená nastavení, poslední časovač, nástroje pro sezení"
+            "value" : "Aplikace si pamatuje vaše nastavení: uložená nastavení, poslední časovač, nástroje pro sezení"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Appen husker dine opsætninger – gemte opsætninger, seneste timer, sessionsværktøjer"
+            "value" : "Appen husker dine opsætninger: gemte opsætninger, seneste timer, sessionsværktøjer"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die App merkt sich deine Setups – gesicherte Setups, letzter Timer, Session-Werkzeuge"
+            "value" : "Die App merkt sich deine Setups: gesicherte Setups, letzter Timer, Session-Werkzeuge"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η εφαρμογή θυμάται τις ρυθμίσεις σας — αποθηκευμένες ρυθμίσεις, τελευταίο χρονοδιακόπτη, εργαλεία συνεδρίας"
+            "value" : "Η εφαρμογή θυμάται τις ρυθμίσεις σας: αποθηκευμένες ρυθμίσεις, τελευταίο χρονοδιακόπτη, εργαλεία συνεδρίας"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The app remembers your setups — saved setups, last timer, session tools"
+            "value" : "The app remembers your setups: saved setups, last timer, session tools"
           }
         },
         "es" : {
@@ -81786,7 +81786,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Appi muistaa asetuksesi – tallennetut asetukset, viimeisimmän ajastimen ja sessiotyökalut"
+            "value" : "Appi muistaa asetuksesi: tallennetut asetukset, viimeisimmän ajastimen ja sessiotyökalut"
           }
         },
         "fr" : {
@@ -81810,55 +81810,55 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "アプリが設定を覚えます — 保存した設定・最後のタイマー・セッション用ツール"
+            "value" : "アプリが設定を覚えます：保存した設定・最後のタイマー・セッション用ツール"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "앱이 설정을 기억합니다 — 저장한 설정·마지막 타이머·세션 도구"
+            "value" : "앱이 설정을 기억합니다: 저장한 설정·마지막 타이머·세션 도구"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Appen husker oppsettene dine – lagrede oppsett, siste nedtelling, øktverktøy"
+            "value" : "Appen husker oppsettene dine: lagrede oppsett, siste nedtelling, øktverktøy"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De app onthoudt je setups — bewaarde setups, laatste timer, sessietools"
+            "value" : "De app onthoudt je setups: bewaarde setups, laatste timer, sessietools"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aplikacja pamięta Twoje konfiguracje – zapisane konfiguracje, ostatni minutnik, narzędzia sesji"
+            "value" : "Aplikacja pamięta Twoje konfiguracje: zapisane konfiguracje, ostatni minutnik, narzędzia sesji"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O app lembra suas configurações — configurações salvas, último timer, ferramentas de sessão"
+            "value" : "O app lembra suas configurações: configurações salvas, último timer, ferramentas de sessão"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A app lembra-se das suas configurações — configurações guardadas, último temporizador, ferramentas de sessão"
+            "value" : "A app lembra-se das suas configurações: configurações guardadas, último temporizador, ferramentas de sessão"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Приложение запоминает ваши настройки — сохранённые варианты, последний таймер, инструменты для этапов"
+            "value" : "Приложение запоминает ваши настройки: сохранённые варианты, последний таймер, инструменты для этапов"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Appen kommer ihåg dina upplägg – sparade upplägg, senaste timer, sessionsverktyg"
+            "value" : "Appen kommer ihåg dina upplägg: sparade upplägg, senaste timer, sessionsverktyg"
           }
         },
         "th" : {
@@ -81876,19 +81876,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ứng dụng ghi nhớ cài đặt của bạn — cài đặt đã lưu, hẹn giờ gần nhất, công cụ cho phiên"
+            "value" : "Ứng dụng ghi nhớ cài đặt của bạn: cài đặt đã lưu, hẹn giờ gần nhất, công cụ cho phiên"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App 会记住你的设置 — 已保存的设置、上次的计时器、分段工具"
+            "value" : "App 会记住你的设置：已保存的设置、上次的计时器、分段工具"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "App 會記住你的設定 — 已儲存的設定、上次的計時器、分段工具"
+            "value" : "App 會記住你的設定：已儲存的設定、上次的計時器、分段工具"
           }
         }
       }
@@ -87313,7 +87313,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Timer bleiben gut lesbar – mit erhöhtem Kontrast oder wenn Farben schwer zu unterscheiden sind."
+            "value" : "Timer bleiben gut lesbar, mit erhöhtem Kontrast oder wenn Farben schwer zu unterscheiden sind."
           }
         },
         "el" : {
@@ -87777,37 +87777,37 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "V režimu sezení rozdělte čas na úseky – při každé změně dostanete upozornění."
+            "value" : "V režimu sezení rozdělte čas na úseky. Při každé změně dostanete upozornění."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Del tiden op i afsnit i Sessionstilstand – du får besked ved hvert skift."
+            "value" : "Del tiden op i afsnit i Sessionstilstand. Du får besked ved hvert skift."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Teil die Zeit im Session-Modus in Abschnitte – bei jedem Wechsel wirst du erinnert."
+            "value" : "Teil die Zeit im Session-Modus in Abschnitte. Bei jedem Wechsel wirst du erinnert."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Στη Λειτουργία συνεδρίας χωρίστε τον χρόνο σε ενότητες — θα ειδοποιείστε σε κάθε αλλαγή."
+            "value" : "Στη Λειτουργία συνεδρίας χωρίστε τον χρόνο σε ενότητες. Θα ειδοποιείστε σε κάθε αλλαγή."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Session mode, split the time into parts — you'll be told at every change."
+            "value" : "In Session mode, split the time into parts. You'll be told at every change."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Session mode, split the time into parts — you'll be told at every change."
+            "value" : "In Session mode, split the time into parts. You'll be told at every change."
           }
         },
         "es" : {
@@ -87819,7 +87819,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jaa aika sessiotilassa osioihin – saat muistutuksen jokaisessa vaihdossa."
+            "value" : "Jaa aika sessiotilassa osioihin. Saat muistutuksen jokaisessa vaihdossa."
           }
         },
         "fr" : {
@@ -87855,43 +87855,43 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I øktmodus deler du tiden inn i deler – du får beskjed ved hvert skifte."
+            "value" : "I øktmodus deler du tiden inn i deler. Du får beskjed ved hvert skifte."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Verdeel de tijd in Sessiemodus in onderdelen — bij elke wissel krijg je een seintje."
+            "value" : "Verdeel de tijd in Sessiemodus in onderdelen. Bij elke wissel krijg je een seintje."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "W trybie sesji podziel czas na etapy – przy każdej zmianie dostaniesz znak."
+            "value" : "W trybie sesji podziel czas na etapy. Przy każdej zmianie dostaniesz znak."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Modo Sessão, divida o tempo em etapas — você é avisado a cada mudança."
+            "value" : "No Modo Sessão, divida o tempo em etapas. Você é avisado a cada mudança."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Modo Sessão, divida o tempo em partes — recebe um aviso a cada mudança."
+            "value" : "No Modo Sessão, divida o tempo em partes. Recebe um aviso a cada mudança."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "В режиме этапов разделите время на этапы — при каждой смене прозвучит сигнал."
+            "value" : "В режиме этапов разделите время на этапы. При каждой смене прозвучит сигнал."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dela upp tiden i avsnitt i sessionsläget – du får en påminnelse vid varje byte."
+            "value" : "Dela upp tiden i avsnitt i sessionsläget. Du får en påminnelse vid varje byte."
           }
         },
         "th" : {
@@ -87909,7 +87909,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ở Chế độ Phiên, hãy chia thời gian thành từng phần — bạn sẽ được báo mỗi khi chuyển phần."
+            "value" : "Ở Chế độ Phiên, hãy chia thời gian thành từng phần. Bạn sẽ được báo mỗi khi chuyển phần."
           }
         },
         "zh-Hans" : {
@@ -89739,7 +89739,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Okres próbny – pozostało wyświetleń: %lld"
+            "value" : "Okres próbny, pozostało wyświetleń: %lld"
           }
         },
         "pt-BR" : {
@@ -93376,7 +93376,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wir erinnern dich am Vorabend – mit diesem Setup startklar."
+            "value" : "Wir erinnern dich am Vorabend, mit diesem Setup startklar."
           }
         },
         "el" : {
@@ -93466,7 +93466,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Напомним накануне вечером — с этой настройкой наготове."
+            "value" : "Напомним накануне вечером, с этой настройкой наготове."
           }
         },
         "sv" : {
@@ -95048,7 +95048,7 @@
         }
       }
     },
-    "When the timer ends, your iPhone rings like an alarm clock instead of showing a notification.\n\nIt plays at alarm volume even in Silent Mode or a Focus, takes over the whole screen, and keeps ringing until you press Stop. Snooze gives you five more minutes.\n\nUse it when you must not miss the end - a workout set, a break you keep skipping. Leave it off for quiet places." : {
+    "When the timer ends, your iPhone rings like an alarm clock instead of showing a notification.\n\nIt plays at alarm volume even in Silent Mode or a Focus, takes over the whole screen, and keeps ringing until you press Stop. Snooze gives you five more minutes.\n\nUse it when you must not miss the end: a workout set, a break you keep skipping. Leave it off for quiet places." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -95059,31 +95059,31 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Když časovač skončí, iPhone místo oznámení zazvoní jako budík.\n\nZvoní hlasitostí budíku i v tichém režimu nebo při soustředění, zabere celou obrazovku a zvoní, dokud neklepnete na Zastavit. Odložením získáte dalších pět minut.\n\nPoužijte ho, když konec nesmíte propásnout – série při cvičení, přestávka, kterou pořád vynecháváte. V tichém prostředí ho nechte vypnutý."
+            "value" : "Když časovač skončí, iPhone místo oznámení zazvoní jako budík.\n\nZvoní hlasitostí budíku i v tichém režimu nebo při soustředění, zabere celou obrazovku a zvoní, dokud neklepnete na Zastavit. Odložením získáte dalších pět minut.\n\nPoužijte ho, když konec nesmíte propásnout: série při cvičení, přestávka, kterou pořád vynecháváte. V tichém prostředí ho nechte vypnutý."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Når timeren slutter, ringer din iPhone som et vækkeur i stedet for at vise en notifikation.\n\nDen ringer med alarmlydstyrke, også når Lydløs funktion eller Fokus er slået til, fylder hele skærmen og bliver ved, til du trykker på Stop. Snooze giver dig fem minutter mere.\n\nBrug den, når du ikke må gå glip af slutningen – et træningssæt, en pause, du bliver ved med at springe over. Lad den være slået fra på stille steder."
+            "value" : "Når timeren slutter, ringer din iPhone som et vækkeur i stedet for at vise en notifikation.\n\nDen ringer med alarmlydstyrke, også når Lydløs funktion eller Fokus er slået til, fylder hele skærmen og bliver ved, til du trykker på Stop. Snooze giver dig fem minutter mere.\n\nBrug den, når du ikke må gå glip af slutningen: et træningssæt, en pause, du bliver ved med at springe over. Lad den være slået fra på stille steder."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn der Timer endet, klingelt dein iPhone wie ein Wecker, statt nur eine Mitteilung zu zeigen.\n\nEs klingelt in Weckerlautstärke, auch im Stummmodus oder in einem Fokus, füllt den ganzen Bildschirm und hört erst auf, wenn du Stopp drückst. Mit Schlummern bekommst du fünf Minuten mehr.\n\nNutze es, wenn du das Ende auf keinen Fall verpassen darfst – ein Trainingssatz, eine Pause, die du immer wieder überspringst. In ruhigen Umgebungen lieber ausgeschaltet lassen."
+            "value" : "Wenn der Timer endet, klingelt dein iPhone wie ein Wecker, statt nur eine Mitteilung zu zeigen.\n\nEs klingelt in Weckerlautstärke, auch im Stummmodus oder in einem Fokus, füllt den ganzen Bildschirm und hört erst auf, wenn du Stopp drückst. Mit Schlummern bekommst du fünf Minuten mehr.\n\nNutze es, wenn du das Ende auf keinen Fall verpassen darfst: ein Trainingssatz, eine Pause, die du immer wieder überspringst. In ruhigen Umgebungen lieber ausgeschaltet lassen."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Όταν λήξει ο χρονοδιακόπτης, το iPhone σας χτυπά σαν ξυπνητήρι αντί να εμφανίσει γνωστοποίηση.\n\nΗχεί στην ένταση ξυπνητηριού ακόμα και σε Αθόρυβη λειτουργία ή Συγκέντρωση, καταλαμβάνει όλη την οθόνη και χτυπά μέχρι να πατήσετε Διακοπή. Η Αναβολή σάς δίνει πέντε λεπτά ακόμα.\n\nΧρησιμοποιήστε το όταν δεν πρέπει να χάσετε το τέλος - ένα σετ προπόνησης, ένα διάλειμμα που συνεχώς αναβάλλετε. Κρατήστε το απενεργοποιημένο σε ήσυχους χώρους."
+            "value" : "Όταν λήξει ο χρονοδιακόπτης, το iPhone σας χτυπά σαν ξυπνητήρι αντί να εμφανίσει γνωστοποίηση.\n\nΗχεί στην ένταση ξυπνητηριού ακόμα και σε Αθόρυβη λειτουργία ή Συγκέντρωση, καταλαμβάνει όλη την οθόνη και χτυπά μέχρι να πατήσετε Διακοπή. Η Αναβολή σάς δίνει πέντε λεπτά ακόμα.\n\nΧρησιμοποιήστε το όταν δεν πρέπει να χάσετε το τέλος: ένα σετ προπόνησης, ένα διάλειμμα που συνεχώς αναβάλλετε. Κρατήστε το απενεργοποιημένο σε ήσυχους χώρους."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When the timer ends, your iPhone rings like an alarm clock instead of showing a notification.\n\nIt plays at alarm volume even in Silent Mode or a Focus, takes over the whole screen, and keeps ringing until you press Stop. Snooze gives you five more minutes.\n\nUse it when you must not miss the end - a workout set, a break you keep skipping. Leave it off for quiet places."
+            "value" : "When the timer ends, your iPhone rings like an alarm clock instead of showing a notification.\n\nIt plays at alarm volume even in Silent Mode or a Focus, takes over the whole screen, and keeps ringing until you press Stop. Snooze gives you five more minutes.\n\nUse it when you must not miss the end: a workout set, a break you keep skipping. Leave it off for quiet places."
           }
         },
         "es" : {
@@ -95095,7 +95095,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kun ajastin päättyy, iPhone soi kuin herätyskello pelkän ilmoituksen sijaan.\n\nSe soi hälytyksen äänenvoimakkuudella myös hiljaisessa tilassa tai Keskity-tilassa, täyttää koko näytön ja soi, kunnes painat Pysäytä. Torkku antaa viisi minuuttia lisää.\n\nKäytä sitä, kun loppua ei saa missata – treenisarja tai tauko, jonka jätät aina väliin. Hiljaisissa paikoissa pidä se pois päältä."
+            "value" : "Kun ajastin päättyy, iPhone soi kuin herätyskello pelkän ilmoituksen sijaan.\n\nSe soi hälytyksen äänenvoimakkuudella myös hiljaisessa tilassa tai Keskity-tilassa, täyttää koko näytön ja soi, kunnes painat Pysäytä. Torkku antaa viisi minuuttia lisää.\n\nKäytä sitä, kun loppua ei saa missata: treenisarja tai tauko, jonka jätät aina väliin. Hiljaisissa paikoissa pidä se pois päältä."
           }
         },
         "fr" : {
@@ -95131,31 +95131,31 @@
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Når nedtellingen er ferdig, ringer iPhonen som en vekkerklokke i stedet for å vise en varsling.\n\nDen spiller med alarmvolum selv i lydløsmodus eller med Fokus på, fyller hele skjermen og ringer til du trykker på Stopp. Slumre gir deg fem minutter til.\n\nBruk det når du ikke må gå glipp av slutten – et treningssett, en pause du stadig hopper over. La det være av på stille steder."
+            "value" : "Når nedtellingen er ferdig, ringer iPhonen som en vekkerklokke i stedet for å vise en varsling.\n\nDen spiller med alarmvolum selv i lydløsmodus eller med Fokus på, fyller hele skjermen og ringer til du trykker på Stopp. Slumre gir deg fem minutter til.\n\nBruk det når du ikke må gå glipp av slutten: et treningssett, en pause du stadig hopper over. La det være av på stille steder."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Als de timer afloopt, gaat je iPhone af als een wekker in plaats van alleen een melding te tonen.\n\nHij klinkt op wekkervolume, ook in stille modus of met een focus, vult het hele scherm en blijft afgaan tot je op Stop drukt. Met Sluimer krijg je vijf minuten extra.\n\nGebruik het als je het einde echt niet mag missen — een trainingsset, een pauze die je steeds overslaat. Zet het uit op stille plekken."
+            "value" : "Als de timer afloopt, gaat je iPhone af als een wekker in plaats van alleen een melding te tonen.\n\nHij klinkt op wekkervolume, ook in stille modus of met een focus, vult het hele scherm en blijft afgaan tot je op Stop drukt. Met Sluimer krijg je vijf minuten extra.\n\nGebruik het als je het einde echt niet mag missen: een trainingsset, een pauze die je steeds overslaat. Zet het uit op stille plekken."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gdy minutnik się skończy, iPhone zadzwoni jak budzik, zamiast pokazać powiadomienie.\n\nDzwoni z głośnością alarmu nawet w trybie cichym lub w trybie skupienia, zajmuje cały ekran i nie przestaje, dopóki nie stukniesz Zatrzymaj. Drzemka daje Ci jeszcze pięć minut.\n\nUżywaj tego, gdy nie możesz przegapić końca – serii ćwiczeń albo przerwy, którą ciągle pomijasz. W cichych miejscach zostaw to wyłączone."
+            "value" : "Gdy minutnik się skończy, iPhone zadzwoni jak budzik, zamiast pokazać powiadomienie.\n\nDzwoni z głośnością alarmu nawet w trybie cichym lub w trybie skupienia, zajmuje cały ekran i nie przestaje, dopóki nie stukniesz Zatrzymaj. Drzemka daje Ci jeszcze pięć minut.\n\nUżywaj tego, gdy nie możesz przegapić końca: serii ćwiczeń albo przerwy, którą ciągle pomijasz. W cichych miejscach zostaw to wyłączone."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando o timer termina, seu iPhone toca como um despertador em vez de mostrar uma notificação.\n\nEle toca no volume de alarme mesmo no modo silencioso ou em um Foco, ocupa a tela inteira e continua tocando até você apertar Parar. Adiar dá mais cinco minutos.\n\nUse quando não pode perder o fim - uma série de treino, uma pausa que você vive adiando. Deixe desativado em lugares silenciosos."
+            "value" : "Quando o timer termina, seu iPhone toca como um despertador em vez de mostrar uma notificação.\n\nEle toca no volume de alarme mesmo no modo silencioso ou em um Foco, ocupa a tela inteira e continua tocando até você apertar Parar. Adiar dá mais cinco minutos.\n\nUse quando não pode perder o fim: uma série de treino, uma pausa que você vive adiando. Deixe desativado em lugares silenciosos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Quando o temporizador termina, o iPhone toca como um despertador em vez de mostrar uma notificação.\n\nToca com volume de alarme mesmo no modo sem som ou com um modo de concentração ativo, ocupa o ecrã inteiro e continua a tocar até premir Parar. Adiar dá-lhe mais cinco minutos.\n\nUse-o quando não pode mesmo perder o fim - uma série de treino, uma pausa que está sempre a adiar. Deixe-o desativado em locais silenciosos."
+            "value" : "Quando o temporizador termina, o iPhone toca como um despertador em vez de mostrar uma notificação.\n\nToca com volume de alarme mesmo no modo sem som ou com um modo de concentração ativo, ocupa o ecrã inteiro e continua a tocar até premir Parar. Adiar dá-lhe mais cinco minutos.\n\nUse-o quando não pode mesmo perder o fim: uma série de treino, uma pausa que está sempre a adiar. Deixe-o desativado em locais silenciosos."
           }
         },
         "ru" : {
@@ -95167,7 +95167,7 @@
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "När timern tar slut ringer din iPhone som en väckarklocka i stället för att bara visa en notis.\n\nDen ringer med alarmvolym även i ljudlöst läge eller under ett fokusläge, tar över hela skärmen och fortsätter ringa tills du trycker på Stopp. Med Snooza får du fem minuter till.\n\nAnvänd det när du inte får missa slutet – ett träningsset, en paus du hela tiden hoppar över. Låt det vara avstängt på tysta platser."
+            "value" : "När timern tar slut ringer din iPhone som en väckarklocka i stället för att bara visa en notis.\n\nDen ringer med alarmvolym även i ljudlöst läge eller under ett fokusläge, tar över hela skärmen och fortsätter ringa tills du trycker på Stopp. Med Snooza får du fem minuter till.\n\nAnvänd det när du inte får missa slutet: ett träningsset, en paus du hela tiden hoppar över. Låt det vara avstängt på tysta platser."
           }
         },
         "th" : {
@@ -95185,19 +95185,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Khi hẹn giờ kết thúc, iPhone sẽ đổ chuông như đồng hồ báo thức thay vì chỉ hiện thông báo.\n\nChuông phát với âm lượng báo thức kể cả ở Chế độ im lặng hay khi bật Tập trung, chiếm toàn màn hình và đổ liên tục đến khi bạn bấm Dừng. Báo lại cho bạn thêm năm phút.\n\nHãy dùng khi bạn không được bỏ lỡ lúc kết thúc - một hiệp tập, một lần nghỉ bạn cứ bỏ qua. Hãy tắt ở nơi yên tĩnh."
+            "value" : "Khi hẹn giờ kết thúc, iPhone sẽ đổ chuông như đồng hồ báo thức thay vì chỉ hiện thông báo.\n\nChuông phát với âm lượng báo thức kể cả ở Chế độ im lặng hay khi bật Tập trung, chiếm toàn màn hình và đổ liên tục đến khi bạn bấm Dừng. Báo lại cho bạn thêm năm phút.\n\nHãy dùng khi bạn không được bỏ lỡ lúc kết thúc: một hiệp tập, một lần nghỉ bạn cứ bỏ qua. Hãy tắt ở nơi yên tĩnh."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "计时结束时，iPhone 不是弹出通知，而是像闹钟一样响起来。\n\n即使在静音模式或专注模式下，它也会以闹钟音量占满整个屏幕，直到你按下停止才会停。按稍后提醒会在 5 分钟后再响一次。\n\n在绝对不能错过结束时刻的场合使用它 — 一组训练，或者总被你跳过的休息。安静的场合请关掉。"
+            "value" : "计时结束时，iPhone 不是弹出通知，而是像闹钟一样响起来。\n\n即使在静音模式或专注模式下，它也会以闹钟音量占满整个屏幕，直到你按下停止才会停。按稍后提醒会在 5 分钟后再响一次。\n\n在绝对不能错过结束时刻的场合使用它：一组训练，或者总被你跳过的休息。安静的场合请关掉。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "計時結束時，iPhone 不是跳出通知，而是像鬧鐘一樣響起來。\n\n即使在靜音模式或專注模式下，它也會以鬧鐘音量佔滿整個螢幕，直到你按下停止才會停。按稍後提醒會在 5 分鐘後再響一次。\n\n在絕對不能錯過結束時刻的場合使用它 — 一組訓練，或者總被你跳過的休息。安靜的場合請關掉。"
+            "value" : "計時結束時，iPhone 不是跳出通知，而是像鬧鐘一樣響起來。\n\n即使在靜音模式或專注模式下，它也會以鬧鐘音量佔滿整個螢幕，直到你按下停止才會停。按稍後提醒會在 5 分鐘後再響一次。\n\n在絕對不能錯過結束時刻的場合使用它：一組訓練，或者總被你跳過的休息。安靜的場合請關掉。"
           }
         }
       }
@@ -95623,7 +95623,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Если у вас Pro или «Plus», нажмите на них в настройках — увидите, что открыто и сколько вы этим пользуетесь."
+            "value" : "Если у вас Pro или «Plus», нажмите на них в настройках и увидите, что открыто и сколько вы этим пользуетесь."
           }
         },
         "sv" : {
@@ -96434,7 +96434,7 @@
         }
       }
     },
-    "You backed this app early. Anything we add to Pro from now on unlocks for you automatically — no extra purchase, ever." : {
+    "You backed this app early. Anything we add to Pro from now on unlocks for you automatically. No extra purchase, ever." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
@@ -96445,31 +96445,31 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tuto aplikaci jste podpořili už na začátku. Vše, co od teď do Pro přidáme, se vám odemkne automaticky – bez dalšího nákupu, navždy."
+            "value" : "Tuto aplikaci jste podpořili už na začátku. Vše, co od teď do Pro přidáme, se vám odemkne automaticky. Bez dalšího nákupu, navždy."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du støttede appen tidligt. Alt, hvad vi fremover føjer til Pro, låses automatisk op for dig – uden ekstra køb, nogensinde."
+            "value" : "Du støttede appen tidligt. Alt, hvad vi fremover føjer til Pro, låses automatisk op for dig. Uden ekstra køb, nogensinde."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du hast diese App früh unterstützt. Alles, was wir ab jetzt zu Pro hinzufügen, wird für dich automatisch freigeschaltet – ohne Zusatzkauf, für immer."
+            "value" : "Du hast diese App früh unterstützt. Alles, was wir ab jetzt zu Pro hinzufügen, wird für dich automatisch freigeschaltet. Ohne Zusatzkauf, für immer."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Στηρίξατε την εφαρμογή από νωρίς. Ό,τι προστεθεί στο Pro από εδώ και πέρα ξεκλειδώνεται αυτόματα για εσάς — χωρίς καμία επιπλέον αγορά, ποτέ."
+            "value" : "Στηρίξατε την εφαρμογή από νωρίς. Ό,τι προστεθεί στο Pro από εδώ και πέρα ξεκλειδώνεται αυτόματα για εσάς. Χωρίς καμία επιπλέον αγορά, ποτέ."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You backed this app early. Anything we add to Pro from now on unlocks for you automatically — no extra purchase, ever."
+            "value" : "You backed this app early. Anything we add to Pro from now on unlocks for you automatically. No extra purchase, ever."
           }
         },
         "es" : {
@@ -96481,7 +96481,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tuit tätä appia varhain. Kaikki, mitä Proon tästä eteenpäin lisätään, avautuu sinulle automaattisesti – ilman lisäostoja, koskaan."
+            "value" : "Tuit tätä appia varhain. Kaikki, mitä Proon tästä eteenpäin lisätään, avautuu sinulle automaattisesti. Ilman lisäostoja, koskaan."
           }
         },
         "fr" : {
@@ -96505,55 +96505,55 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このアプリがまだ始まったばかりの頃に購入してくださいました。今後Proに何が追加されても自動的に解放されます — 追加購入は一切必要ありません。"
+            "value" : "このアプリがまだ始まったばかりの頃に購入してくださいました。今後Proに何が追加されても自動的に解放されます。追加購入は一切必要ありません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 앱이 막 시작할 때 값을 치러 주셨습니다. 앞으로 Pro에 무엇이 추가되든 자동으로 열립니다 — 추가 결제는 영원히 없습니다."
+            "value" : "이 앱이 막 시작할 때 값을 치러 주셨습니다. 앞으로 Pro에 무엇이 추가되든 자동으로 열립니다. 추가 결제는 영원히 없습니다."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du støttet denne appen tidlig. Alt vi legger til i Pro fra nå av, låses opp for deg automatisk – du trenger aldri å kjøpe noe mer."
+            "value" : "Du støttet denne appen tidlig. Alt vi legger til i Pro fra nå av, låses opp for deg automatisk. Du trenger aldri å kjøpe noe mer."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je hebt deze app al vroeg gesteund. Alles wat we vanaf nu aan Pro toevoegen, wordt automatisch voor je ontgrendeld — nooit een extra aankoop."
+            "value" : "Je hebt deze app al vroeg gesteund. Alles wat we vanaf nu aan Pro toevoegen, wordt automatisch voor je ontgrendeld. Nooit een extra aankoop."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ta aplikacja dostała Twoje wsparcie na samym początku. Wszystko, co od teraz dodamy do Pro, odblokuje się dla Ciebie automatycznie – bez dopłat, nigdy."
+            "value" : "Ta aplikacja dostała Twoje wsparcie na samym początku. Wszystko, co od teraz dodamy do Pro, odblokuje się dla Ciebie automatycznie. Bez dopłat, nigdy."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você apoiou este app desde o início. Tudo o que adicionarmos ao Pro daqui em diante será desbloqueado automaticamente para você — sem nenhuma compra extra, nunca."
+            "value" : "Você apoiou este app desde o início. Tudo o que adicionarmos ao Pro daqui em diante será desbloqueado automaticamente para você. Sem nenhuma compra extra, nunca."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apoiou esta app desde o início. Tudo o que juntarmos ao Pro daqui em diante é desbloqueado automaticamente para si — sem qualquer compra extra, nunca."
+            "value" : "Apoiou esta app desde o início. Tudo o que juntarmos ao Pro daqui em diante é desbloqueado automaticamente para si. Sem qualquer compra extra, nunca."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вы поддержали приложение в самом начале. Всё, что появится в Pro дальше, откроется для вас автоматически — без доплат, никогда."
+            "value" : "Вы поддержали приложение в самом начале. Всё, что появится в Pro дальше, откроется для вас автоматически. Без доплат, никогда."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du stöttade appen tidigt. Allt vi lägger till i Pro från och med nu låses upp automatiskt för dig – du behöver aldrig köpa något mer."
+            "value" : "Du stöttade appen tidigt. Allt vi lägger till i Pro från och med nu låses upp automatiskt för dig. Du behöver aldrig köpa något mer."
           }
         },
         "th" : {
@@ -96571,19 +96571,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bạn đã ủng hộ ứng dụng này từ sớm. Mọi thứ chúng tôi thêm vào Pro từ nay sẽ tự động mở khóa cho bạn — không bao giờ phải mua thêm."
+            "value" : "Bạn đã ủng hộ ứng dụng này từ sớm. Mọi thứ chúng tôi thêm vào Pro từ nay sẽ tự động mở khóa cho bạn. Không bao giờ phải mua thêm."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你在这个 App 刚起步时就付费支持。从今以后 Pro 增加的任何功能都会自动为你解锁 — 永远不需要再次付费。"
+            "value" : "你在这个 App 刚起步时就付费支持。从今以后 Pro 增加的任何功能都会自动为你解锁。永远不需要再次付费。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你在這個 App 剛起步時就付費支持。從今以後 Pro 增加的任何功能都會自動為你解鎖 — 永遠不需要再次付費。"
+            "value" : "你在這個 App 剛起步時就付費支持。從今以後 Pro 增加的任何功能都會自動為你解鎖。永遠不需要再次付費。"
           }
         }
       }
@@ -98248,7 +98248,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du hast %1$@ mit %2$lld Erinnerungen an verschiedenen Tagen genutzt. Pro sichert es mit deinen Abschnittsnamen und Skripten – bereit für die nächste Session."
+            "value" : "Du hast %1$@ mit %2$lld Erinnerungen an verschiedenen Tagen genutzt. Pro sichert es mit deinen Abschnittsnamen und Skripten, bereit für die nächste Session."
           }
         },
         "el" : {
@@ -98344,7 +98344,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вы запускали %1$@ с сигналами: %2$lld в разные дни. Pro сохранит это вместе с названиями этапов и заметками — к следующему занятию."
+            "value" : "Вы запускали %1$@ с сигналами: %2$lld в разные дни. Pro сохранит это вместе с названиями этапов и заметками, к следующему занятию."
           }
         },
         "sv" : {
@@ -101188,7 +101188,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Цвет изменить нельзя — вместо этого светильник будет мигать."
+            "value" : "Цвет изменить нельзя: вместо этого светильник будет мигать."
           }
         },
         "sv" : {
@@ -109036,7 +109036,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вслух — примерно %@."
+            "value" : "Вслух: примерно %@."
           }
         },
         "cs" : {

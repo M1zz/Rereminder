@@ -54,7 +54,7 @@ struct RememberRecallLine: View {
                         .font(.footnote.weight(.semibold))
                         .foregroundStyle(DSColor.accent)
                     Text(message)
-                        .font(DSFont.callout)
+                        .font(DSFont.body)
                         .foregroundStyle(.primary)
                         .multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
