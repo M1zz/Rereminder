@@ -173,7 +173,7 @@ struct PresentationSectionList: View {
             ZStack {
                 Circle().fill(color)
                 Text(verbatim: "\(segment.index + 1)")
-                    .font(.caption2.weight(.bold))
+                    .font(.body.weight(.bold))
                     .foregroundStyle(.white)
             }
             .frame(width: 20, height: 20)
@@ -208,14 +208,14 @@ struct PresentationSectionList: View {
                         .transition(.opacity)
                     } else if justSavedIndex == segment.index {
                         Image(systemName: "checkmark")
-                            .font(DSFont.callout.weight(.bold))
+                            .font(DSFont.body.weight(.bold))
                             .foregroundStyle(DSColor.positive)
                             .accessibilityHidden(true)
                             .transition(.opacity)
                     }
 
                     Text(TimeMapper.mmss(segment.durationSec))
-                        .font(DSFont.callout.weight(.bold).monospacedDigit())
+                        .font(DSFont.body.weight(.bold).monospacedDigit())
                         .foregroundStyle(DSColor.marker.onGlass)
                         .padding(.horizontal, DSSpacing.sm)
                         .padding(.vertical, DSSpacing.xxs)
@@ -227,7 +227,7 @@ struct PresentationSectionList: View {
                 }
 
                 // 링의 그 구간과 같은 색이다. 회색이면 어느 호의 시간인지 번호를 다시 찾아야 한다.
-                Text("\(rangeStartText(segment.startSec)) – \(rangeEndText(segment.endSec))")
+                Text("\(rangeStartText(segment.startSec))–\(rangeEndText(segment.endSec))")
                     .font(DSFont.body.monospacedDigit())
                     .foregroundStyle(color.onGlass)
 
@@ -266,7 +266,7 @@ struct PresentationSectionList: View {
                 }
             } label: {
                 Label(String(localized: "Open this time in StickyPresenter"), systemImage: "arrow.up.forward.app")
-                    .font(DSFont.callout)
+                    .font(DSFont.body)
                     .foregroundStyle(.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, DSSpacing.lg)

@@ -132,7 +132,7 @@ struct ProBenefitsView: View {
                         }
                     }
                     Text(summary)
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -175,7 +175,7 @@ struct ProBenefitsView: View {
                 Text(row.freeLimit == 0
                      ? String(localized: "Not in Free · You have \(row.used)")
                      : String(localized: "Free up to \(row.freeLimit) · You have \(row.used)"))
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
@@ -183,7 +183,7 @@ struct ProBenefitsView: View {
             // 넘어선 만큼만 따로 짚는다. 한도 안이면 아무것도 붙이지 않는다 — 0 을 달면 손해 본 것처럼 읽힌다.
             if row.extra > 0 {
                 Text(verbatim: "+\(row.extra.formatted(.number))")
-                    .font(.subheadline.weight(.semibold).monospacedDigit())
+                    .font(.body.weight(.semibold).monospacedDigit())
                     .foregroundStyle(.white)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)

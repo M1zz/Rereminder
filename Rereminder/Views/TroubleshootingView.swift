@@ -60,10 +60,10 @@ struct TroubleshootingView: View {
                     ForEach(Array(problem.steps.enumerated()), id: \.offset) { index, step in
                         HStack(alignment: .firstTextBaseline, spacing: 12) {
                             Text(verbatim: "\(index + 1)")
-                                .font(.caption.weight(.bold).monospacedDigit())
+                                .font(.body.weight(.bold).monospacedDigit())
                                 .foregroundStyle(.secondary)
                             Text(step)
-                                .font(.callout)
+                                .font(.body)
                         }
                         .accessibilityElement(children: .combine)
                     }

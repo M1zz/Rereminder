@@ -147,7 +147,7 @@ struct StudyTallyBadge: View {
                 Circle().fill(color).frame(width: 9, height: 9)
             }
             Text(verbatim: "\(count)")
-                .font(.footnote.weight(.semibold))
+                .font(.body.weight(.semibold))
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
         }
@@ -289,7 +289,7 @@ struct MeetingAgendaSheet: View {
                         .foregroundStyle(.secondary)
                 }
             }
-            .font(.subheadline)
+            .font(.body)
         }
         .accessibilityIdentifier("agendaRow.\(index)")
     }

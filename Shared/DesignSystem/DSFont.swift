@@ -21,12 +21,7 @@ enum DSFont {
     static let sectionHeader = Font.headline
     /// 본문
     static let body = Font.body
-    /// 보조 본문
-    static let callout = Font.callout
-    /// 캡션
-    static let caption = Font.caption
-    /// 작은 캡션
-    static let caption2 = Font.caption2
+    // 본문보다 작은 글자 토큰은 두지 않는다. 위계는 색과 굵기로 나눈다.
 
     /// 타이머 시간 표시용 (둥근 디자인 + 고정폭 숫자). 텍스트 스타일 기준으로 스케일.
     static func timer(_ style: Font.TextStyle = .largeTitle, weight: Font.Weight = .bold) -> Font {

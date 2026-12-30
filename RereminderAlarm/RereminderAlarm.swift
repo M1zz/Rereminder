@@ -194,7 +194,7 @@ struct TimerWidgetEntryView: View {
                  : entry.timerName)
                 .lineLimit(1)
         }
-        .font(.caption.weight(.semibold))
+        .font(.body.weight(.semibold))
         .foregroundStyle(entry.isPaused ? Color.orange : Color.secondary)
     }
 
@@ -223,14 +223,20 @@ struct TimerWidgetEntryView: View {
         if let endDate = entry.endDate,
            let next = entry.prealertOffsets.sorted(by: >).first(where: { endDate.addingTimeInterval(-TimeInterval($0)) > entry.date }) {
             let at = endDate.addingTimeInterval(-TimeInterval(next))
-            HStack(spacing: 4) {
-                Image(systemName: "bell.fill")
-                Text(formatOffsetLabel(next))
-                Text(at, style: .time).foregroundStyle(.secondary)
+            // 자리가 모자라면 울릴 시각을 빼고 "몇 분 전" 만 둔다.
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 4) {
+                    Image(systemName: "bell.fill")
+                    Text(formatOffsetLabel(next))
+                    Text(at, style: .time).foregroundStyle(.secondary)
+                }
+                HStack(spacing: 4) {
+                    Image(systemName: "bell.fill")
+                    Text(formatOffsetLabel(next))
+                }
             }
-            .font(.footnote.weight(.medium))
+            .font(.body.weight(.medium))
             .lineLimit(1)
-            .minimumScaleFactor(0.7)
         }
     }
 
@@ -261,7 +267,7 @@ struct TimerWidgetEntryView: View {
             // 사전알림 스케줄
             if !entry.prealertOffsets.isEmpty, let endDate = entry.endDate {
                 Text(String(localized: "Pre-alerts"))
-                    .font(.caption)
+                    .font(.body)
                     .fontWeight(.semibold)
                     .foregroundStyle(.secondary)
 
@@ -273,11 +279,11 @@ struct TimerWidgetEntryView: View {
                             .font(.caption)
                             .foregroundStyle(hasPassed ? .green : .secondary)
                         Text(formatOffsetLabel(offset))
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(hasPassed ? .secondary : .primary)
                         Spacer()
                         Text(alertTime, style: .time)
-                            .font(.caption2)
+                            .font(.body)
                             .foregroundStyle(.secondary)
                     }
                 }
@@ -308,23 +314,30 @@ struct TimerWidgetEntryView: View {
         }
     }
 
+    private var emptyHint: some View {
+        Text(String(localized: "Save a setup in the app to start it here."))
+            .font(.body)
+            .foregroundStyle(.secondary)
+            .multilineTextAlignment(.center)
+            .fixedSize(horizontal: false, vertical: true)
+    }
+
     @ViewBuilder
     private var idleView: some View {
         let setups = Array(entry.setups.prefix(setupSlots))
         if setups.isEmpty {
             // 저장한 설정이 없으면 앱으로 들어가는 자리다(위젯 탭 = 앱 열기).
-            VStack(spacing: 8) {
-                Spacer()
-                Image(systemName: "timer")
-                    .font(.system(size: family == .systemSmall ? 28 : 36))
-                    .foregroundStyle(.secondary)
-                Text(String(localized: "Save a setup in the app to start it here."))
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .multilineTextAlignment(.center)
-                Spacer()
+            // 작은 칸에서 안내 글이 길면 그림을 빼고 글만 둔다.
+            ViewThatFits(in: .vertical) {
+                VStack(spacing: 8) {
+                    Image(systemName: "timer")
+                        .font(.system(size: family == .systemSmall ? 28 : 36))
+                        .foregroundStyle(.secondary)
+                    emptyHint
+                }
+                emptyHint
             }
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if family == .systemSmall, let only = setups.first {
             // 작은 위젯은 위젯 전체가 버튼 하나다 — 안에 상자를 또 그리면 상자 속 상자가 된다.
             setupButton(only) { SetupTile(item: only) }
@@ -398,7 +411,7 @@ struct TimerWidgetEntryView: View {
                      : entry.isRunning
                      ? String(localized: "Running")
                      : String(localized: "Timer"))
-                    .font(.caption2)
+                    .font(.body)
                     .fontWeight(.medium)
             }
 
@@ -422,7 +435,7 @@ struct TimerWidgetEntryView: View {
                 }
             } else {
                 Text(String(localized: "No active timer"))
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(.secondary)
             }
         }
@@ -500,9 +513,8 @@ struct SetupTile: View {
                     Text(item.name).foregroundStyle(.secondary)
                 }
             }
-            .font(.caption.weight(.semibold))
+            .font(.body.weight(.semibold))
             .lineLimit(1)
-            .minimumScaleFactor(0.8)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }

@@ -196,12 +196,12 @@ public struct TimerView: View {
                 .accessibilityHidden(true)
                 .foregroundStyle(statusColor)
             Text(statusText)
-                .dsScaledFont(11, weight: .medium, design: .rounded, relativeTo: .caption2, maxSize: 16)
+                .font(.system(.body, design: .rounded, weight: .medium))
                 .foregroundStyle(.secondary)
             if let label = sectionLabel {
                 // 숫자 표기라 번역할 것이 없다 — 카탈로그에 끌려 들어가지 않게 verbatim.
                 Text(verbatim: label)
-                    .dsScaledFont(11, weight: .medium, design: .rounded, relativeTo: .caption2, maxSize: 16)
+                    .font(.system(.body, design: .rounded, weight: .medium))
                     .foregroundStyle(.secondary)
             }
             if timerViewModel.rounds > 1 {
@@ -211,7 +211,7 @@ public struct TimerView: View {
                 } icon: {
                     Image(systemName: "repeat")
                 }
-                .dsScaledFont(11, weight: .medium, design: .rounded, relativeTo: .caption2, maxSize: 16)
+                .font(.system(.body, design: .rounded, weight: .medium))
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
                 .accessibilityLabel(String(localized: "Round \(timerViewModel.currentRound + 1) of \(timerViewModel.rounds)"))
@@ -235,10 +235,9 @@ public struct TimerView: View {
 
             if sectionProgress != nil {
                 Text("Total: \(max(0, timerViewModel.timeRemaining).formattedTimeString)")
-                    .dsScaledFont(11, weight: .medium, design: .rounded, relativeTo: .caption2, maxSize: 15)
+                    .font(.system(.body, design: .rounded, weight: .medium))
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
-                    .minimumScaleFactor(0.6)
                     .lineLimit(1)
             }
         }

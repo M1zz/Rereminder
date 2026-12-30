@@ -57,7 +57,7 @@ struct TimerHistoryView: View {
                                     Image(systemName: "sparkles")
                                         .foregroundStyle(.orange)
                                     Text("Trial: \(remaining) views remaining")
-                                        .font(.caption.weight(.medium))
+                                        .font(.body.weight(.medium))
                                         .foregroundStyle(.secondary)
                                 }
                             }
@@ -118,12 +118,12 @@ struct TimerHistoryView: View {
                 .frame(width: 28)
 
             Text(label)
-                .font(DSFont.callout)
+                .font(DSFont.body)
 
             Spacer()
 
             Text(value)
-                .font(DSFont.callout.weight(.semibold))
+                .font(DSFont.body.weight(.semibold))
                 .foregroundStyle(.primary)
                 .leeoRolling(value)
         }
@@ -148,7 +148,7 @@ struct TimerHistoryView: View {
                     HStack {
                         Spacer()
                         Text(String(localized: "Show more (\(records.count - displayLimit) remaining)"))
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundStyle(.secondary)
                             .leeoRolling(records.count - displayLimit)
                         Spacer()
@@ -170,17 +170,17 @@ struct TimerHistoryView: View {
                 // 설정 시간
                 HStack(spacing: 4) {
                     Text(formatSeconds(record.snapshotMainSeconds))
-                        .font(.subheadline.weight(.medium))
+                        .font(.body.weight(.medium))
                     if !record.snapshotPrealertOffsetsSec.isEmpty {
                         Text("· \(record.snapshotPrealertOffsetsSec.count) alerts")
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(.secondary)
                     }
                 }
 
                 // 날짜 + 시간
                 Text("\(record.date, style: .date) \(record.date, style: .time)")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(.secondary)
             }
 
@@ -188,7 +188,7 @@ struct TimerHistoryView: View {
 
             // 실제 사용 시간
             Text(formatSeconds(record.elapsedSeconds))
-                .font(DSFont.caption.weight(.medium))
+                .font(DSFont.body.weight(.medium))
                 .foregroundStyle(.primary)
         }
         .padding(.vertical, DSSpacing.xxs)

@@ -293,7 +293,7 @@ struct NoticeSettingView: View {
                         Text(StoreManager.isGrandfathered
                              ? String(localized: "Free forever as an early supporter 🎉")
                              : String(localized: "All features unlocked"))
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
@@ -334,7 +334,7 @@ struct NoticeSettingView: View {
                         Text("Plus")
                             .font(.headline)
                         Text("Your setups are remembered")
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
@@ -364,7 +364,7 @@ struct NoticeSettingView: View {
                                 .font(.headline)
                                 .foregroundStyle(.primary)
                             Text("Unlock all features · Yearly or lifetime")
-                                .font(.caption)
+                                .font(.body)
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -514,7 +514,7 @@ struct NoticeSettingView: View {
                         }
 
                         Text("Without notification permission, the following features won't work properly:")
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundStyle(.secondary)
 
                         VStack(alignment: .leading, spacing: 6) {
@@ -535,7 +535,7 @@ struct NoticeSettingView: View {
                                 Text("Live Activity (Dynamic Island)")
                             }
                         }
-                        .font(.callout)
+                        .font(.body)
                         .foregroundStyle(.primary)
 
                         Divider()
@@ -558,7 +558,7 @@ struct NoticeSettingView: View {
                                     Image(systemName: "info.circle")
                                     Text("How to enable permissions")
                                 }
-                                .font(.subheadline)
+                                .font(.body)
                                 .foregroundStyle(.blue)
                             }
                         }
@@ -613,7 +613,7 @@ struct NoticeSettingView: View {
                         Label("Keeps ringing until you press Stop",
                               systemImage: "bell.badge.fill")
                     }
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(.secondary)
                     .padding(.top, 4)
                 }
@@ -624,7 +624,7 @@ struct NoticeSettingView: View {
                     .disabled(false)
 
                 Text("Only basic notifications are supported on macOS")
-                    .font(.caption)
+                    .font(.body)
                     .foregroundStyle(.secondary)
                 #endif
 
@@ -679,7 +679,7 @@ struct NoticeSettingView: View {
         .alert("What is a full alarm?", isPresented: $showAlarmKitInfo) {
             Button("OK", role: .cancel) {}
         } message: {
-            Text("When the timer ends, your iPhone rings like an alarm clock instead of showing a notification.\n\nIt plays at alarm volume even in Silent Mode or a Focus, takes over the whole screen, and keeps ringing until you press Stop. Snooze gives you five more minutes.\n\nUse it when you must not miss the end - a workout set, a break you keep skipping. Leave it off for quiet places.")
+            Text("When the timer ends, your iPhone rings like an alarm clock instead of showing a notification.\n\nIt plays at alarm volume even in Silent Mode or a Focus, takes over the whole screen, and keeps ringing until you press Stop. Snooze gives you five more minutes.\n\nUse it when you must not miss the end: a workout set, a break you keep skipping. Leave it off for quiet places.")
         }
         .alert("Alarm permission needed", isPresented: $showAlarmPermissionDenied) {
             Button("Open Settings", action: openSettings)
@@ -878,7 +878,7 @@ struct NoticeSettingView: View {
                 if testModeEnabled {
                     VStack(alignment: .leading, spacing: 8) {
                         Text("Select Time Multiplier")
-                            .font(.subheadline)
+                            .font(.body)
                             .foregroundStyle(.secondary)
 
                         Picker("Time Multiplier", selection: $testModeMultiplier) {
@@ -897,7 +897,7 @@ struct NoticeSettingView: View {
                                 Text("1 min timer → ends in ~\(Int(60 / testModeMultiplier)) sec")
                             }
                         }
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(DSColor.marker)
                         .padding(.top, 4)
                     }
@@ -915,15 +915,15 @@ struct NoticeSettingView: View {
                 if testModeEnabled {
                     VStack(alignment: .leading, spacing: 4) {
                         Text("Debug Info")
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(.secondary)
                         Text("Timer completions: \(ReviewRequestManager.shared.getCurrentCompletionCount())")
-                            .font(.caption)
+                            .font(.body)
                             .foregroundStyle(DSColor.marker)
                         Button("Reset Completion Count") {
                             ReviewRequestManager.shared.resetCompletionCount()
                         }
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(.red)
                         // 프롬프터를 시험하려고 구간마다 긴 예시 대본을 채운다(개발자용, 번역하지 않는다).
                         Button {
@@ -932,7 +932,7 @@ struct NoticeSettingView: View {
                         } label: {
                             Text(verbatim: "예시 대본 채우기 (구간 \(SampleScript.sections.count)개)")
                         }
-                        .font(.caption)
+                        .font(.body)
                     }
                     .padding(.vertical, 4)
                 }
@@ -1097,11 +1097,11 @@ extension NoticeSettingView {
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(display.text)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(display.tint == .secondary ? .secondary : .primary)
                 if let detail = display.detail {
                     Text(detail)
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                 }
             }

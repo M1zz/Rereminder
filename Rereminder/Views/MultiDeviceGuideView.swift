@@ -161,7 +161,7 @@ struct MultiDeviceGuideView: View {
                 .foregroundStyle(.primary)
 
             Text("guide_header_subtitle")
-                .font(DSFont.callout)
+                .font(DSFont.body)
                 .foregroundStyle(.secondary)
                 .lineSpacing(3)
                 .fixedSize(horizontal: false, vertical: true)
@@ -190,7 +190,7 @@ struct MultiDeviceGuideView: View {
                         .font(DSFont.sectionHeader)
                         .foregroundStyle(.primary)
                     Text(LocalizedStringKey(device.subtitleKey))
-                        .font(DSFont.caption)
+                        .font(DSFont.body)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -215,7 +215,7 @@ struct MultiDeviceGuideView: View {
     private func featureRow(_ feature: GuideFeature, tint: Color) -> some View {
         HStack(alignment: .top, spacing: DSSpacing.md) {
             Image(systemName: feature.symbol)
-                .font(DSFont.callout)
+                .font(DSFont.body)
                 .foregroundStyle(tint)
                 .frame(width: 24)
                 .accessibilityHidden(true)
@@ -225,7 +225,7 @@ struct MultiDeviceGuideView: View {
                     .font(DSFont.body.weight(.medium))
                     .foregroundStyle(.primary)
                 Text(LocalizedStringKey(feature.descKey))
-                    .font(DSFont.caption)
+                    .font(DSFont.body)
                     .foregroundStyle(.secondary)
                     .lineSpacing(2)
                     .fixedSize(horizontal: false, vertical: true)
@@ -240,11 +240,11 @@ struct MultiDeviceGuideView: View {
     private var footerNote: some View {
         HStack(alignment: .top, spacing: DSSpacing.sm) {
             Image(systemName: "icloud.fill")
-                .font(DSFont.caption)
+                .font(DSFont.body)
                 .foregroundStyle(.secondary)
                 .accessibilityHidden(true)
             Text("guide_footer_note")
-                .font(DSFont.caption)
+                .font(DSFont.body)
                 .foregroundStyle(.secondary)
                 .lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)

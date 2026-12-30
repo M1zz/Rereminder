@@ -18,7 +18,7 @@ struct FounderBadge: View {
             Image(systemName: "crown.fill")
                 .font(.caption2)
             Text("Founding Supporter")
-                .font(.caption2.weight(.semibold))
+                .font(.body.weight(.semibold))
         }
         .foregroundStyle(DSColor.marker)
         .padding(.horizontal, DSSpacing.sm)
@@ -45,9 +45,9 @@ struct FounderPromiseRow: View {
                 .frame(width: 22)
             VStack(alignment: .leading, spacing: DSSpacing.xxs) {
                 Text("Every future Pro feature, included")
-                    .font(.subheadline.weight(.semibold))
-                Text("You backed this app early. Anything we add to Pro from now on unlocks for you automatically — no extra purchase, ever.")
-                    .font(.caption)
+                    .font(.body.weight(.semibold))
+                Text("You backed this app early. Anything we add to Pro from now on unlocks for you automatically. No extra purchase, ever.")
+                    .font(.body)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

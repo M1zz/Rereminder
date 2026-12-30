@@ -22,7 +22,7 @@ struct PreflightReportView: View {
                     Image(systemName: issues.isReleasable ? "checkmark.seal.fill" : "xmark.octagon.fill")
                         .foregroundStyle(issues.isReleasable ? Color.green : Color.red)
                         .accessibilityHidden(true)
-                    Text(verbatim: issues.isReleasable ? "출시 가능 — 막는 문제 없음" : "출시 전에 고칠 것이 있음")
+                    Text(verbatim: issues.isReleasable ? "출시 가능: 막는 문제 없음" : "출시 전에 고칠 것이 있음")
                         .font(.headline)
                 }
                 .accessibilityElement(children: .combine)
@@ -37,9 +37,9 @@ struct PreflightReportView: View {
                     ForEach(Array(issues.enumerated()), id: \.offset) { _, issue in
                         VStack(alignment: .leading, spacing: 4) {
                             Text(verbatim: "\(issue.severity.symbol) \(issue.code)")
-                                .font(.subheadline.weight(.semibold).monospaced())
+                                .font(.body.weight(.semibold).monospaced())
                             Text(verbatim: issue.message)
-                                .font(.footnote)
+                                .font(.body)
                                 .foregroundStyle(.secondary)
                                 .textSelection(.enabled)
                         }

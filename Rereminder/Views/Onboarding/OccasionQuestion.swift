@@ -86,7 +86,7 @@ struct OccasionQuestion: View {
                         .font(.body.weight(.semibold))
                     // 고르면 무엇이 열리는지. 기능 이름과 숫자뿐이라 어느 언어에서도 같은 모양이다.
                     Text(occasion.opens)
-                        .font(.footnote)
+                        .font(.body)
                         .opacity(0.75)
                 }
                 Spacer(minLength: 0)
@@ -250,7 +250,7 @@ struct OccasionModeSection: View {
                         .foregroundStyle(.primary)
                     if let occasion {
                         Text(occasion.opens)
-                            .font(.footnote)
+                            .font(.body)
                             .foregroundStyle(.secondary)
                     }
                 }

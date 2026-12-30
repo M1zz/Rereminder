@@ -64,7 +64,7 @@ struct FeatureIntroView: View {
                 //    (다른 두 카드도 같은 규칙이다).
                 FeatureHeader(symbol: "alarm.waves.left.and.right.fill",
                               title: String(localized: "Impossible to ignore"),
-                              detail: String(localized: "For breaks you keep skipping. Your iPhone rings at alarm volume - through Silent Mode and Focus - and does not stop until you get up and press Stop."))
+                              detail: String(localized: "For breaks you keep skipping. Your iPhone rings at alarm volume, through Silent Mode and Focus, and does not stop until you get up and press Stop."))
 
                 Toggle(String(localized: "End with a full alarm"), isOn: $useAlarmKit)
                     .onChange(of: useAlarmKit) { _, isOn in
@@ -81,7 +81,7 @@ struct FeatureIntroView: View {
                     }
             } footer: {
                 if useAlarmKit {
-                    Text("Leave this off in quiet places - it ignores Silent Mode on purpose.")
+                    Text("Leave this off in quiet places. It ignores Silent Mode on purpose.")
                 }
             }
 
@@ -136,7 +136,7 @@ private struct FeatureHeader: View {
                 Text(verbatim: title)
                     .font(.headline)
                 Text(verbatim: detail)
-                    .font(.subheadline)
+                    .font(.body)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }

@@ -32,7 +32,7 @@ struct NextOccasionSheet: View {
                         .font(.title2.bold())
                         .fixedSize(horizontal: false, vertical: true)
                     Text("We'll remind you the evening before, with this setup ready to go.")
-                        .font(.subheadline)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -68,7 +68,7 @@ struct NextOccasionSheet: View {
                         dismiss()
                     } label: {
                         Text("No next one planned")
-                            .font(.subheadline)
+                            .font(.body)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, DSSpacing.sm)
                     }

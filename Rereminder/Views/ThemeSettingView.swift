@@ -27,7 +27,7 @@ struct ThemeSettingView: View {
                 // 미리보기
                 VStack(spacing: 16) {
                     Text("Preview")
-                        .font(.caption)
+                        .font(.body)
                         .foregroundStyle(.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
 
@@ -54,7 +54,7 @@ struct ThemeSettingView: View {
                                 .frame(width: 44, height: 44)
                                 .rotationEffect(.degrees(-90))
                             Text("70%")
-                                .font(.caption2.weight(.medium))
+                                .font(.body.weight(.medium))
                         }
                     }
 
@@ -97,7 +97,7 @@ struct ThemeSettingView: View {
                 }
 
                 Text(preset.name)
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(.primary)
                     .lineLimit(1)
             }

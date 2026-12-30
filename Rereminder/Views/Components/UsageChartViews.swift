@@ -81,7 +81,7 @@ struct UsageDistributionChart: View {
             .opacity(item.isKey || !items.contains(where: \.isKey) ? 1 : 0.55)
             .annotation(position: .top, spacing: 2) {
                 Text(verbatim: "\(item.value)")
-                    .font(.caption2.monospacedDigit().weight(item.isKey ? .bold : .regular))
+                    .font(.body.monospacedDigit().weight(item.isKey ? .bold : .regular))
                     .foregroundStyle(item.isKey ? .primary : .secondary)
             }
             .accessibilityLabel(item.label)
@@ -107,7 +107,7 @@ struct UsageDistributionChart: View {
         .overlay(alignment: .topTrailing) {
             if total > 0 {
                 Text(verbatim: "합계 \(total)\(unit)")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(.secondary)
             }
         }
@@ -133,7 +133,7 @@ struct UsageFunnelChart: View {
             .foregroundStyle(UsageChartPalette.single.gradient)
             .annotation(position: .trailing, spacing: 4) {
                 Text(verbatim: Self.annotation(stage))
-                    .font(.caption2.monospacedDigit())
+                    .font(.body.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
             .accessibilityLabel(stage.name)
@@ -188,7 +188,7 @@ struct UsageRatioChart: View {
             .foregroundStyle(UsageChartPalette.single.gradient)
             .annotation(position: .trailing, spacing: 4) {
                 Text(verbatim: String(format: "%.0f%%", item.ratio * 100))
-                    .font(.caption2.monospacedDigit())
+                    .font(.body.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
             .accessibilityLabel(item.label)
@@ -243,7 +243,7 @@ struct UsageBreakdownChart: View {
                 .foregroundStyle(UsageChartPalette.single.gradient)
                 .annotation(position: .trailing, spacing: 4) {
                     Text(verbatim: item.detail ?? "\(item.value)\(unit)")
-                        .font(.caption2.monospacedDigit())
+                        .font(.body.monospacedDigit())
                         .foregroundStyle(.secondary)
                 }
                 .accessibilityLabel(item.label)
@@ -266,7 +266,7 @@ struct UsageBreakdownChart: View {
             // 잘라낸 걸 숨기면 "이게 전부"로 읽힌다.
             if hidden > 0 {
                 Text(verbatim: "그 밖에 \(hidden)개는 생략했어요.")
-                    .font(.caption2)
+                    .font(.body)
                     .foregroundStyle(.secondary)
             }
         }

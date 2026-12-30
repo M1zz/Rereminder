@@ -46,7 +46,7 @@ struct FounderChange: Identifiable {
             symbol: "bookmark.fill",
             subject: String(localized: "What Pro unlocks"),
             before: String(localized: "More pre-alerts"),
-            after: String(localized: "The app remembers your setups — saved setups, last timer, session tools")
+            after: String(localized: "The app remembers your setups: saved setups, last timer, session tools")
         )
         // ⚠️ "새로 사는 분은 가격이 오릅니다" 줄은 2026-09-17 에 뺐다. App Store Connect 의 Pro 가격은
         //    처음부터 $9.99 한 건이고 바뀐 기록이 없었다 — 안 오른 가격을 올랐다고 말하면 이 화면은
@@ -107,8 +107,8 @@ struct FounderWelcomeView: View {
             Text("Thank you for backing this early")
                 .font(.title2.bold())
                 .fixedSize(horizontal: false, vertical: true)
-            Text("Pro is changing shape. Here's what that means for you — and what it doesn't.")
-                .font(.subheadline)
+            Text("Pro is changing shape. Here's what that means for you, and what it doesn't.")
+                .font(.body)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -123,8 +123,8 @@ struct FounderWelcomeView: View {
                 Text("Every future Pro feature, included")
                     .font(.headline)
             }
-            Text("You backed this app early. Anything we add to Pro from now on unlocks for you automatically — no extra purchase, ever.")
-                .font(.subheadline)
+            Text("You backed this app early. Anything we add to Pro from now on unlocks for you automatically. No extra purchase, ever.")
+                .font(.body)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -158,7 +158,7 @@ struct FounderWelcomeView: View {
                 .frame(width: 24)
             VStack(alignment: .leading, spacing: DSSpacing.xxs) {
                 Text(change.subject)
-                    .font(.subheadline.weight(.semibold))
+                    .font(.body.weight(.semibold))
                 HStack(spacing: DSSpacing.sm) {
                     Text(change.before)
                         .strikethrough()
@@ -169,7 +169,7 @@ struct FounderWelcomeView: View {
                     Text(change.after)
                         .foregroundStyle(.secondary)
                 }
-                .font(.caption)
+                .font(.body)
                 .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -178,7 +178,7 @@ struct FounderWelcomeView: View {
 
     private var closing: some View {
         Text("Nothing you already have is going away.")
-            .font(.footnote)
+            .font(.body)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
     }

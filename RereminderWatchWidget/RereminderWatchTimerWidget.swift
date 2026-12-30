@@ -96,10 +96,17 @@ struct WatchTimerWidgetView: View {
     // MARK: 스마트 스택 카드 (accessoryRectangular)
 
     private var rectangular: some View {
-        VStack(alignment: .leading, spacing: 1) {
-            header
-            headline
-            detail
+        // 글자가 본문 크기라 작은 워치에는 세 줄이 서지 않는다. 그때는 상태 줄을 빼고 남은 시간과 다음 알림만 둔다.
+        ViewThatFits(in: .vertical) {
+            VStack(alignment: .leading, spacing: 1) {
+                header
+                headline
+                detail
+            }
+            VStack(alignment: .leading, spacing: 1) {
+                headline
+                detail
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
     }
@@ -115,7 +122,7 @@ struct WatchTimerWidgetView: View {
                 Text(verbatim: sectionLabel)
             }
         }
-        .font(.caption2)
+        .font(.body)
         .lineLimit(1)
         .widgetAccentable()
     }
@@ -139,7 +146,7 @@ struct WatchTimerWidgetView: View {
                 Text("No active timer")
             }
         }
-        // 24pt — 세 줄이 서는 카드라 이보다 키우면 작은 워치(40mm)에서 아래 줄이 잘린다.
+        // 24pt. 이보다 키우면 작은 워치(40mm)에서 아래 줄이 잘린다.
         .font(.system(size: 24, weight: .bold, design: .rounded))
         .monospacedDigit()
         .minimumScaleFactor(0.5)
@@ -156,7 +163,7 @@ struct WatchTimerWidgetView: View {
                 Text("Next")
                 Text(timerInterval: entry.date...alert, countsDown: true, showsHours: false)
             }
-            .font(.caption2)
+            .font(.body)
             .foregroundStyle(.secondary)
             .lineLimit(1)
         } else if let state = running, let end = state.endDate {
@@ -168,7 +175,7 @@ struct WatchTimerWidgetView: View {
             .progressViewStyle(.linear)
         } else if running == nil && finished == nil {
             Text("Tap to start")
-                .font(.caption2)
+                .font(.body)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
         }

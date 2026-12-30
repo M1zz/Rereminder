@@ -30,25 +30,25 @@ Mehrere Erinnerungen vor dem Ende, damit du pünktlich zum Schluss kommst. Für 
 
 Die meisten Timer klingeln erst am Ende. Dann ist es zu spät, um sauber zum Schluss zu kommen.
 
-Rereminder erinnert dich schon vorher – so oft du willst.
+Rereminder erinnert dich schon vorher, so oft du willst.
 
 Vorgewarnt, bevor die Zeit um ist
-Zieh die Glocken auf dem Zifferblatt dorthin, wo du erinnert werden willst: 10 Minuten, 5 Minuten, 1 Minute vor Ende. So viele Vorwarnungen, wie du brauchst – ohne Limit und ohne Aufpreis.
+Zieh die Glocken auf dem Zifferblatt dorthin, wo du erinnert werden willst: 10 Minuten, 5 Minuten, 1 Minute vor Ende. So viele Vorwarnungen, wie du brauchst, ohne Limit und ohne Aufpreis.
 
 Auf einen Blick sehen, wie die Zeit aufgeteilt ist
 Deine Erinnerungen teilen die Zeit in Abschnitte, und der Ring zeigt jeden Abschnitt in seiner eigenen Farbe. Darunter siehst du Zeile für Zeile, wie viel in jedem Abschnitt noch übrig ist.
 
 Session-Modus (Pro)
-Gib jedem Abschnitt einen Namen – Einstieg, Übung, Fragen – und notiere, was du darin sagen willst. Ist ein Abschnitt an der Reihe, klappt dein Skript von selbst auf.
+Gib jedem Abschnitt einen Namen (Einstieg, Übung, Fragen) und notiere, was du darin sagen willst. Ist ein Abschnitt an der Reihe, klappt dein Skript von selbst auf.
 
 Merkt sich deine Setups
 Sichere Zeit und Erinnerungen als Vorlage und starte sie nächstes Mal mit einem Tipp. Dein letztes Setup ist beim nächsten Öffnen automatisch wieder da.
 
 Ein Ende, das du nicht verpasst
-Das Schlusssignal kann sich wiederholen, bis du reagierst. Oder es klingelt wie ein Wecker – trotz Stumm-Modus und Fokus –, bis du Stopp drückst.
+Das Schlusssignal kann sich wiederholen, bis du reagierst. Oder es klingelt wie ein Wecker (trotz Stumm-Modus und Fokus), bis du Stopp drückst.
 
 Auf all deinen Geräten
-Eine vollwertige Apple Watch App zum Einstellen und Ablesen am Handgelenk. Dazu Mac-Menüleiste, Widgets für Home- und Sperrbildschirm, Dynamic Island, Siri und Kurzbefehle – alles ohne Aufpreis.
+Eine vollwertige Apple Watch App zum Einstellen und Ablesen am Handgelenk. Dazu Mac-Menüleiste, Widgets für Home- und Sperrbildschirm, Dynamic Island, Siri und Kurzbefehle, alles ohne Aufpreis.
 
 Wofür Menschen Rereminder nutzen
 Vorträge und Konferenzen: Erinnerungen 10, 5 und 1 Minute vorher, damit du pünktlich landest
@@ -280,7 +280,7 @@ https://m1zz.github.io/Rereminder/pt-BR/
 
 ## pt-PT
 
-<!-- Português (Portugal) — pt-BR 을 옮기지 않고 포르투갈 표현으로 다시 썼다 (ecrã·guardar·subscrição·a horas) -->
+<!-- Português (Portugal): pt-BR 을 옮기지 않고 포르투갈 표현으로 다시 썼다 (ecrã·guardar·subscrição·a horas) -->
 
 ### 이름
 
@@ -418,7 +418,7 @@ https://m1zz.github.io/Rereminder/it/
 
 ### 이름
 
-두번알림 - 발표·수업·회의 타이머
+두번알림: 발표·수업·회의 타이머
 
 ### 부제
 
@@ -439,7 +439,7 @@ https://m1zz.github.io/Rereminder/it/
 발표 5분 전, 회의 마무리 3분 전, 운동 종료 1분 전
 중요한 순간을 놓치지 않도록 단계별로 미리 알려주는 스마트 타이머입니다.
 
-◆ 예비 알림 — 다른 타이머에는 없는 핵심 기능
+◆ 예비 알림: 다른 타이머에는 없는 핵심 기능
 
 일반 타이머는 시간이 끝나야 알려줍니다.
 두번알림은 끝나기 전에 알려줍니다.
@@ -519,7 +519,7 @@ emcee,sermon,speech,stage,meeting,teacher,debate,talk,timekeeper,haptic,silent,w
 
 ### 프로모션 텍스트
 
-Get a heads-up 5 min before your talk ends or 3 before a meeting wraps—not after. Add custom messages and see time left on Dynamic Island and Apple Watch.
+Get a heads-up 5 min before your talk ends or 3 before a meeting wraps, not after. Add custom messages and see time left on Dynamic Island and Apple Watch.
 
 ### 설명
 
@@ -532,7 +532,7 @@ Get warned before time runs out.
 Rereminder sends step-by-step alerts before your timer hits zero, so you're always prepared and never caught off guard.
 
 
-PRE-ALERTS — The Feature Other Timers Don't Have
+PRE-ALERTS: The Feature Other Timers Don't Have
 
 Most timers only alert you when time is up.
 Rereminder alerts you before it's up.
@@ -554,7 +554,7 @@ KEY FEATURES
   Save your favorite setups and launch them instantly
 
 - Labels & Colors
-  Organize timers by purpose — Presentation, Meeting, Exercise, Study
+  Organize timers by purpose: Presentation, Meeting, Exercise, Study
 
 - Sound & Vibration
   Choose the right alert style for any situation
@@ -573,7 +573,7 @@ PERFECT FOR
 WHY "Rereminder"?
 
 re + reminder = remind you again
-We remind you before it's too late — again and again.
+We remind you before it's too late, again and again.
 
 Every feature is open while you try the app. After that, pre-alerts, your last setup and saved templates stay free. Plus adds unlimited templates and your full history. Pro adds Session Mode. Each comes yearly or as a one-time purchase.
 
@@ -596,7 +596,7 @@ https://m1zz.github.io/Rereminder/en/
 
 ## en-GB
 
-<!-- English (UK) — 영국 철자·표현(colours, customise, organise, revision). 지원·방침·마케팅 페이지는 en 과 같은 영어 페이지를 쓴다 -->
+<!-- English (UK): 영국 철자·표현(colours, customise, organise, revision). 지원·방침·마케팅 페이지는 en 과 같은 영어 페이지를 쓴다 -->
 
 ### 이름
 
@@ -612,7 +612,7 @@ speech,speaker,lesson,teacher,workshop,meeting,pilates,yoga,hiit,interval,pomodo
 
 ### 프로모션 텍스트
 
-Get a heads-up 5 min before your talk ends or 3 before a meeting wraps—not after. Add custom messages and see time left on Dynamic Island and Apple Watch.
+Get a heads-up 5 min before your talk ends or 3 before a meeting wraps, not after. Add custom messages and see time left on Dynamic Island and Apple Watch.
 
 ### 설명
 
@@ -625,7 +625,7 @@ Get warned before time runs out.
 Rereminder sends step-by-step alerts before your timer hits zero, so you're always prepared and never caught off guard.
 
 
-PRE-ALERTS — The Feature Other Timers Don't Have
+PRE-ALERTS: The Feature Other Timers Don't Have
 
 Most timers only alert you when time is up.
 Rereminder alerts you before it's up.
@@ -647,7 +647,7 @@ KEY FEATURES
   Save your favorite setups and launch them instantly
 
 - Labels & Colours
-  Organise timers by purpose — Presentation, Meeting, Exercise, Study
+  Organise timers by purpose: Presentation, Meeting, Exercise, Study
 
 - Sound & Vibration
   Choose the right alert style for any situation
@@ -666,7 +666,7 @@ PERFECT FOR
 WHY "Rereminder"?
 
 re + reminder = remind you again
-We remind you before it's too late — again and again.
+We remind you before it's too late, again and again.
 
 Every feature is open while you try the app. After that, pre-alerts, your last setup and saved templates stay free. Plus adds unlimited templates and your full history. Pro adds Session Mode. Each comes yearly or as a one-time purchase.
 
@@ -710,7 +710,7 @@ Rereminder プレゼンタイマー
 終わる前に、前もってお知らせします。
 発表の5分前、会議終了の3分前、トレーニング終了の1分前。大事なタイミングを逃さないよう、段階的に予告してくれるスマートタイマーです。
 
-◆ 予告通知 — ほかのタイマーにはない中心機能
+◆ 予告通知：ほかのタイマーにはない中心機能
 
 普通のタイマーは、時間になってから鳴ります。
 Rereminderは、終わる前に知らせてくれます。
@@ -794,7 +794,7 @@ Rereminder 再提醒
 
 大多数计时器只在结束时响一次。等它响的时候，已经来不及收尾了。
 
-Rereminder 让你在结束之前就被提醒 —— 想放几次就放几次。
+Rereminder 让你在结束之前就被提醒，想放几次就放几次。
 
 结束前，先提醒你
 在表盘上拖动铃铛，把提醒放在你想要的位置：结束前 10 分钟、5 分钟、1 分钟。想放几个就放几个，不限个数，也不额外收费。
@@ -803,7 +803,7 @@ Rereminder 让你在结束之前就被提醒 —— 想放几次就放几次。
 提醒会把整段时间切成几块，圆环上用不同颜色分开。哪一块还剩多久，圆环下面一行行写着。
 
 分段模式（Pro）
-给每一段起名 —— 开场、示范、问答 —— 再为每一段写下要说的话。轮到那一段时，讲稿自己展开。
+给每一段起名（开场、示范、问答）再为每一段写下要说的话。轮到那一段时，讲稿自己展开。
 
 记住你的设置
 把一套时间和提醒存成模板，下次点一下就回来。上次用的设置也会在重新打开时自动恢复。
@@ -812,7 +812,7 @@ Rereminder 让你在结束之前就被提醒 —— 想放几次就放几次。
 可以让结束提醒一直响到你确认为止；也可以让它像闹钟一样，穿透静音模式和专注模式响起来，直到你按下停止。
 
 在你所有的设备上
-完整的 Apple Watch App，抬手就能设定和查看。Mac 菜单栏、主屏幕和锁定屏幕小组件、灵动岛、Siri 和快捷指令，全都支持 —— 而且都不需要付费。
+完整的 Apple Watch App，抬手就能设定和查看。Mac 菜单栏、主屏幕和锁定屏幕小组件、灵动岛、Siri 和快捷指令，全都支持，而且都不需要付费。
 
 适合这些时候
 演讲和学术报告：10 分钟、5 分钟、1 分钟前分别提醒，准时落地
@@ -860,7 +860,7 @@ Rereminder 再提醒
 
 大多數計時器只在結束時響一次。等它響的時候，已經來不及收尾了。
 
-Rereminder 讓你在結束之前就被提醒 —— 想放幾次就放幾次。
+Rereminder 讓你在結束之前就被提醒，想放幾次就放幾次。
 
 結束前，先提醒你
 在錶盤上拖曳鈴鐺，把提醒放在你想要的位置：結束前 10 分鐘、5 分鐘、1 分鐘。想放幾個就放幾個，不限個數，也不額外收費。
@@ -869,7 +869,7 @@ Rereminder 讓你在結束之前就被提醒 —— 想放幾次就放幾次。
 提醒會把整段時間切成幾塊，圓環上用不同顏色分開。哪一塊還剩多久，圓環下面一行行寫著。
 
 分段模式（Pro）
-幫每一段命名 —— 開場、示範、問答 —— 再為每一段寫下要說的話。輪到那一段時，講稿自己展開。
+幫每一段命名（開場、示範、問答）再為每一段寫下要說的話。輪到那一段時，講稿自己展開。
 
 記住你的設定
 把一套時間和提醒存成範本，下次點一下就回來。上次用的設定也會在重新開啟時自動恢復。
@@ -878,7 +878,7 @@ Rereminder 讓你在結束之前就被提醒 —— 想放幾次就放幾次。
 可以讓結束提醒一直響到你確認為止；也可以讓它像鬧鐘一樣，穿透靜音模式和專注模式響起來，直到你按下停止。
 
 在你所有的裝置上
-完整的 Apple Watch App，抬手就能設定和查看。Mac 選單列、主畫面和鎖定畫面小工具、動態島、Siri 和捷徑，全都支援 —— 而且都不需要付費。
+完整的 Apple Watch App，抬手就能設定和查看。Mac 選單列、主畫面和鎖定畫面小工具、動態島、Siri 和捷徑，全都支援，而且都不需要付費。
 
 適合這些時候
 簡報和學術演講：10 分鐘、5 分鐘、1 分鐘前分別提醒，準時落地
@@ -996,30 +996,30 @@ Upozorní vás ještě před koncem, abyste vždy skončili včas. Na prezentace
 
 Většina časovačů zazvoní až na konci. To už je pozdě na to, abyste v klidu skončili.
 
-Rereminder vás upozorní předem – tolikrát, kolikrát chcete.
+Rereminder vás upozorní předem, tolikrát, kolikrát chcete.
 
 Upozornění dřív, než čas vyprší
-Přetáhněte zvonečky na ciferníku tam, kde chcete upozornit: 10 minut, 5 minut, 1 minutu před koncem. Upozornění předem si nastavte, kolik potřebujete – bez omezení a bez příplatku.
+Přetáhněte zvonečky na ciferníku tam, kde chcete upozornit: 10 minut, 5 minut, 1 minutu před koncem. Upozornění předem si nastavte, kolik potřebujete, bez omezení a bez příplatku.
 
 Rozdělení času na první pohled
 Upozornění rozdělí čas na úseky a kruh každý úsek zobrazí vlastní barvou. Pod ním řádek po řádku vidíte, kolik v každém úseku ještě zbývá.
 
 Režim sezení (Pro)
-Pojmenujte každý úsek – úvod, cvičení, dotazy – a poznamenejte si, co v něm chcete říct. Když na úsek přijde řada, váš scénář se sám rozbalí.
+Pojmenujte každý úsek (úvod, cvičení, dotazy) a poznamenejte si, co v něm chcete říct. Když na úsek přijde řada, váš scénář se sám rozbalí.
 
 Pamatuje si vaše nastavení
 Uložte čas a upozornění jako šablonu a příště je spusťte jedním klepnutím. Vaše poslední nastavení je při dalším otevření automaticky zpět.
 
 Konec, který nepropásnete
-Závěrečné upozornění se může opakovat, dokud nezareagujete. Nebo zazvoní jako budík – i v tichém režimu a při soustředění – a zvoní, dokud neklepnete na Zastavit.
+Závěrečné upozornění se může opakovat, dokud nezareagujete. Nebo zazvoní jako budík (i v tichém režimu a při soustředění) a zvoní, dokud neklepnete na Zastavit.
 
 Na všech vašich zařízeních
-Plnohodnotná aplikace pro Apple Watch, ve které čas nastavíte i sledujete přímo na zápěstí. K tomu řádek nabídek na Macu, widgety na plochu a zamčenou obrazovku, Dynamic Island, Siri a Zkratky – vše bez příplatku.
+Plnohodnotná aplikace pro Apple Watch, ve které čas nastavíte i sledujete přímo na zápěstí. K tomu řádek nabídek na Macu, widgety na plochu a zamčenou obrazovku, Dynamic Island, Siri a Zkratky, vše bez příplatku.
 
 K čemu lidé Rereminder používají
 Prezentace a konference: upozornění 10, 5 a 1 minutu předem, abyste skončili včas
 Výuka a workshopy: rozdělte hodinu na části a vězte, kdy přejít dál
-Pilates, jóga a cvičení: rozcvička, hlavní část, protažení – bez počítání
+Pilates, jóga a cvičení: rozcvička, hlavní část, protažení, bez počítání
 Soustředěná práce: v klidu dokončit, místo abyste byli náhle přerušeni
 
 O verzi Pro
@@ -1064,25 +1064,25 @@ Flere påmindelser før slut, så du runder af til tiden. Til oplæg, undervisni
 
 De fleste timere ringer først ved slutningen. Så er det for sent at runde ordentligt af.
 
-Rereminder giver dig besked i god tid – så mange gange, du vil.
+Rereminder giver dig besked i god tid, så mange gange, du vil.
 
 Advaret, før tiden er gået
-Træk klokkerne på urskiven derhen, hvor du vil påmindes: 10 minutter, 5 minutter, 1 minut før slut. Så mange forvarsler, du har brug for – uden begrænsning og uden ekstra betaling.
+Træk klokkerne på urskiven derhen, hvor du vil påmindes: 10 minutter, 5 minutter, 1 minut før slut. Så mange forvarsler, du har brug for, uden begrænsning og uden ekstra betaling.
 
 Se med et blik, hvordan tiden er delt op
 Dine påmindelser deler tiden op i afsnit, og ringen viser hvert afsnit i sin egen farve. Nedenunder ser du linje for linje, hvor meget der er tilbage af hvert afsnit.
 
 Sessionstilstand (Pro)
-Giv hvert afsnit et navn – indledning, øvelse, spørgsmål – og skriv ned, hvad du vil sige. Når det bliver et afsnits tur, folder dit manus sig ud af sig selv.
+Giv hvert afsnit et navn (indledning, øvelse, spørgsmål) og skriv ned, hvad du vil sige. Når det bliver et afsnits tur, folder dit manus sig ud af sig selv.
 
 Husker dine opsætninger
 Gem tid og påmindelser som skabelon, og start den med ét tryk næste gang. Din seneste opsætning er automatisk tilbage, når du åbner appen igen.
 
 En slutning, du ikke går glip af
-Slutsignalet kan gentages, til du reagerer. Eller det kan ringe som et vækkeur – også i lydløs tilstand og Fokus – til du trykker på Stop.
+Slutsignalet kan gentages, til du reagerer. Eller det kan ringe som et vækkeur (også i lydløs tilstand og Fokus) til du trykker på Stop.
 
 På alle dine enheder
-En fuldgyldig Apple Watch-app til at indstille og følge med fra håndleddet. Dertil menulinjen på Mac, widgets til hjemmeskærm og låseskærm, Dynamic Island, Siri og Genveje – alt sammen uden ekstra betaling.
+En fuldgyldig Apple Watch-app til at indstille og følge med fra håndleddet. Dertil menulinjen på Mac, widgets til hjemmeskærm og låseskærm, Dynamic Island, Siri og Genveje, alt sammen uden ekstra betaling.
 
 Det bruger folk Rereminder til
 Oplæg og konferencer: påmindelser 10, 5 og 1 minut før, så du lander til tiden
@@ -1336,25 +1336,25 @@ Bli varslet flere ganger før slutt, så du rekker å runde av i tide. For fored
 
 De fleste tidtakere ringer bare når tiden er ute. Da er det for sent å runde av på en god måte.
 
-Rereminder varsler deg før det – så mange ganger du vil.
+Rereminder varsler deg før det, så mange ganger du vil.
 
 Varslet før tiden er ute
-Dra bjellene på skiven dit du vil bli varslet: 10 minutter, 5 minutter, 1 minutt før slutt. Så mange forvarsler du trenger – uten grense og uten ekstra kostnad.
+Dra bjellene på skiven dit du vil bli varslet: 10 minutter, 5 minutter, 1 minutt før slutt. Så mange forvarsler du trenger, uten grense og uten ekstra kostnad.
 
 Se med et blikk hvordan tiden er fordelt
 Varslene deler tiden inn i deler, og ringen viser hver del i sin egen farge. Under ringen ser du linje for linje hvor mye som er igjen av hver del.
 
 Øktmodus (Pro)
-Gi hver del et navn – åpning, øvelse, spørsmål – og skriv ned hva du vil si. Når det blir delens tur, folder manuset ditt seg ut av seg selv.
+Gi hver del et navn (åpning, øvelse, spørsmål) og skriv ned hva du vil si. Når det blir delens tur, folder manuset ditt seg ut av seg selv.
 
 Husker oppsettene dine
 Lagre tid og varsler som en mal, og start den med ett trykk neste gang. Det siste oppsettet ditt er automatisk tilbake når du åpner appen igjen.
 
 En slutt du ikke går glipp av
-Sluttvarselet kan gjentas til du svarer. Eller det kan ringe som en vekkerklokke – selv i lydløs modus og Fokus – til du trykker på Stopp.
+Sluttvarselet kan gjentas til du svarer. Eller det kan ringe som en vekkerklokke (selv i lydløs modus og Fokus) til du trykker på Stopp.
 
 På alle enhetene dine
-En fullverdig app for Apple Watch der du stiller inn og følger med rett på håndleddet. I tillegg menylinjen på Mac, widgeter for Hjem-skjermen og låst skjerm, Dynamic Island, Siri og Snarveier – alt uten ekstra kostnad.
+En fullverdig app for Apple Watch der du stiller inn og følger med rett på håndleddet. I tillegg menylinjen på Mac, widgeter for Hjem-skjermen og låst skjerm, Dynamic Island, Siri og Snarveier, alt uten ekstra kostnad.
 
 Dette bruker folk Rereminder til
 Foredrag og konferanser: varsler 10, 5 og 1 minutt før, så du lander i tide
@@ -1404,25 +1404,25 @@ Meerdere seintjes voor het einde, zodat je op tijd afrondt. Voor presentaties, l
 
 De meeste timers gaan pas af aan het einde. Dan is het te laat om netjes af te ronden.
 
-Rereminder waarschuwt je ruim van tevoren – zo vaak als je wilt.
+Rereminder waarschuwt je ruim van tevoren, zo vaak als je wilt.
 
 Gewaarschuwd voordat de tijd om is
-Sleep de belletjes op de wijzerplaat naar de plek waar je een seintje wilt: 10 minuten, 5 minuten, 1 minuut voor het einde. Zoveel voorwaarschuwingen als je nodig hebt – onbeperkt en zonder meerprijs.
+Sleep de belletjes op de wijzerplaat naar de plek waar je een seintje wilt: 10 minuten, 5 minuten, 1 minuut voor het einde. Zoveel voorwaarschuwingen als je nodig hebt, onbeperkt en zonder meerprijs.
 
 Zie in één oogopslag hoe je tijd is verdeeld
 Je meldingen verdelen de tijd in onderdelen, en de ring toont elk onderdeel in een eigen kleur. Daaronder zie je regel voor regel hoeveel tijd elk onderdeel nog heeft.
 
 Sessiemodus (Pro)
-Geef elk onderdeel een naam – intro, oefening, vragen – en schrijf op wat je wilt zeggen. Zodra een onderdeel begint, klapt je script vanzelf open.
+Geef elk onderdeel een naam (intro, oefening, vragen) en schrijf op wat je wilt zeggen. Zodra een onderdeel begint, klapt je script vanzelf open.
 
 Onthoudt je instellingen
 Bewaar duur en meldingen als sjabloon en start die de volgende keer met één tik. Je laatste instellingen staan automatisch klaar als je de app weer opent.
 
 Een einde dat je niet mist
-Het eindsignaal kan zich herhalen tot je reageert. Of het gaat af als een wekker – ook in de stille modus en met Focus – tot je op Stop tikt.
+Het eindsignaal kan zich herhalen tot je reageert. Of het gaat af als een wekker (ook in de stille modus en met Focus) tot je op Stop tikt.
 
 Op al je apparaten
-Een volwaardige Apple Watch-app om vanaf je pols in te stellen en mee te kijken. Daarnaast de menubalk op je Mac, widgets op het beginscherm en toegangsscherm, het Dynamic Island, Siri en Opdrachten – allemaal zonder meerprijs.
+Een volwaardige Apple Watch-app om vanaf je pols in te stellen en mee te kijken. Daarnaast de menubalk op je Mac, widgets op het beginscherm en toegangsscherm, het Dynamic Island, Siri en Opdrachten, allemaal zonder meerprijs.
 
 Hiervoor gebruiken mensen Rereminder
 Presentaties en congressen: seintjes 10, 5 en 1 minuut van tevoren, zodat je op tijd landt
@@ -1472,25 +1472,25 @@ Kilka ostrzeżeń przed końcem, żeby zawsze zmieścić się w czasie. Na wyst�
 
 Większość minutników dzwoni dopiero na końcu. Wtedy jest już za późno, żeby spokojnie podsumować.
 
-Rereminder ostrzega Cię z wyprzedzeniem – tyle razy, ile chcesz.
+Rereminder ostrzega Cię z wyprzedzeniem, tyle razy, ile chcesz.
 
 Ostrzeżenie, zanim czas minie
-Przeciągnij dzwonki na tarczy tam, gdzie chcesz dostać sygnał: 10 minut, 5 minut, 1 minuta przed końcem. Tyle ostrzeżeń, ile potrzebujesz – bez limitu i bez dodatkowych opłat.
+Przeciągnij dzwonki na tarczy tam, gdzie chcesz dostać sygnał: 10 minut, 5 minut, 1 minuta przed końcem. Tyle ostrzeżeń, ile potrzebujesz, bez limitu i bez dodatkowych opłat.
 
 Podział czasu na pierwszy rzut oka
 Alerty dzielą czas na etapy, a tarcza pokazuje każdy etap w innym kolorze. Pod spodem widzisz wiersz po wierszu, ile czasu zostało w każdym etapie.
 
 Tryb sesji (Pro)
-Nazwij każdy etap – wstęp, ćwiczenie, pytania – i zapisz, co chcesz powiedzieć. Gdy zaczyna się dany etap, Twoje notatki rozwijają się same.
+Nazwij każdy etap (wstęp, ćwiczenie, pytania) i zapisz, co chcesz powiedzieć. Gdy zaczyna się dany etap, Twoje notatki rozwijają się same.
 
 Pamięta Twoje ustawienia
 Zapisz czas i alerty jako szablon i następnym razem uruchom go jednym stuknięciem. Ostatnie ustawienia wracają automatycznie, gdy znów otworzysz aplikację.
 
 Koniec, którego nie przegapisz
-Sygnał końca może się powtarzać, dopóki nie zareagujesz. Może też dzwonić jak budzik – nawet w trybie cichym i przy włączonym Skupieniu – dopóki nie stukniesz Zatrzymaj.
+Sygnał końca może się powtarzać, dopóki nie zareagujesz. Może też dzwonić jak budzik (nawet w trybie cichym i przy włączonym Skupieniu) dopóki nie stukniesz Zatrzymaj.
 
 Na wszystkich Twoich urządzeniach
-Pełnoprawna aplikacja na Apple Watch, by ustawiać i śledzić czas z nadgarstka. Do tego pasek menu na Macu, widżety na ekranie początkowym i ekranie blokady, Dynamic Island, Siri i Skróty – wszystko bez dodatkowych opłat.
+Pełnoprawna aplikacja na Apple Watch, by ustawiać i śledzić czas z nadgarstka. Do tego pasek menu na Macu, widżety na ekranie początkowym i ekranie blokady, Dynamic Island, Siri i Skróty, wszystko bez dodatkowych opłat.
 
 Do czego ludzie używają Rereminder
 Wystąpienia i konferencje: ostrzeżenia 10, 5 i 1 minutę przed końcem, żeby zmieścić się w czasie
@@ -1540,25 +1540,25 @@ Flera påminnelser före slutet, så att du rundar av i tid. För presentationer
 
 De flesta timrar ringer först när tiden är slut. Då är det för sent att runda av ordentligt.
 
-Rereminder påminner dig i god tid – så många gånger du vill.
+Rereminder påminner dig i god tid, så många gånger du vill.
 
 Förvarnad innan tiden är ute
-Dra klockorna på urtavlan dit du vill bli påmind: 10 minuter, 5 minuter, 1 minut före slutet. Så många förvarningar du behöver – utan gräns och utan extra kostnad.
+Dra klockorna på urtavlan dit du vill bli påmind: 10 minuter, 5 minuter, 1 minut före slutet. Så många förvarningar du behöver, utan gräns och utan extra kostnad.
 
 Se med en blick hur tiden är uppdelad
 Dina påminnelser delar upp tiden i avsnitt, och ringen visar varje avsnitt i en egen färg. Nedanför ser du rad för rad hur mycket som är kvar av varje avsnitt.
 
 Sessionsläge (Pro)
-Ge varje avsnitt ett namn – intro, övning, frågor – och skriv ner vad du vill säga. När ett avsnitt börjar fälls ditt manus ut av sig självt.
+Ge varje avsnitt ett namn (intro, övning, frågor) och skriv ner vad du vill säga. När ett avsnitt börjar fälls ditt manus ut av sig självt.
 
 Kommer ihåg dina inställningar
 Spara tid och påminnelser som mall och starta den med ett tryck nästa gång. Din senaste inställning finns automatiskt kvar när du öppnar appen igen.
 
 Ett slut du inte missar
-Slutsignalen kan upprepas tills du reagerar. Eller ringa som en väckarklocka – även i ljudlöst läge och med fokus – tills du trycker på Stopp.
+Slutsignalen kan upprepas tills du reagerar. Eller ringa som en väckarklocka (även i ljudlöst läge och med fokus) tills du trycker på Stopp.
 
 På alla dina enheter
-En fullfjädrad Apple Watch-app för att ställa in och följa tiden från handleden. Dessutom menyraden på Mac, widgetar på hemskärmen och låsskärmen, Dynamic Island, Siri och Genvägar – allt utan extra kostnad.
+En fullfjädrad Apple Watch-app för att ställa in och följa tiden från handleden. Dessutom menyraden på Mac, widgetar på hemskärmen och låsskärmen, Dynamic Island, Siri och Genvägar, allt utan extra kostnad.
 
 Det här använder folk Rereminder till
 Presentationer och konferenser: påminnelser 10, 5 och 1 minut före, så att du landar i tid
