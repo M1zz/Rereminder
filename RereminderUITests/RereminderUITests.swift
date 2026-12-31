@@ -428,6 +428,12 @@ final class RereminderUITests: XCTestCase {
         app.launch()
         let start = app.buttons["Start Timer"], stop = app.buttons["Cancel Timer"]
         let tip = app.staticTexts["Save this setup"]
+        // 새로 깐 기기에서는 '새로 생긴 것' 시트가 시작 버튼을 덮는다. 먼저 닫는다.
+        let news = app.buttons["Got it"]
+        if news.waitForExistence(timeout: 5) {
+            news.tap()
+            XCTAssertTrue(news.waitForNonExistence(timeout: 5), "'새로 생긴 것' 이 닫히지 않는다")
+        }
         for round in 1...3 {
             XCTAssertTrue(start.waitForExistence(timeout: 10), "\(round)번째 시작 버튼이 없다")
             start.tap()
