@@ -82,6 +82,8 @@ struct RereminderApp: App {
             isEnabled: { LeeoRemoteFlags.isEnabled(RereminderFlag.diagnosticsEnabled) }
         )
 
+        // 3D 장면 셋: 팁 감사 · 등급 승급 · 베타 초대 (LeeoKit 4.8). 나머지 순간은 예전 화면 그대로다.
+        LeeoStageSwitch.scenes = [.tipThanks, .gradeUp, .betaWelcome]
         // 베타 테스터 모집 — bootstrap 을 쓰지 않아 여기서 켠다.
         if !Self.isScreenshotRun { LeeoBeta.start(RereminderSpec.self) }
 
