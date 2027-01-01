@@ -9,6 +9,32 @@ DeployBar 가 배포할 때 아래 버전 절의 언어별 문구를 읽어 스�
 사용자에게 무엇이 좋아졌는지만 쓴다. 내부 구조나 빌드 설정 이야기는 쓰지 않는다.
 언어마다 다시 쓴다. 기계번역하지 말고 항목 수와 순서만 맞춘다.
 
+## 2026.53.1
+
+### 앱스토어 (한국어)
+
+발표, 수업, 회의, 운동, 공부에 맞춰 화면이 바뀌어요
+회의 안건마다 쓴 시간을 볼 수 있어요
+운동 구간이 바뀌면 소리와 진동으로 알려요
+저장한 설정 목록이 가려지지 않아요
+워치와 위젯의 글자가 더 커졌어요
+
+### App Store (English)
+
+Modes for talks, classes, meetings, gym and study
+See time spent on each meeting item
+Sound and vibration for each workout interval
+Your saved timers are no longer covered
+Larger text on Apple Watch and widgets
+
+### App Store (en-GB)
+
+Modes for talks, classes, meetings, gym and study
+See time spent on each meeting item
+Sound and vibration for each workout interval
+Your saved timers are no longer covered
+Larger text on Apple Watch and widgets
+
 ## 2026.51.1
 
 ### 앱스토어 (한국어)
